@@ -25,7 +25,11 @@ export const business = {
   phoneE164: '+61485904699',
   /** Schema.org telephone display, e.g. "+61 485 904 699" */
   phoneSchema: '+61 485 904 699',
-  /** Digits only for wa.me links (same mobile as phone until a separate WhatsApp number is set) */
+  /**
+   * Digits only for wa.me links (country code, no + or spaces).
+   * Same as phone by default. If WhatsApp is a different number, set only this field —
+   * call buttons stay on `phone` / `phoneE164`; WhatsApp buttons use this.
+   */
   whatsapp: '61485904699',
   /** Primary public email (footer, schema, privacy) */
   email: 'info@brisbanebondcleaningco.com.au',

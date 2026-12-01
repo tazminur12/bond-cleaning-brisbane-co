@@ -228,14 +228,121 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
     cErr.textContent = consent.checked ? '' : 'Tick the box so we can contact you about this quote.';
     const files = $$<HTMLInputElement>('input[type="file"]', form).reduce((n, i) => n + (i.files?.[0]?.size || 0), 0);
     const fErr = $('[data-file-error]', form)!;
-    fErr.textContent = files > 8 * 1024 * 1024 ? 'Photos are over 8 MB in total. Remove one or send them on WhatsApp instead.' : '';
-    if (!consent.checked || files > 8 * 1024 * 1024) {
+    const maxBytes = 4 * 1024 * 1024;
+    fErr.textContent = files > maxBytes ? 'Photos are over 4 MB in total. Remove one or send them on WhatsApp instead.' : '';
+    if (!consent.checked || files > maxBytes) {
       e.preventDefault();
       showStep(3);
       if (!consent.checked) consent.focus();
       return;
     }
+    const subject = $<HTMLInputElement>('input[name="subject"]', form);
+    if (subject) {
+      const parts = [
+        val('name') || 'Lead',
+        val('suburb') || '',
+        val('bedrooms') ? `${val('bedrooms')} bed` : '',
+        val('mobile') || '',
+      ].filter(Boolean);
+      subject.value = `New quote: ${parts.join(' · ')}`;
+    }
+    e.preventDefault();
+    const btn = $<HTMLButtonElement>('button[type="submit"]', form);
+    const status = $('[data-form-status]', form);
+    const setBusy = (busy: boolean) => {
+      if (!btn) return;
+      btn.disabled = busy;
+      btn.textContent = busy
+        ? (btn.dataset.submitLoading || 'Sending…')
+        : (btn.dataset.submitLabel || 'Send for my free quote');
+    };
+    setBusy(true);
+    if (status) {
+      status.hidden = false;
+      status.className = 'form-status form-status--pending';
+      status.textContent = 'Sending your quote request…';
+    }
     track('quote_submit', { suburb: val('suburb'), bedrooms: val('bedrooms'), location: form.dataset.location });
+    fetch('/api/lead', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' },
+    })
+      .then(async (r) => {
+        if (!r.ok) throw new Error('submit_failed');
+        if (status) {
+          status.className = 'form-status form-status--ok';
+          status.textContent = 'Sent — taking you to the next step…';
+        }
+        location.href = '/thank-you/';
+      })
+      .catch(() => {
+        setBusy(false);
+        showStep(3);
+        const wa = $<HTMLAnchorElement>('[data-track="whatsapp_click"]');
+        const call = $<HTMLAnchorElement>('[data-track="call_click"]');
+        if (status) {
+          status.hidden = false;
+          status.className = 'form-status form-status--error';
+          status.innerHTML = `Couldn't send just now. <a href="${wa?.href || '/contact/'}">WhatsApp us</a> or <a href="${call?.href || '/contact/'}">call</a>, or try again.`;
+        } else {
+          fErr.textContent = 'Could not send just now. Please try again or WhatsApp us.';
+        }
+        track('quote_submit_error', { location: form.dataset.location });
+      });
+  });
+});
+
+
+/* ---------- Partner form → /api/lead ---------- */
+$$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const subject = $<HTMLInputElement>('input[name="subject"]', form);
+    if (subject) {
+      const agency = ($<HTMLInputElement>('input[name="agency"]', form)?.value || '').trim();
+      const name = ($<HTMLInputElement>('input[name="name"]', form)?.value || '').trim();
+      subject.value = `Partner enquiry: ${agency || name || 'Agency'}`;
+    }
+    const btn = $<HTMLButtonElement>('button[type="submit"]', form);
+    const status = $('[data-form-status]', form);
+    const setBusy = (busy: boolean) => {
+      if (!btn) return;
+      btn.disabled = busy;
+      btn.textContent = busy
+        ? (btn.dataset.submitLoading || 'Sending…')
+        : (btn.dataset.submitLabel || 'Send partner enquiry');
+    };
+    setBusy(true);
+    if (status) {
+      status.hidden = false;
+      status.className = 'form-status form-status--pending';
+      status.textContent = 'Sending your partner enquiry…';
+    }
+    fetch('/api/lead', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error('submit_failed');
+        if (status) {
+          status.className = 'form-status form-status--ok';
+          status.textContent = 'Sent — taking you to the next step…';
+        }
+        location.href = '/thank-you/';
+      })
+      .catch(() => {
+        setBusy(false);
+        const wa = $<HTMLAnchorElement>('[data-track="whatsapp_click"]');
+        const call = $<HTMLAnchorElement>('[data-track="call_click"]');
+        if (status) {
+          status.hidden = false;
+          status.className = 'form-status form-status--error';
+          status.innerHTML = `Couldn't send just now. <a href="${wa?.href || '/contact/'}">WhatsApp us</a> or <a href="${call?.href || '/contact/'}">call</a>, or try again.`;
+        }
+        track('partner_submit_error');
+      });
   });
 });
 

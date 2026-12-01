@@ -6,9 +6,9 @@ Built from the `bond-cleaning-brisbane-co-website-kit` plus the build brief. Con
 
 | | |
 |---|---|
-| **Preview (noindex)** | [bond-cleaning-brisbane-co.netlify.app](https://bond-cleaning-brisbane-co.netlify.app) |
+| **Preview (noindex)** | Vercel preview URL (auto noindex) |
 | **Production domain** | [bondcleaningco.com](https://bondcleaningco.com) *(not live yet)* |
-| **Stack** | Astro 7 · static HTML · Netlify Forms · Netlify hosting |
+| **Stack** | Astro 7 · static HTML · Vercel + `/api/lead` SMTP |
 | **Node** | 22 |
 | **Pages built** | **62** |
 
@@ -19,7 +19,7 @@ Built from the `bond-cleaning-brisbane-co-website-kit` plus the build brief. Con
 - Local bond cleaner for **tenants moving out** (and property managers on the Northside).
 - Positioning: **fixed price**, **photo-proof**, **inspection ready**, with a free re-clean if the agent flags anything cleaned.
 - SEO-led site: homepage, hubs, 22 service pages, 20 suburb pages, checklist magnet, FAQ, blog, legal, quote funnel.
-- **No backend app** — Netlify Forms for quotes; analytics via GA4/GTM when IDs are set.
+- **Leads** — Vercel function `/api/lead` emails quotes to `sales@` via Outlook SMTP; analytics via GA4/GTM when IDs are set.
 
 ---
 
@@ -46,8 +46,8 @@ Photo crops for the before/after slider were generated with `node scripts/crop-p
 | Framework | [Astro](https://astro.build) 7.3 (static / `output: "static"`) |
 | Sitemap | `@astrojs/sitemap` |
 | Images | Astro `<Image>` + Sharp |
-| Hosting | Netlify (`netlify.toml`: Node 22, security headers, CSP) |
-| Forms | Netlify Forms (`quote`, `partner`) → `/thank-you/` |
+| Hosting | Vercel (`vercel.json`: security headers, CSP, `/api/lead`) |
+| Forms | `quote` + `partner` → `/api/lead` (Outlook SMTP) → `/thank-you/` |
 | Design | Custom design system in `src/styles/global.css` |
 | Fonts | **Cabinet Grotesk** (display) + **General Sans** (UI/body) — self-hosted |
 | Brand colour | Navy + Mint (mint used sparingly as accent) |
@@ -195,9 +195,9 @@ Exactly as written on Google. Homepage, service pages, and `/reviews/` pick them
 
 ### Forms & tracking
 
-- **Quote form** → Netlify Form `quote` → `/thank-you/`
-- **Partner form** → Netlify Form `partner` → `/thank-you/`
-- Photo upload: **3 optional files** (Netlify limit: one file per field; ~8 MB total)
+- **Quote form** → `/api/lead` (`form-name=quote`) → Outlook SMTP → `/thank-you/`
+- **Partner form** → `/api/lead` (`form-name=partner`) → Outlook SMTP → `/thank-you/`
+- Photo upload: **3 optional files** (Vercel body limit ~4 MB total; emailed as attachments)
 - `dataLayer` events ready: `call_click`, `whatsapp_click`, `quote_step1`, `quote_submit`
 - Set `ga4Id` / `gtmId` in `site.ts` at go-live
 
@@ -211,10 +211,10 @@ Exactly as written on Google. Homepage, service pages, and `/reviews/` pick them
 
 | Context | Indexable? |
 |---|---|
-| `SITE_URL=https://bondcleaningco.com` and `NOINDEX` not set | **Yes** |
-| `*.netlify.app`, deploy previews, branch deploys | **Noindex** (`X-Robots-Tag` + robots meta) |
+| `SITE_URL=https://bondcleaningco.com`, Production, `NOINDEX` not set | **Yes** |
+| Vercel Preview / Development (`VERCEL_ENV`) | **Noindex** (robots meta) |
 
-Go-live = set production env `SITE_URL=https://bondcleaningco.com` and redeploy. That fixes canonicals, sitemap, OG, and schema URLs.
+Go-live = set production env `SITE_URL=https://bondcleaningco.com` + SMTP_* and redeploy. That fixes canonicals, sitemap, OG, schema, and lead email.
 
 ---
 
@@ -258,17 +258,17 @@ More detail: `DEVELOPER-HANDOFF.md`, `content-coverage.md`.
 - [ ] FAQ A8 (bond claim evidence within 14 days): RTA/lawyer check wording
 - [ ] Real jobs per suburb (`realJob`) and real Google reviews (`reviews.json`)
 - [ ] GA4 or GTM ID (`ga4Id` / `gtmId`)
-- [ ] **TODO:** Netlify UI → Forms → notifications → email for `quote` and `partner`
+- [ ] **TODO:** Vercel env SMTP_* (see `.env.example`) so `/api/lead` emails `sales@`
 
 ---
 
 ## Go-live checklist
 
 1. Buy `bondcleaningco.com` (ideally also `.com.au` → redirect to `.com`).
-2. Netlify → Domain management → add domain (HTTPS automatic).
-3. Set `SITE_URL=https://bondcleaningco.com` (production) and **redeploy** (removes noindex; fixes canonicals/sitemap/OG/schema).
+2. Vercel → Domains → add `bondcleaningco.com` (HTTPS automatic).
+3. Set Production env `SITE_URL=https://bondcleaningco.com` + SMTP_* (`.env.example`) and **redeploy**.
 4. Fill `site.ts` open items; set `confirmed` for each signed-off promise.
-5. Add form notification email in Netlify UI.
+5. Submit a test quote and confirm Outlook receives the full lead email.
 6. Add GA4/GTM IDs.
 7. Submit `https://bondcleaningco.com/sitemap-index.xml` to Google Search Console **and** Bing Webmaster Tools.
 8. Build Google Business Profile (name, identity, categories, services, 20 areas). Website:  

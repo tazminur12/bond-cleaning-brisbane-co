@@ -4,56 +4,125 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { business } from '../config/site';
-import { telHref, waHref, t } from '../lib/tpl';
----
-<BaseLayout title="Thank You | Bond Cleaning Brisbane Co." description="Thanks for your quote request." noindex bodyClass="page-core">
-  <PageHero eyebrow="Request received" h1="Thanks. Your fixed price is on its way.">
-    <p class="lead" set:html={t("We'll text you a fixed price within {replyTime} during business hours. If you sent photos, they're with your coordinator now.")} />
-    <div class="btn-row">
-      <a class="btn btn--mint btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you"><Icon name="phone" />Urgent? Call {business.phone}</a>
-      <a class="btn btn--secondary btn--lg" href={waHref('Hi, I just sent a quote request. Here are some photos:')} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you"><Icon name="whatsapp" />Send more photos</a>
-    </div>
-    <Fragment slot="aside">
-      <div class="thank-hero-aside">
-        <img
-          class="thank-hero-aside__seal"
-          src="/images/brand/seal.svg"
-          alt="Bond Cleaning Brisbane Co. Inspection Ready seal"
-          width="200"
-          height="200"
-          decoding="async"
-        />
-      </div>
-    </Fragment>
-  </PageHero>
+import { telHref, waHref, waIsSeparate, waDisplay, hasGbpReview, t } from '../lib/tpl';
 
-  <section class="section section--sand section--thank-next" aria-labelledby="next-h2">
-    <div class="container">
-      <div class="thank-next__intro">
-        <h2 id="next-h2">What happens next</h2>
+const failed = Astro.url.searchParams.get('error') === '1';
+const waMsg = failed
+  ? "Hi, my quote form didn't send. Can you help me get a price?"
+  : 'Hi, I just sent a quote request. Happy to send more photos if useful.';
+const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
+---
+<BaseLayout
+  title={failed ? 'Almost there | Bond Cleaning Brisbane Co.' : 'Thank You | Bond Cleaning Brisbane Co.'}
+  description={failed ? 'Your quote request needs a quick retry or a WhatsApp message.' : 'Thanks for your quote request.'}
+  noindex
+  bodyClass="page-core"
+>
+  {failed ? (
+    <PageHero eyebrow="Send interrupted" h1="We didn't get that quote just now.">
+      <p class="lead">The form didn't reach us. Try again from the homepage, or message us on WhatsApp / call — we'll price it from there.</p>
+      <div class="btn-row">
+        <a class="btn btn--mint btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you-error"><Icon name="whatsapp" />{waLabel}</a>
+        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you-error"><Icon name="phone" />Call {business.phone}</a>
+        <a class="btn btn--secondary btn--lg" href="/#quote">Try the form again</a>
       </div>
-      <ol class="walk thank-next__walk">
-        <li class="reveal" style="--i:0"><h3>Your fixed price</h3><p set:html={t('By text or your chosen channel, within {replyTime} during business hours.')} /></li>
-        <li class="reveal" style="--i:1"><h3>Written confirmation</h3><p>Date, arrival window, what's included and what isn't.</p></li>
-        <li class="reveal" style="--i:0"><h3>The clean and your photo report</h3><p>Emailed the same day with your tax invoice.</p></li>
-        <li class="reveal" style="--i:1"><h3>The agent signs off</h3><p>If they send a list, forward it and we come back free.</p></li>
-      </ol>
-    </div>
-  </section>
+      <Fragment slot="aside">
+        <div class="thank-hero-aside thank-hero-aside--alert" role="status">
+          <p class="thank-hero-aside__kicker">Quick fix</p>
+          <p class="thank-hero-aside__note">WhatsApp a suburb, bed count and a couple of photos — same reply time as the form.</p>
+        </div>
+      </Fragment>
+    </PageHero>
+  ) : (
+    <PageHero eyebrow="Request received" h1="Thanks — your free quote is on its way.">
+      <p class="lead" set:html={t("We'll reply within {replyTime} during business hours, the way you chose on the form. Keep your phone handy.")} />
+      <div class="btn-row">
+        <a class="btn btn--mint btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you"><Icon name="whatsapp" />Send photos on WhatsApp</a>
+        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you"><Icon name="phone" />Urgent? Call {business.phone}</a>
+      </div>
+      {waIsSeparate() && (
+        <p class="thank-wa-note">Calls: {business.phone}. WhatsApp: {waDisplay()}.</p>
+      )}
+      <Fragment slot="aside">
+        <div class="thank-hero-aside">
+          <img
+            class="thank-hero-aside__seal"
+            src="/images/brand/seal.svg"
+            alt="Bond Cleaning Brisbane Co. Inspection Ready seal"
+            width="200"
+            height="200"
+            decoding="async"
+          />
+        </div>
+      </Fragment>
+    </PageHero>
+  )}
+
+  {!failed && (
+    <section class="section section--sand section--thank-next" aria-labelledby="next-h2">
+      <div class="container">
+        <div class="thank-next__intro">
+          <h2 id="next-h2">What happens next</h2>
+          <p class="thank-next__sub">Four clear steps from quote to bond back.</p>
+        </div>
+        <ol class="walk thank-next__walk">
+          <li class="reveal" style="--i:0">
+            <h3>Your fixed price</h3>
+            <p set:html={t('By text, WhatsApp, call or email — within {replyTime} in business hours.')} />
+          </li>
+          <li class="reveal" style="--i:1">
+            <h3>Written confirmation</h3>
+            <p>Date, arrival window, what's included and what isn't — in writing before we start.</p>
+          </li>
+          <li class="reveal" style="--i:0">
+            <h3>Clean + photo report</h3>
+            <p>Same-day photo report and tax invoice by email when the job is done.</p>
+          </li>
+          <li class="reveal" style="--i:1">
+            <h3>Agent sign-off</h3>
+            <p set:html={t('If they send a list within {guaranteeDays}, forward it — we come back under the Bond Back Guarantee.')} />
+          </li>
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="section section--thank-more" aria-labelledby="wait-h2">
     <div class="container">
       <div class="thank-more">
         <article class="thank-card reveal" style="--i:0">
-          <h2 id="wait-h2">While you wait</h2>
+          <h2 id="wait-h2">{failed ? 'Useful while you message us' : 'While you wait'}</h2>
           <p>Tick through the <a href="/bond-cleaning-checklist/">QLD bond cleaning checklist</a>, or read <a href="/blog/what-brisbane-property-managers-check-at-a-final-inspection/">what property managers check at a final inspection</a>.</p>
+          <a class="btn btn--secondary" href="/bond-cleaning-checklist/">Open the checklist</a>
         </article>
-        <article class="thank-card thank-card--navy reveal" style="--i:1">
-          <h2>Got your bond back?</h2>
-          <p>If we've already cleaned for you, a short Google review helps other renters find a cleaner they can trust.</p>
-          <a class="btn btn--mint" href={business.gbpReviewLink} rel="noopener">Leave a Google review</a>
-        </article>
+        {hasGbpReview() ? (
+          <article class="thank-card thank-card--navy reveal" style="--i:1">
+            <h2>Already got your bond back?</h2>
+            <p>A short Google review helps the next renter pick a cleaner they can trust. One minute is enough.</p>
+            <a class="btn btn--mint" href={business.gbpReviewLink} target="_blank" rel="noopener" data-track="review_click" data-track-location="thank-you">Leave a Google review</a>
+          </article>
+        ) : (
+          <article class="thank-card thank-card--navy reveal" style="--i:1">
+            <h2>Need us sooner?</h2>
+            <p set:html={t('Call {phone} or WhatsApp a suburb, beds and move-out date — we reply in {replyTime} during business hours.')} />
+            <div class="btn-row">
+              <a class="btn btn--mint" href={telHref()} data-track="call_click" data-track-location="thank-you-more"><Icon name="phone" />Call now</a>
+              <a class="btn btn--outline-light" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you-more"><Icon name="whatsapp" />{waLabel}</a>
+            </div>
+          </article>
+        )}
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const w = window as unknown as { dataLayer: Record<string, unknown>[] };
+  w.dataLayer = w.dataLayer || [];
+  if (params.get('error') === '1') {
+    w.dataLayer.push({ event: 'quote_submit_error', page_path: location.pathname });
+  } else {
+    w.dataLayer.push({ event: 'quote_submit_success', page_path: location.pathname });
+  }
+</script>

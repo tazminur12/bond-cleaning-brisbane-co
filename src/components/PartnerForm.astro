@@ -1,13 +1,14 @@
 ---
-/** "Become a partner agency" form (Netlify form "partner"). */
+/** "Become a partner agency" form → Vercel /api/lead (Outlook SMTP). */
 interface Props { id?: string }
 const { id = 'p' } = Astro.props;
 const f = (n: string) => `${id}-${n}`;
 ---
 <div class="quote-card" id="partner" data-quote-card>
-  <form name="partner" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+  <form name="partner" method="POST" action="/api/lead" enctype="multipart/form-data" data-partner-form>
     <input type="hidden" name="form-name" value="partner" />
     <input type="hidden" name="subject" value="New partner agency enquiry" />
+
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
     <p class="quote-card__title">Become a partner agency</p>
     <p class="quote-card__sub">Priority slots, one coordinator, a photo report on every job.</p>
@@ -25,7 +26,8 @@ const f = (n: string) => `${id}-${n}`;
           <select class="select" id={f('turnovers')} name="turnovers"><option>1–5</option><option>6–15</option><option>16–30</option><option>30+</option></select></div>
       </div>
       <div class="field"><label for={f('notes')}>Suburbs and anything else</label><textarea class="textarea" id={f('notes')} name="notes" rows="3"></textarea></div>
-      <button class="btn btn--primary btn--block btn--lg" type="submit">Send partner enquiry</button>
+      <div class="form-status" data-form-status hidden role="status" aria-live="polite"></div>
+      <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit-label="Send partner enquiry" data-submit-loading="Sending…">Send partner enquiry</button>
     </div>
     <p class="form-micro">One reply from your coordinator. No mailing lists.</p>
   </form>

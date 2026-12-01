@@ -51,7 +51,7 @@ The stack is Astro 7 (static output) with plain CSS and a small amount of vanill
 - **Brand palette:** navy `#12304A` / `#0B1F31`, mint `#3DDC97` as an accent only (never mint text on white), fonts Poppins 700 for headings and Inter for body. Logos are in `public/images/brand/`.
 - **No stock or AI images** of people or "our work". Use only the supplied photos in `src/assets/photos/`.
 - **No reviews, star ratings, review counts or "years in business"** anywhere.
-- **Forms:** keep `data-netlify="true"`, the hidden `form-name`, the honeypot and every field `name`, or Netlify will stop receiving quotes. `public/__forms.html` must match the live form fields.
+- **Forms:** POST to `/api/lead` (Vercel). Keep hidden `form-name`, honeypot `bot-field`, and every field `name`. SMTP env vars are required on Vercel or leads will not email.
 - **Tracking hooks:** keep `data-track="call_click"` / `"whatsapp_click"` on call and WhatsApp buttons.
 - **Accessibility:** tap targets at least 44px, visible focus rings, labels on every input, `prefers-reduced-motion` respected.
 - **Performance:** keep Lighthouse mobile at 95+. Don't add heavy libraries, carousels, pop-ups or autoplay.
@@ -69,4 +69,4 @@ Please also check the site at 360px, 768px, 1024px and 1440px wide with no sidew
 
 ## Deployment
 
-Netlify builds the site from `netlify.toml` (base folder `bond-cleaning-brisbane-co`, command `npm run build`, publish `dist`). See `README.md` for the full setup and go-live steps.
+Vercel builds from `vercel.json` (`npm run build` → `dist`, plus `api/lead.mjs`). Set `SITE_URL=https://bondcleaningco.com` and SMTP_* secrets on the Production environment. See `README.md` and `.env.example`.

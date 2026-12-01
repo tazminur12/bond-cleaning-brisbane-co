@@ -4,26 +4,39 @@ import sitemap from '@astrojs/sitemap';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 
 // SITE_URL drives canonicals, sitemap, Open Graph and schema.
-// Preview: the Netlify URL (Netlify sets URL automatically). Production: https://bondcleaningco.com
-const PRODUCTION_URL = 'https://bondcleaningco.com';
-const SITE_URL = (process.env.SITE_URL || process.env.URL || PRODUCTION_URL).replace(/\/$/, '');
+// Live domain: www.bondcleaningbrisbaneco.com.au (also allow bondcleaningco.com).
+const PRODUCTION_URLS = [
+  'https://www.bondcleaningbrisbaneco.com.au',
+  'https://bondcleaningbrisbaneco.com.au',
+  'https://bondcleaningco.com',
+  'https://www.bondcleaningco.com',
+];
+const DEFAULT_SITE = 'https://www.bondcleaningbrisbaneco.com.au';
+const SITE_URL = (
+  process.env.SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+  process.env.URL ||
+  DEFAULT_SITE
+).replace(/\/$/, '');
 
-// The site is indexable only when it is built for the real domain and NOINDEX isn't set.
-// Every other build (the netlify.app preview, deploy previews, branch deploys) sends
-// X-Robots-Tag: noindex and a robots noindex meta tag. Go-live = set SITE_URL to the domain.
-const INDEXABLE = SITE_URL === PRODUCTION_URL && process.env.NOINDEX !== 'true';
+// Indexable only on a real production domain, never on Vercel preview/dev or when NOINDEX=true.
+const INDEXABLE =
+  PRODUCTION_URLS.includes(SITE_URL) &&
+  process.env.NOINDEX !== 'true' &&
+  process.env.VERCEL_ENV !== 'preview' &&
+  process.env.VERCEL_ENV !== 'development';
 process.env.PUBLIC_INDEXABLE = INDEXABLE ? 'true' : 'false';
 
-/** Writes the noindex header for non-production builds into dist/_headers. */
+/** Writes robots noindex meta support file; Vercel headers live in vercel.json. */
 function previewNoindex() {
   return {
     name: 'preview-noindex',
     hooks: {
       'astro:build:done': ({ dir }) => {
+        if (INDEXABLE) return;
         const file = new URL('_headers', dir);
         const existing = existsSync(file) ? readFileSync(file, 'utf8') : '';
-        const rule = INDEXABLE ? '' : '/*\n  X-Robots-Tag: noindex, nofollow\n';
-        writeFileSync(file, existing + rule);
+        writeFileSync(file, existing + '/*\n  X-Robots-Tag: noindex, nofollow\n');
       },
     },
   };

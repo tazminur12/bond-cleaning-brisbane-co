@@ -1,6 +1,6 @@
 ---
 /**
- * Three-step quote form (Netlify Forms).
+ * Three-step quote form → Vercel /api/lead (Outlook SMTP).
  * Step 1: suburb, bedrooms, bathrooms, carpets.
  * Step 2: contact and property details.
  * Step 3: optional add-ons, photos, notes, consent + submit.
@@ -30,9 +30,7 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
   <form
     name="quote"
     method="POST"
-    action="/thank-you/"
-    data-netlify="true"
-    netlify-honeypot="bot-field"
+    action="/api/lead"
     enctype="multipart/form-data"
     data-quote-form
     data-location={location}
@@ -170,7 +168,7 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
         </fieldset>
 
         <div class="field field--photos form-step3__photos">
-          <span class="field-label">Photos <span class="hint">(optional, up to 3, 8 MB total)</span></span>
+          <span class="field-label">Photos <span class="hint">(optional, up to 3, 4 MB total)</span></span>
           <div class="photo-row">
             <label class="photo-tile" for={f('photo1')}>
               <input class="photo-tile__input" id={f('photo1')} name="photo_1" type="file" accept="image/*" aria-label="Photo 1" />
@@ -197,8 +195,9 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
         <div class="form-step3__submit">
           <label class="check"><input type="checkbox" name="consent" value="Yes" required id={f('consent')} />OK to contact me about this quote</label>
           <span class="error" data-consent-error></span>
+          <div class="form-status" data-form-status hidden role="status" aria-live="polite"></div>
           <div class="form-step2__actions">
-            <button class="btn btn--primary btn--lg" type="submit">Send for my free quote</button>
+            <button class="btn btn--primary btn--lg" type="submit" data-submit-label="Send for my free quote" data-submit-loading="Sending…">Send for my free quote</button>
             <button class="form-back" type="button" data-back>← Back</button>
           </div>
         </div>

@@ -98,7 +98,36 @@ export function plain(input: string): string {
 }
 
 export const telHref = () => `tel:${business.phoneE164}`;
+
+/** Digits for wa.me — falls back to phone if WhatsApp field empty/placeholder. */
+export const waDigits = (): string => {
+  const raw = (business.whatsapp || '').replace(/\D/g, '');
+  if (raw && !business.whatsapp.includes('[')) return raw;
+  return (business.phoneE164 || '').replace(/\D/g, '');
+};
+
+/** True when WhatsApp number is intentionally different from the call number. */
+export const waIsSeparate = (): boolean => {
+  const wa = waDigits();
+  const phone = (business.phoneE164 || '').replace(/\D/g, '');
+  return !!wa && !!phone && wa !== phone;
+};
+
+/** AU-style display for WhatsApp when it differs from phone (e.g. 0485 904 699). */
+export const waDisplay = (): string => {
+  const d = waDigits();
+  if (d.startsWith('61') && d.length >= 11) {
+    const local = `0${d.slice(2)}`;
+    return local.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  }
+  return business.phone;
+};
+
 export const waHref = (msg = "Hi, I'd like a bond clean quote for a [x] bed in [suburb]") =>
-  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(msg)}`;
+  `https://wa.me/${waDigits()}?text=${encodeURIComponent(msg)}`;
+
+export const hasGbpReview = (): boolean =>
+  !!business.gbpReviewLink && !business.gbpReviewLink.includes('[');
+
 export const mailHref = (to: 'info' | 'sales' = 'info') =>
   `mailto:${to === 'sales' ? business.emailSales : business.email}`;
