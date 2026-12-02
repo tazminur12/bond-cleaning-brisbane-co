@@ -15,7 +15,7 @@ export const carpet: ServiceContent[] = [
 <p>Our end of lease carpet cleaning in Brisbane covers bedrooms, living areas and stairs across the Northside, booked on the same day as your bond clean. Standalone carpet cleans are quoted in writing within {replyTime}.</p>`,
     heroPhoto: 'carpet',
     heroAlt: 'End of lease carpet cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
-    photos: ['carpet'],
+    photos: ['carpet', 'bedroomCarpet', 'stairCarpet'],
     problem: {
       h2: 'Do the carpets really need doing?',
       quotes: ['"The agent just said \'carpets need to be professionally cleaned\'. Do they?"', '"The last carpet cleaner left them soaking wet the night before the inspection."'],
@@ -80,9 +80,9 @@ export const carpet: ServiceContent[] = [
     icon: 'droplet',
     intro: `<p>Wine, coffee, makeup, rust and mystery marks. We treat stains before steam cleaning and tell you honestly which ones will lift and which are permanent, so there are no surprises at inspection.</p>
 <p>Our carpet stain removal in Brisbane is for renters with a mark the agent will spot, booked on its own or with a carpet steam clean. Spot treatment is included with every carpet clean; stain-only visits are quoted from a photo within {replyTime}.</p>`,
-    heroPhoto: 'carpet',
+    heroPhoto: 'carpetStain',
     heroAlt: 'Carpet stain removal Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
-    photos: ['carpet'],
+    photos: ['carpetStain', 'carpet'],
     problem: {
       h2: 'Paying for stains that never come out',
       quotes: ['"I paid for stain removal and the red wine mark was still there."'],
@@ -208,9 +208,9 @@ export const carpet: ServiceContent[] = [
     icon: 'bed',
     intro: `<p>Leaving a furnished rental, or just want a fresh bed? We steam clean and deodorise mattresses, treat stains, and leave them dry enough to use the same day.</p>
 <p>Our mattress cleaning in Brisbane is booked with a furnished bond clean or on its own, for singles through to kings. From {price:mattress} a mattress, quoted within {replyTime}, usually dry in {dryMattress}.</p>`,
-    heroPhoto: 'carpet',
+    heroPhoto: 'mattress',
     heroAlt: 'Mattress cleaning Brisbane uses the same hot water extraction as this bedroom carpet, shown before and after steam cleaning during a Brisbane bond clean',
-    photos: ['carpet'],
+    photos: ['mattress'],
     problem: {
       h2: 'Mattresses on the inventory',
       quotes: ['"The inventory listed the mattress as \'clean, no stains\'. It wasn\'t any more."'],
@@ -267,9 +267,9 @@ export const carpet: ServiceContent[] = [
     icon: 'sofa',
     intro: `<p>Fabric and leather sofas, dining chairs and ottomans, cleaned on site. Ideal for furnished rentals at the end of a lease, or for your own furniture before you move it into a new place.</p>
 <p>Our upholstery cleaning in Brisbane is priced per seat from {price:sofaSeat}, quoted within {replyTime}, and usually dry in a few hours.</p>`,
-    heroPhoto: 'carpet',
+    heroPhoto: 'bedroomCarpet',
     heroAlt: 'Upholstery cleaning Brisbane uses the same hot water extraction as this bedroom carpet, shown before and after steam cleaning in Brisbane',
-    photos: ['carpet'],
+    photos: ['bedroomCarpet', 'carpet'],
     problem: {
       h2: 'Furniture on the inventory, and fabric you don\'t want ruined',
       quotes: ['"I was scared a cleaner would shrink the sofa covers."'],

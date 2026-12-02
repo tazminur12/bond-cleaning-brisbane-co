@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import ReviewQuote from '../components/ReviewQuote.astro';
 import AreasGrid from '../components/AreasGrid.astro';
 import AskBox from '../components/AskBox.astro';
 import { business } from '../config/site';
@@ -23,6 +24,7 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
       <li><Icon name="clock" /><span>{business.hours}</span></li>
       <li><Icon name="pin" /><span>{business.serviceArea}</span></li>
     </ul>
+    <ReviewQuote placement="contact" class="review-pull--contact" />
     <div class="contact-notice" role="note">
       <p class="mb-0"><strong>End of month books out.</strong> Most leases end in the last few days of the month. Lock your date as soon as your removalist is booked.</p>
     </div>

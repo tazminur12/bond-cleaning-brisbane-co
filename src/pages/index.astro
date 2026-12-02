@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import PromiseChips from '../components/PromiseChips.astro';
+import ReviewQuote from '../components/ReviewQuote.astro';
 import TrustRow from '../components/TrustRow.astro';
 import IncludedRooms from '../components/IncludedRooms.astro';
 import Pains from '../components/Pains.astro';
@@ -27,7 +28,7 @@ import { business, serviceGroups } from '../config/site';
 import { servicesInGroup, serviceBySlug } from '../lib/data';
 import { serviceShort } from '../content/services/index';
 import { pick } from '../data/faqs';
-import { type PhotoKey } from '../data/photos';
+import { homePhotos, type PhotoKey } from '../data/photos';
 import { t, telHref, waHref, flagOn } from '../lib/tpl';
 import { website, faqPage } from '../lib/schema';
 
@@ -39,11 +40,11 @@ const groupH2: Record<string, string> = {
   carpet: 'Carpet and upholstery cleaning for the bond',
   addon: 'Add-ons agents look for',
 };
-/** Featured services with real job photography (existing assets only). */
+/** Featured services with real job photography from the photo pack. */
 const featuredServices: { slug: string; photo: PhotoKey }[] = [
-  { slug: 'end-of-lease-cleaning-brisbane', photo: 'shower' },
+  { slug: 'end-of-lease-cleaning-brisbane', photo: 'bathroom' },
   { slug: 'oven-cleaning-brisbane', photo: 'oven' },
-  { slug: 'carpet-steam-cleaning-brisbane', photo: 'carpet' },
+  { slug: 'carpet-steam-cleaning-brisbane', photo: 'bedroomCarpet' },
 ];
 const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
 ---
@@ -65,12 +66,16 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
             <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="home-hero"><Icon name="phone" />Call {business.phone}</a>
           </div>
           <PromiseChips />
+          <ReviewQuote placement="home-hero" class="review-pull--hero" />
         </div>
         <div class="hero__form">
           <QuoteForm id="qh" anchor location="home-hero" />
         </div>
       </div>
-      <TrustRow />
+      <div class="home-trust-strip">
+        <TrustRow />
+        <ReviewQuote placement="home-trust" class="review-pull--trust" />
+      </div>
     </div>
   </section>
 
@@ -131,7 +136,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
         </div>
         <p class="section-head__aside">Real results from our bond and end of lease cleans across Brisbane's Northside. These are the spots property managers check first at the exit inspection.</p>
       </div>
-      <PhotoGrid animate={false} eagerCount={6} />
+      <PhotoGrid keys={homePhotos} animate={false} eagerCount={4} />
       <div class="proof-foot">
         <a class="btn btn--secondary btn--lg" href="/our-work/">See all our before and after bond cleans <Icon name="arrowRight" /></a>
       </div>
@@ -323,8 +328,8 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
     <div class="container"><NeverDo /></div>
   </section>
 
-  <!-- 15. Reviews: hidden until real Google reviews are added to src/data/reviews.json -->
-  <Reviews />
+  <!-- 15. Reviews -->
+  <Reviews h2="What our customers are saying" limit={7} />
 
   <!-- 16. FAQs -->
   <section class="section section--faq surface-ivory" aria-labelledby="faq-h2">

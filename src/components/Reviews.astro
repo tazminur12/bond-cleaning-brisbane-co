@@ -1,36 +1,54 @@
 ---
 /**
- * Real Google reviews only, pasted into src/data/reviews.json:
- * [{ "name": "First name as on Google", "suburb": "Kedron", "date": "2026-11-02", "text": "...", "url": "https://g.page/..." }]
- * Renders nothing while the file is empty. Never add AggregateRating schema for these.
+ * Real customer reviews from src/data/reviews.json (Reviews Website Brief).
+ * HTML text only — no star icons, no AggregateRating / review schema.
  */
 import reviews from '../data/reviews.json';
 import { business } from '../config/site';
-interface Props { h2?: string; limit?: number }
-const { h2 = 'What our customers say on Google', limit = 6 } = Astro.props;
-type Review = { name: string; suburb?: string; date: string; text: string; url?: string };
+
+interface Props { h2?: string; limit?: number; showHead?: boolean }
+const { h2 = 'What our customers are saying', limit = 50, showHead = true } = Astro.props;
+
+type Review = {
+  id: string;
+  name: string;
+  text: string;
+  tags?: string[];
+  suburb?: string;
+  date?: string;
+  url?: string;
+};
+
 const list = (reviews as Review[]).slice(0, limit);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
 ---
 {list.length > 0 && (
   <section class="section section--reviews" aria-labelledby="reviews-h2">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Google reviews</p>
-        <h2 id="reviews-h2">{h2}</h2>
-      </div>
+      {showHead && (
+        <div class="section-head">
+          <p class="eyebrow">Customer reviews</p>
+          <h2 id="reviews-h2">{h2}</h2>
+        </div>
+      )}
+      {!showHead && <h2 id="reviews-h2" class="visually-hidden">{h2}</h2>}
       <div class="reviews-grid">
         {list.map((r, i) => (
-          <figure class="review-card reveal" style={`--i:${i % 3}`}>
+          <figure class="review-card reveal" id={r.id} style={`--i:${i % 3}`}>
             <span class="review-card__mark" aria-hidden="true">“</span>
             <blockquote class="review-card__quote">{r.text}</blockquote>
             <figcaption class="review-card__meta">
-              <span class="review-card__who">{r.name}{r.suburb && `, ${r.suburb}`}</span>
-              <span class="review-card__date">{fmt(r.date)}</span>
+              <span class="review-card__who">{r.name}{r.suburb ? `, ${r.suburb}` : ''}</span>
+              {r.date && <span class="review-card__date">{fmt(r.date)}</span>}
               {r.url && (
                 <a class="review-card__link" href={r.url} rel="noopener" target="_blank">View on Google</a>
               )}
             </figcaption>
+            {r.tags && r.tags.length > 0 && (
+              <ul class="review-card__tags">
+                {r.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            )}
           </figure>
         ))}
       </div>

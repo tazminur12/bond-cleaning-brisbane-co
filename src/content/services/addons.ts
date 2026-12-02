@@ -12,9 +12,9 @@ export const addons: ServiceContent[] = [
     icon: 'paw',
     intro: `<p>Had a dog or cat in the rental? Your lease may require a professional carpet clean and flea treatment at the end. We bundle the bond clean, carpet steam clean and pet hair removal, and arrange flea treatment through {pestPartner}, so you get one booking and every receipt the agent asks for.</p>
 <p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. The full bundle is a fixed price from {price:packagePet} for a 2-bed, quoted within {replyTime}.</p>`,
-    heroPhoto: 'carpet',
+    heroPhoto: 'bedroomCarpet',
     heroAlt: 'Pet owner bond cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
-    photos: ['carpet', 'fan', 'laundry'],
+    photos: ['bedroomCarpet', 'carpetStain'],
     problem: {
       h2: 'Three bookings, three receipts, one inspection',
       quotes: ['"We paid for pest control and it was never done."', '"I didn\'t know if the pet clause meant carpets, fleas or both."'],
@@ -83,7 +83,7 @@ export const addons: ServiceContent[] = [
 <p>Our oven cleaning in Brisbane is included in every bond clean, and available on its own for renters and owners on the Northside. A heavy build-up deep clean is {price:ovenDeep}, quoted from a photo within {replyTime}, and takes 1 to 2 hours.</p>`,
     heroPhoto: 'oven',
     heroAlt: 'Oven cleaning Brisbane: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
-    photos: ['oven', 'cupboard'],
+    photos: ['oven', 'ovenDoor'],
     problem: {
       h2: 'Streaky glass and a greasy filter',
       quotes: ['"The agent opened the oven, saw streaks between the glass, and that was a $90 deduction."'],
@@ -141,9 +141,9 @@ export const addons: ServiceContent[] = [
     icon: 'window',
     intro: `<p>Window tracks and sliding door tracks are among the most common items on a bond claim. We clean glass inside and out where it's safe to reach, vacuum and wipe tracks, wash fly screens and dust blinds slat by slat.</p>
 <p>Our window cleaning in Brisbane is part of every bond clean, and bookable on its own for renters, sellers and owners. Detailed blind washing is {price:blindsDetail} a room, quoted within {replyTime}.</p>`,
-    heroPhoto: 'cupboard',
+    heroPhoto: 'showerScreen',
     heroAlt: 'Window cleaning Brisbane is part of our bond clean, shown here with a stained under-sink cupboard before and after end of lease cleaning in Brisbane',
-    photos: ['cupboard', 'fan'],
+    photos: ['showerScreen', 'kitchenSink'],
     problem: {
       h2: 'The tracks nobody looks at until the agent does',
       quotes: ['"Every window track was on the list. I didn\'t even know you were meant to clean them."'],
@@ -203,9 +203,9 @@ export const addons: ServiceContent[] = [
     icon: 'wall',
     intro: `<p>Scuffs, fingerprints and marks around light switches are included in every bond clean as spot cleaning. Full wall washing is an add-on for smoke-affected, greasy or heavily marked walls.</p>
 <p>Our wall washing in Brisbane is priced per room from {price:wallRoom}, agreed from your photos within {replyTime} and never added on the day.</p>`,
-    heroPhoto: 'laundry',
+    heroPhoto: 'timberFloor',
     heroAlt: 'Wall washing Brisbane: laundry floor and walls before and after a bond clean in Brisbane',
-    photos: ['laundry', 'cupboard'],
+    photos: ['timberFloor', 'cupboard'],
     problem: {
       h2: 'The surprise wall charge',
       quotes: ['"Halfway through, they said the walls would be another $450."'],
@@ -262,9 +262,9 @@ export const addons: ServiceContent[] = [
     icon: 'hose',
     intro: `<p>Patios, balconies, driveways and garage floors are often on the exit report, and outdoor areas count. We pressure wash hard surfaces and sweep and clean garages so the outside matches the inside.</p>
 <p>Our pressure cleaning in Brisbane is an add-on to a bond clean for house and townhouse renters, and for sellers before listing. Priced up front from {price:pressure}, quoted from photos within {replyTime}.</p>`,
-    heroPhoto: 'laundry',
+    heroPhoto: 'bathtub',
     heroAlt: 'Pressure cleaning Brisbane add-on: laundry floor and walls before and after a bond clean in Brisbane',
-    photos: ['laundry'],
+    photos: ['bathtub', 'laundry'],
     problem: {
       h2: 'Outdoor areas forgotten until the agent\'s list',
       quotes: ['"We cleaned the whole house and the agent flagged the patio and the garage."'],

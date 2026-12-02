@@ -18,7 +18,9 @@ import AreasGrid from '../AreasGrid.astro';
 import FaqList from '../FaqList.astro';
 import CtaBand from '../CtaBand.astro';
 import Reviews from '../Reviews.astro';
+import ReviewQuote from '../ReviewQuote.astro';
 import SectionBlock from './SectionBlock.astro';
+import { getReviewQuote } from '../../data/review-quotes';
 import { business, serviceGroups } from '../../config/site';
 import { photos } from '../../data/photos';
 import { serviceBySlug, kwAnchor } from '../../lib/data';
@@ -43,6 +45,7 @@ const crumbs = [
 ];
 const schema = [serviceSchema({ name: svc.name, serviceType: svc.gbp, url: svc.url, description: c.intro }), faqPage(faqs)];
 const waMsg = c.tier === 1 ? "Hi, I need an urgent bond clean. Here are photos and the agent's list:" : undefined;
+const customerQuote = getReviewQuote(svc.slug);
 ---
 <BaseLayout title={svc.title} description={svc.meta} crumbs={crumbs} schema={schema} bodyClass="page-service">
   <Fragment set:html={`<!-- Intent tier ${c.tier} · ${svc.primary} -->`} />
@@ -72,6 +75,7 @@ const waMsg = c.tier === 1 ? "Hi, I need an urgent bond clean. Here are photos a
           )}
           <PromiseChips />
           <TrustRow />
+          {customerQuote && <ReviewQuote placement={svc.slug} class="review-pull--service" />}
         </div>
         <div class="page-hero__aside">
           {c.tier === 3 ? (

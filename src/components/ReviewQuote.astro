@@ -1,0 +1,28 @@
+---
+/**
+ * Short customer quote linking to the full review on /reviews/.
+ * Copy must stay word for word from the Reviews Website Brief.
+ */
+import { getReviewQuote } from '../data/review-quotes';
+
+interface Props {
+  placement: string;
+  class?: string;
+}
+const { placement, class: className = '' } = Astro.props;
+const q = getReviewQuote(placement);
+---
+{q && (
+  <figure class:list={['review-pull', className]}>
+    <blockquote class="review-pull__quote">
+      <p>
+        <a href={`/reviews/#${q.id}`}>“{q.quote}”</a>
+      </p>
+    </blockquote>
+    <figcaption class="review-pull__who">
+      <a href={`/reviews/#${q.id}`}>{q.name}</a>
+      <span aria-hidden="true"> · </span>
+      <a class="review-pull__more" href={`/reviews/#${q.id}`}>Read full review</a>
+    </figcaption>
+  </figure>
+)}

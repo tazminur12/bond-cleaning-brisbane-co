@@ -1,5 +1,5 @@
 ---
-// Intent tier 3 (evaluating). Primary: bond cleaning brisbane reviews. Real Google reviews only (src/data/reviews.json).
+// Intent tier 3 (evaluating). Primary: bond cleaning brisbane reviews.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -11,19 +11,20 @@ import { business } from '../config/site';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews/' }];
 const hasReviews = (reviews as unknown[]).length > 0;
 ---
-<BaseLayout title="Reviews | Bond Cleaning Brisbane Co." description="Bond Cleaning Brisbane Co. reviews: real Google reviews only, plus before and after photos from our Brisbane bond cleans. If we've cleaned for you, we'd love your review." crumbs={crumbs} bodyClass="page-core">
-  <PageHero eyebrow="Real Google reviews only" h1="What Our Customers Say">
-    {!hasReviews && (
+<BaseLayout title="Reviews | Bond Cleaning Brisbane Co." description="What our customers are saying about Bond Cleaning Brisbane Co.: real reviews from Brisbane bond cleans, copied word for word." crumbs={crumbs} bodyClass="page-core">
+  <PageHero eyebrow="What our customers are saying" h1="Customer Reviews">
+    {hasReviews ? (
+      <p class="lead">Seven reviews from our first customers, shown as HTML text so search engines can read them. No star widgets and no review schema — just their words.</p>
+    ) : (
       <>
-        <p class="lead">We're new to Google. If we've cleaned for you, we'd love your review. Honest ones help other Brisbane renters choose, and they help us get better.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href={business.gbpReviewLink} rel="noopener"><Icon name="message" />Leave a review on Google</a></div>
+        <p class="lead">We're collecting our first reviews. If we've cleaned for you, we'd love your honest feedback.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href={business.gbpReviewLink} rel="noopener"><Icon name="message" />Leave a review</a></div>
       </>
     )}
-    {hasReviews && <p class="lead">Every review below is from our Google Business Profile, copied word for word, with the reviewer's name as it appears on Google.</p>}
-    <Fragment slot="aside"><img class="page-hero__seal" src="/images/brand/seal.svg" alt="Bond cleaning Brisbane reviews: real Google reviews only, the Inspection Ready seal" width="240" height="240" loading="lazy" decoding="async" /></Fragment>
+    <Fragment slot="aside"><img class="page-hero__seal" src="/images/brand/seal.svg" alt="Bond Cleaning Brisbane Co. Inspection Ready seal" width="240" height="240" loading="lazy" decoding="async" /></Fragment>
   </PageHero>
 
-  <Reviews limit={50} h2="Google reviews of our bond cleans in Brisbane" />
+  <Reviews limit={50} h2="Reviews of our bond cleans in Brisbane" />
 
   <section class="section section--bg section--promise" aria-labelledby="promise-h2">
     <div class="container">
@@ -32,15 +33,15 @@ const hasReviews = (reviews as unknown[]).length > 0;
           <p class="section-label">Our review promise</p>
           <h2 id="promise-h2">Bond cleaning Brisbane reviews you can trust</h2>
           <ul class="ticks promise-copy__ticks">
-            <li>We only show real Google reviews, never testimonials we wrote or collected ourselves.</li>
+            <li>We show real customer reviews, copied word for word, with the name as written.</li>
             <li>We never offer anything in exchange for a review.</li>
             <li>We never ask anyone to change or remove a review. If we got something wrong, tell us and we'll make it right.</li>
             <li>One brand only. No lookalike businesses reviewing each other.</li>
           </ul>
         </div>
         <aside class="promise-aside">
-          <h3>Until the reviews come in</h3>
-          <p>Judge us on the work. Below are real before and after photos from our bond cleans, and every customer gets the same dated photo report.</p>
+          <h3>Judge us on the work</h3>
+          <p>Below are real before and after photos from our bond cleans, and every customer gets the same dated photo report.</p>
         </aside>
       </div>
     </div>

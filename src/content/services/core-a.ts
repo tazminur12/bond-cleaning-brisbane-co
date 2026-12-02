@@ -12,8 +12,8 @@ export const coreA: ServiceContent[] = [
     icon: 'home',
     intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We follow the exit condition report the agent will use, clean every item on it, and come back free {reclean} if the agent flags anything.</p>
 <p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a fixed price from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>`,
-    heroPhoto: 'shower',
-    photos: ['shower', 'oven', 'cupboard'],
+    heroPhoto: 'bathroom',
+    photos: ['bathroom', 'kitchenSink', 'oven'],
     problem: {
       h2: 'The four ways an end of lease clean goes wrong',
       quotes: [
@@ -104,8 +104,8 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     icon: 'key',
     intro: `<p>Vacate cleaning, exit cleaning and bond cleaning all mean the clean you book when you leave a rental. Whatever your agent calls it, the standard is the same: the property must match the entry report, less fair wear and tear. That is the standard we clean to.</p>
 <p>Our exit cleaning in Brisbane is for tenants whose property manager has sent a "vacate clean" checklist, and for agents who need a reliable exit clean between tenants. Expect a fixed price from {price:b1} for a 1-bed, confirmed in writing within {replyTime}, and a photo report on the day.</p>`,
-    heroPhoto: 'cupboard',
-    photos: ['cupboard', 'oven', 'fan'],
+    heroPhoto: 'ensuite',
+    photos: ['ensuite', 'bathtub'],
     problem: {
       h2: 'When the agent\'s email says "vacate clean"',
       quotes: [
@@ -180,7 +180,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     intro: `<p>Moving out is a week of boxes, utilities and keys. The clean is the one part that decides whether you get your bond back. Book a fixed-price move out clean timed for after the removalists leave and before your final inspection, and we handle the rest.</p>
 <p>Our move out cleaning in Brisbane suits families and renters on the Northside who need it done in a single, well-timed day. A fixed price from {price:b1}, a reply within {replyTime}, and photos in your inbox before the inspection.</p>`,
     heroPhoto: 'laundry',
-    photos: ['laundry', 'oven', 'shower'],
+    photos: ['laundry', 'toilet'],
     problem: {
       h2: 'Moving week leaves no time to clean',
       quotes: ['"The removalists ran three hours late and the cleaners had already left."', '"The cleaner turned up while the couch was still in the lounge room."'],
@@ -250,7 +250,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     intro: `<p>Moving into a rental that wasn't cleaned properly? A move-in clean gets the place to the standard you'll be expected to leave it in, and our dated photo report doubles as evidence for your entry condition report.</p>
 <p>We do move in cleaning in Brisbane for new tenants, buyers and investors on the Northside, usually on the day you get the keys. A fixed price, often a little under a bond clean, quoted from photos within {replyTime}, from {price:b1} for a 1-bed.</p>`,
     heroPhoto: 'cupboard',
-    photos: ['cupboard', 'shower'],
+    photos: ['cupboard', 'showerScreen'],
     problem: {
       h2: 'Moving into someone else\'s mess',
       quotes: ['"The last tenant left grease in the oven and I was scared I\'d be charged for it when I left."'],
@@ -310,8 +310,8 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     icon: 'home',
     intro: `<p>Houses take longer than units: more windows and tracks, more fans, more skirting, often a garage and patio. We price houses by bedrooms and bathrooms from your photos, so a 4-bed lowset in Aspley and a Queenslander in New Farm each get an honest fixed quote.</p>
 <p>Our bond house cleaning in Brisbane is built for families in 3 to 5-bed rentals and anyone leaving a timber Queenslander. A 3-bed house starts at {price:b3}, quoted in writing within {replyTime}, and a team of two usually finishes it in most of a day.</p>`,
-    heroPhoto: 'fan',
-    photos: ['fan', 'oven', 'carpet'],
+    heroPhoto: 'timberFloor',
+    photos: ['timberFloor', 'stairCarpet', 'fan'],
     problem: {
       h2: 'Why big houses lose bonds',
       quotes: ['"The hourly rate seemed fine until it took eleven hours."', '"Nobody touched the garage or the patio, and both were on the agent\'s list."'],
@@ -385,8 +385,8 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     icon: 'building',
     intro: `<p>Apartment bond cleans live or die on details: balcony glass, sliding door tracks, the rangehood filter and the lift booking. We book the loading dock and service lift with your building manager, then clean to the agent's checklist.</p>
 <p>Our apartment end of lease cleaning in Brisbane covers studios, 1-beds and 2-beds in the CBD, Fortitude Valley, Newstead, Hamilton and Bowen Hills. Fixed prices start at {price:b1} for a studio, quoted within {replyTime}, and most units are finished in half a day.</p>`,
-    heroPhoto: 'shower',
-    photos: ['shower', 'oven', 'cupboard'],
+    heroPhoto: 'aptBathroom',
+    photos: ['aptBathroom', 'aptShower', 'aptLaundry'],
     problem: {
       h2: 'Apartments have their own bond traps',
       quotes: ['"The cleaners couldn\'t get up because nobody booked the lift."', '"The balcony glass was streaky and the agent noticed straight away."'],

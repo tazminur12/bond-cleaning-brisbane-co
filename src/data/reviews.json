@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "arantxa-s",
+    "name": "Arantxa S.",
+    "text": "We recently used this company for our bond clean, carpet cleaning, and pest control, and we couldn't be happier with the service provided. The cleaning crew did an absolutely fantastic job, and the house was presented to an exceptionally high standard. Their attention to detail was outstanding, and it was clear they took great pride in their work. The team was professional, reliable, and easy to deal with throughout the entire process. Attending the final inspection, I was extremely impressed with the quality of the clean and very grateful for all of their hard work. I would highly recommend their services to anyone needing a bond clean and would happily use them again in the future. Thank you for making a stressful time so much easier!",
+    "tags": ["Bond clean", "Carpet cleaning", "Pest control"]
+  },
+  {
+    "id": "faizan-afzal",
+    "name": "Faizan Afzal",
+    "text": "Booked Bond cleaning brisbane co for a bond clean on our 2 bedroom unit and couldn't be happier. The team spent the whole morning on it. The oven looked brand new, the carpets were steam cleaned and the bathroom grout was spotless. Our agent passed the final inspection first time and we got our full bond back.",
+    "tags": ["Bond clean", "Oven", "Carpet steam clean", "Full bond back"]
+  },
+  {
+    "id": "natasha",
+    "name": "Natasha",
+    "text": "Absolutely fantastic service from Bond cleaning brisbane co! The cleaners were friendly, professional and did such an amazing job. Everything was left spotless and the attention to detail was really impressive, the property honestly looked better than what it did when we moved in. The whole process was easy and stress-free, and I was so happy with the result. I would definitely recommend Bond cleaning brisbane co and will happily use them again!",
+    "tags": ["Bond clean"]
+  },
+  {
+    "id": "work-w",
+    "name": "Work W.",
+    "text": "The Bond cleaning brisbane Co has helped us recover our full bond! They're the best team, super friendly and on time. Their communication is top-notch, making the whole process easy and smooth again. Thanks to the team for their hard work, I'd recommend them 100%!",
+    "tags": ["Bond clean", "Full bond back"]
+  },
+  {
+    "id": "sarowar",
+    "name": "Sarowar",
+    "text": "I had a fantastic experience with Bond cleaning brisbane co. The team was professional, punctual, and did an outstanding job with the deep cleaning. Every room was left spotless, and they paid great attention to detail. Communication was excellent from start to finish, and the service was well worth the price. I highly recommend Bond cleaning brisbane co to anyone looking for reliable, high-quality cleaning services. I'll definitely be using them again!",
+    "tags": ["Deep clean"]
+  },
+  {
+    "id": "zeeshan-a",
+    "name": "Zeeshan A.",
+    "text": "Had a bond clean done by Bond cleaning brisbane co and I'm really happy with the service. The cleaner was fantastic, thorough, professional, and paid attention to the details. The whole process was easy and the team was very cooperative and responsive. Highly recommend Bond cleaning brisbane co for anyone needing a reliable bond clean!",
+    "tags": ["Bond clean"]
+  },
+  {
+    "id": "nita-v",
+    "name": "Nita V.",
+    "text": "I'm so impressed with Muhammad Àli and team. They really cleaned my place thoroughly and cleaner than it was when I moved in. They both deserve 5 stars. Thank you guys.",
+    "tags": ["Bond clean"]
+  }
+]

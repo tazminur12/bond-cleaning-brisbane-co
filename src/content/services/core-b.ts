@@ -12,9 +12,9 @@ export const coreB: ServiceContent[] = [
     icon: 'sofa',
     intro: `<p>Leaving a furnished rental means cleaning around, under and inside the landlord's furniture as well as the property itself. We clean furnished apartments and houses to the inventory and condition report, including mattresses and upholstery when the lease asks for it.</p>
 <p>Our furnished bond cleaning in Brisbane suits tenants leaving furnished units, corporate lets and short-stay homes on the Northside. Fixed prices start at {price:b1} plus a furnished allowance, quoted within {replyTime} from your photos.</p>`,
-    heroPhoto: 'carpet',
+    heroPhoto: 'mattress',
     heroAlt: 'Furnished bond cleaning Brisbane result: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
-    photos: ['carpet', 'cupboard', 'oven'],
+    photos: ['mattress', 'timberFloor'],
     problem: {
       h2: 'Furniture makes the inspection longer',
       quotes: ['"The inventory listed every cushion and the agent checked under the bed."'],
@@ -74,9 +74,9 @@ export const coreB: ServiceContent[] = [
     icon: 'handshake',
     intro: `<p>Property managers need turnovers done on time, to the checklist, with proof. We give agencies priority booking, one contact person, photo reports on every job{?monthlyInvoicing} and [monthly invoicing]{/monthlyInvoicing}.</p>
 <p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across the Northside and inner north. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
-    heroPhoto: 'oven',
+    heroPhoto: 'aptShower',
     heroAlt: 'Real estate cleaning Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
-    photos: ['oven', 'fan', 'laundry'],
+    photos: ['aptShower', 'ensuite'],
     problem: {
       h2: 'What slows a turnover down',
       quotes: ['"The tenant\'s cleaner didn\'t come back and I had a new tenant moving in Monday."', '"I spend more time chasing cleaners than leasing."'],
@@ -142,9 +142,9 @@ export const coreB: ServiceContent[] = [
     icon: 'camera',
     intro: `<p>Buyers notice grime before they notice the floor plan. A pre-sale clean uses our bond-clean checklist to get a home ready for photos, open homes and settlement.</p>
 <p>We do pre sale house cleaning in Brisbane for sellers, agents and investors on the Northside. Fixed prices from {price:b2} for a 2-bed, quoted within {replyTime}, booked a day or two before your listing photos.</p>`,
-    heroPhoto: 'oven',
+    heroPhoto: 'timberFloor',
     heroAlt: 'Pre sale house cleaning Brisbane result: oven door glass before and after, baked-on grease removed',
-    photos: ['oven', 'shower', 'fan'],
+    photos: ['timberFloor', 'kitchenSink'],
     problem: {
       h2: 'What buyers see in the listing photos',
       quotes: ['"The photographer was booked for Thursday and the oven hadn\'t been cleaned in years."'],
@@ -201,9 +201,9 @@ export const coreB: ServiceContent[] = [
     icon: 'zap',
     intro: `<p>Inspection tomorrow and the place isn't clean? Call us. When we have a crew free on the Northside we can clean {?sameDay}[the same or next day]{/sameDay}{!sameDay}at the next available slot{/sameDay}. Call before {cutOff} for the best chance.</p>
 <p>Our urgent bond clean in Brisbane is a full bond clean on short notice, at a fixed price from your photos. Send photos on WhatsApp and we reply with a price within {replyTime}. {?noUrgentSurcharge}[No urgent surcharge.]{/noUrgentSurcharge}</p>`,
-    heroPhoto: 'oven',
+    heroPhoto: 'toilet',
     heroAlt: 'Urgent bond clean Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
-    photos: ['oven', 'shower'],
+    photos: ['toilet', 'shower'],
     problem: {
       h2: 'When the cleaner doesn\'t turn up',
       quotes: ['"They cancelled the night before. The inspection is at 9am."', '"I thought I could do it myself. I was wrong."'],
@@ -270,9 +270,9 @@ export const coreB: ServiceContent[] = [
     intro: `<p><strong>Bond Back Guarantee:</strong> {bondBack}</p>
 <p>If your agent flags anything we cleaned, send us their list with your exit report. The guarantee is written on your quote and invoice, with the conditions in plain English.</p>
 <p>This is our bond back guarantee cleaning promise for every bond clean in Brisbane: no extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
-    heroPhoto: 'shower',
+    heroPhoto: 'bathroom',
     heroAlt: 'Bond back guarantee cleaning result: shower tiles and grout before and after end of lease cleaning in Brisbane',
-    photos: ['shower', 'cupboard', 'fan'],
+    photos: ['bathroom', 'shower'],
     problem: {
       h2: 'Guarantees that disappear when you need them',
       quotes: ['"No guarantee unless I paid extra for the walls."', '"Their guarantee was three days. The inspection was day five."', '"They said they\'d come back. They never did."'],
@@ -353,9 +353,9 @@ export const coreB: ServiceContent[] = [
     icon: 'alert',
     intro: `<p>Failed your inspection after a DIY clean or another company? Send us the agent's list and photos. We quote a fixed price for the items on the list and can often fix them the same or next day.</p>
 <p>Our bond re-clean in Brisbane is a rescue service for tenants with an agent's list and a deadline. Most list-only re-cleans cost far less than a full clean; you get the fixed price within {replyTime} of sending the list.</p>`,
-    heroPhoto: 'cupboard',
+    heroPhoto: 'shower',
     heroAlt: 'Bond re-clean Brisbane result: stained under-sink cupboard before and after end of lease cleaning in Brisbane',
-    photos: ['cupboard', 'oven', 'fan'],
+    photos: ['shower', 'showerScreen'],
     problem: {
       h2: 'You failed the inspection. Now what?',
       quotes: ['"The agent sent a list of 14 things and gave me until Friday."', '"The company that did it won\'t answer my calls."'],

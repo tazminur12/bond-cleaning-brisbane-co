@@ -27,7 +27,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Premium finishes, careful products',
       html: '<p>Stone gets stone-safe cleaner, stainless steel is wiped with the grain, and integrated appliances are cleaned inside and around their panels. Timber joinery and fretwork are dusted by hand. Outdoor and pool areas are add-ons, priced on your quote so you know exactly what\'s booked. Our bond cleaners in Ascot spend the extra time these homes need, and the fixed price means that time never costs you more on the day.</p>',
     },
-    photos: ['oven', 'fan'],
+    photos: ['ensuite', 'bedroomCarpet'],
     photoIntro: 'Ovens and fans get the most attention in larger homes. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Ascot: services for larger homes',
     services: [
@@ -74,7 +74,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Balconies that face the river',
       html: "<p>We wash balcony glass both sides where safe, wipe rails and balustrade posts, scrub the tiles and clear the drain. Water use is kept low so nothing runs onto the balcony below. For older Hamilton homes, it's a standard house clean with the usual focus on tracks, fans and kitchens. Vacate cleaning in Hamilton apartments usually takes half a day.</p>",
     },
-    photos: ['shower', 'oven'],
+    photos: ['aptShower', 'cupboard'],
     photoIntro: 'Inside, Hamilton apartments need the same bathroom and oven attention as anywhere. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Hamilton: services to add',
     services: [
@@ -120,7 +120,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Getting old grout clean',
       html: "<p>Grout that's gone grey isn't always stained for good. We scrub it by hand with a grout brush, treat surface mould, and rinse thoroughly so the bathroom dries well. If the grout is cracked or the silicone is perished, that's maintenance rather than cleaning, and we'll note it in your photo report. Our bond cleaners in Nundah also clean the tracks with a detail brush, because aluminium tracks in older blocks are deep.</p>",
     },
-    photos: ['shower', 'cupboard'],
+    photos: ['shower', 'mattress'],
     photoIntro: 'Older showers and cupboards: the Nundah pair. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Nundah: services tenants book',
     services: [
@@ -167,7 +167,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Highsets, done top to bottom',
       html: '<p>We start upstairs and work down, so dust doesn\'t fall onto cleaned floors. Timber stairs get treads, risers and handrails wiped; downstairs rooms are cleaned like any other if they\'re in your lease. Families with a dog often combine the clean with carpets and flea treatment, which is our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a>. Vacate cleaning in Wavell Heights is a full-day job for most 4-bed highsets.</p>',
     },
-    photos: ['fan', 'laundry'],
+    photos: ['fan', 'showerScreen'],
     photoIntro: 'Fans upstairs, laundry downstairs. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Wavell Heights: family-home services',
     services: [
@@ -213,7 +213,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Carpeted stairs, the townhouse trap',
       html: "<p>Carpeted stairs are the item Stafford tenants most often forget. Each tread collects grit at the nose, and it shows. We vacuum every step edge to edge and steam clean them with the carpet clean, which also covers the receipt your agent may ask for. Carpet cleaning in Stafford is booked on most of our townhouse jobs here.</p>",
     },
-    photos: ['carpet', 'oven'],
+    photos: ['bathtub', 'fan'],
     photoIntro: 'Carpets and ovens: the townhouse staples. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Stafford: townhouse services',
     services: [
@@ -259,7 +259,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Courtyards and garages are part of the clean',
       html: '<p>We sweep and wash small courtyards, wipe outdoor taps and light fittings, and sweep garages with cobwebs down. These are outdoor add-ons, so tell us when you book and they\'re in your fixed price. For scuffed walls, spot cleaning is included; full <a href="/wall-washing-brisbane/">wall washing</a> is quoted separately from photos. Our bond cleaners in Everton Park quote all of it before the day.</p>',
     },
-    photos: ['laundry', 'carpet'],
+    photos: ['ensuite', 'carpetStain'],
     photoIntro: 'Laundries and carpets feature in most Everton Park townhouses. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Everton Park: services and add-ons',
     services: [
@@ -306,7 +306,7 @@ export const eastWest: AreaContent[] = [
       h2: 'Blinds and windows in family homes',
       html: '<p>Bigger homes mean more windows and more blinds. Blinds are dusted as standard in every bond clean; detailed slat-by-slat washing is available if they\'re grimy. Windows get tracks, sills, frames and inside glass, plus outside glass where it\'s safe from the ground. Vacate cleaning in Mitchelton family homes usually runs most of the day with a team of two.</p>',
     },
-    photos: ['carpet', 'fan'],
+    photos: ['timberFloor', 'cupboard'],
     photoIntro: 'Carpeted bedrooms and fans: Mitchelton family-home basics. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Mitchelton: services families book',
     services: [

@@ -27,7 +27,7 @@ export const inner: AreaContent[] = [
       h2: 'Short leases and student move-outs',
       html: "<p>If you're on a fixed-term lease that ends with the semester, book early: late June and November fill fast around Gardens Point. Studios are our quickest job, usually two cleaners for three to four hours. Sharing a two-bed with a flatmate? {?splitPayment}[We can split the payment between you.]{/splitPayment} Vacate cleaning in Brisbane City often happens on a weekday afternoon, after the removalist's lift booking in the morning, and we schedule around that.</p>",
     },
-    photos: ['shower', 'oven'],
+    photos: ['aptBathroom', 'oven'],
     photoIntro: "Internal bathrooms and galley ovens are where CBD bonds are won or lost. Two results from our Brisbane jobs:",
     servicesH2: 'Bond cleaning Brisbane City: the services tenants book',
     services: [
@@ -73,7 +73,7 @@ export const inner: AreaContent[] = [
       h2: 'Concrete, stone and glass: cleaned with the right products',
       html: "<p>Polished concrete gets a pH-neutral cleaner so the seal isn't dulled. Stone benchtops are wiped with a stone-safe product, never vinegar. Glass balustrades are cleaned on both faces where we can reach them safely from the balcony. It sounds fussy; it's the difference between a clean that looks right in the agent's photos and one that leaves a film. End of lease cleaning in Fortitude Valley is mostly about these details.</p>",
     },
-    photos: ['shower', 'cupboard'],
+    photos: ['aptShower', 'kitchenSink'],
     photoIntro: 'Shower glass and kitchen cupboards come up on almost every Valley list. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Fortitude Valley: what tenants add',
     services: [
@@ -120,7 +120,7 @@ export const inner: AreaContent[] = [
       h2: 'A Queenslander bond clean, done with care',
       html: '<p>For Queenslanders we damp mop timber with a pH-neutral cleaner, wipe VJ walls with the grain, and clean louvres one blade at a time inside and out where it\'s safe. Art deco bathrooms often have original tiles with fine grout lines; we scrub them by hand and treat surface mould gently. If you need a vacate cleaning in New Farm for a house with a verandah, tell us the verandah is in your lease so it\'s in your price. Read more on <a href="/house-bond-cleaning-brisbane/">house and Queenslander bond cleaning</a>.</p>',
     },
-    photos: ['fan', 'shower'],
+    photos: ['bathroom', 'ovenDoor'],
     photoIntro: 'High fans and older bathrooms are the New Farm classics. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning New Farm: services for older homes',
     services: [
@@ -166,7 +166,7 @@ export const inner: AreaContent[] = [
       h2: 'Already moved interstate? Common in Newstead',
       html: "<p>A lot of Newstead tenants are gone before the clean. That's fine: we collect keys from the agent or concierge, clean, and send the photo report and invoice so you can forward them from wherever you are. If the agent sends a list, we handle the re-clean without you. End of lease cleaning in Newstead often runs this way from start to finish.</p>",
     },
-    photos: ['oven', 'shower'],
+    photos: ['aptLaundry', 'shower'],
     photoIntro: 'Integrated ovens and frameless showers feature in most Newstead apartments. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Newstead and the add-ons that fit',
     services: [
@@ -212,7 +212,7 @@ export const inner: AreaContent[] = [
       h2: 'Cleans that fit around a shift roster',
       html: "<p>If you work nights at RBWH or have a placement ending on a Friday, tell us your roster. Early or late starts can be arranged when we have crews free, and you don't need to be there: leave the keys and we'll send the photos. Students sharing a unit can {?splitPayment}[split the bill]{/splitPayment}{!splitPayment}arrange payment between you{/splitPayment}. Vacate cleaning in Bowen Hills is usually a half-day job for a 1 or 2-bed.</p>",
     },
-    photos: ['cupboard', 'laundry'],
+    photos: ['aptBathroom', 'showerScreen'],
     photoIntro: 'Kitchen cupboards and cupboard laundries are the Bowen Hills basics. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Bowen Hills: popular services',
     services: [
@@ -258,7 +258,7 @@ export const inner: AreaContent[] = [
       h2: 'The downstairs laundry nobody remembers',
       html: "<p>In a Windsor highset, the laundry is often under the house, next to a concrete floor that collects dust, leaves and spider webs. Agents check it like any other room. We clean the tub, the washing machine space, the walls and the floor, and sweep the under-house area if it's in your lease. Carpet cleaning in Windsor is less common because most homes have timber, but upstairs bedrooms in newer units often need it. Vacate cleaning in Windsor units near the station is quicker: usually half a day.</p>",
     },
-    photos: ['laundry', 'fan'],
+    photos: ['timberFloor', 'toilet'],
     photoIntro: 'Laundries and fans: the two Windsor items we photograph most. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Windsor: services for character homes',
     services: [
@@ -304,7 +304,7 @@ export const inner: AreaContent[] = [
       h2: 'Mould in older bathrooms: what we can do',
       html: '<p>We scrub grout by hand, treat surface mould on tiles, silicone and ceilings, and leave the bathroom dry with the window open. Brisbane\'s wet season makes regrowth quick, so we clean bathrooms last on the day when we can. If mould is coming from a leak or poor ventilation, that\'s a maintenance issue for the owner, and we note it in your report so you\'re not blamed for it. Our bond cleaners in Albion see this every week. Booking end of lease cleaning in Albion for an older unit? Send a bathroom photo first; it tells us most of what we need to know.</p>',
     },
-    photos: ['shower', 'cupboard'],
+    photos: ['aptLaundry', 'bathtub'],
     photoIntro: 'Shower grout and kitchen cupboards are the Albion staples. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Albion: what tenants book',
     services: [

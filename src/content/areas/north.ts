@@ -27,7 +27,7 @@ export const north: AreaContent[] = [
       h2: 'Two bathrooms, a patio and a garage',
       html: "<p>Kedron homes usually have more wet areas and outdoor space than inner-city units, and agents check every one. We price the second bathroom into your quote, list the patio and garage as add-ons so nothing's assumed, and photograph each area at the end. If you're also leaving with a dog, the <a href=\"/pet-owner-bond-cleaning-brisbane/\">pet owner bond clean</a> covers carpets and fleas in the same visit. Our bond cleaners in Kedron are on Gympie Road most weeks.</p>",
     },
-    photos: ['oven', 'shower'],
+    photos: ['bedroomCarpet', 'laundry'],
     photoIntro: 'Kitchens and bathrooms get the most attention in Kedron homes. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Kedron: the services to know',
     services: [
@@ -73,7 +73,7 @@ export const north: AreaContent[] = [
       h2: 'End-of-month in Chermside: book ahead',
       html: "<p>The last few days of the month are our busiest in Chermside, because so many leases finish then. If your handover is on the 28th or later, lock your date as soon as your removalist is booked. Air-con filters are a quick win: we unclip, wash and dry them, and photograph them in the report. End of lease cleaning in Chermside is usually a half-day job for a unit and most of a day for a townhouse.</p>",
     },
-    photos: ['fan', 'cupboard'],
+    photos: ['bathroom', 'carpet'],
     photoIntro: 'Fans and cupboards, the details agents check in Chermside units. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Chermside: services renters book',
     services: [
@@ -119,7 +119,7 @@ export const north: AreaContent[] = [
       h2: 'Carpets and pest control in the same booking',
       html: '<p>Many Aspley families leave with a dog or cat and a pet clause in the lease. Our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> does the bond clean, carpet steam clean and pet hair, and arranges flea treatment by {pestPartner} on the same day, with every receipt in one report. Carpet cleaning in Aspley is on almost every house we do here.</p>',
     },
-    photos: ['carpet', 'oven'],
+    photos: ['stairCarpet', 'kitchenSink'],
     photoIntro: 'Carpeted bedrooms and family ovens. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Aspley: family-home services',
     services: [
@@ -166,7 +166,7 @@ export const north: AreaContent[] = [
       h2: 'Ducted air-con: vents and returns',
       html: '<p>Ducted systems have a vent in every room and a large return grille in the hallway. Both collect dust, and both are easy for an agent to check by looking up. We dust and wipe every vent and the return grille, and photograph them. Carseldine homes also tend to have two or three bathrooms; each one is priced into your quote, so there are no surprises. Vacate cleaning in Carseldine homes takes a team of two most of the day.</p>',
     },
-    photos: ['shower', 'fan'],
+    photos: ['carpetStain', 'oven'],
     photoIntro: 'Bathrooms and ceiling fixtures are the Carseldine focus. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning Carseldine: services for estate homes',
     services: [
@@ -212,7 +212,7 @@ export const north: AreaContent[] = [
       h2: 'Pet-owner cleans in one visit',
       html: '<p>If your lease says carpets and fleas at the end, the <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> handles both: carpet steam clean, enzyme treatment on urine spots, pet hair from vents and skirting, and flea treatment by {pestPartner}. You get the cleaning invoice, the carpet receipt and the pest certificate together. Carpet cleaning in Bracken Ridge is booked on most of our jobs here for that reason, and a vacate cleaning in Bracken Ridge with the full pet bundle takes most of a day.</p>',
     },
-    photos: ['carpet', 'laundry'],
+    photos: ['stairCarpet', 'toilet'],
     photoIntro: 'Carpets and laundries: the family-home pair. Results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning in Bracken Ridge: what families add',
     services: [
@@ -258,7 +258,7 @@ export const north: AreaContent[] = [
       h2: 'Alfresco areas and new-build finishes',
       html: '<p>Alfresco areas are on almost every North Lakes exit report. We sweep and wash the alfresco floor, wipe the ceiling fan and lights, and clean any outdoor kitchen as an add-on priced on your quote. Inside, we use gentle products on new paint and stone so finishes aren\'t dulled. Our bond cleaners in North Lakes check vents, glass and grout with the same attention the agent will.</p>',
     },
-    photos: ['shower', 'fan'],
+    photos: ['carpet', 'ovenDoor'],
     photoIntro: 'Showers and fans are the details that show on near-new homes. Two results from our Brisbane jobs:',
     servicesH2: 'Bond cleaning North Lakes: services for newer homes',
     services: [
