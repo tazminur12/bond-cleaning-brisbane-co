@@ -8,7 +8,6 @@
  *   SMTP_PASS=<password or Microsoft app password>
  *   SMTP_FROM=sales@bondcleaningbrisbaneco.com.au
  *   SMTP_TO=sales@bondcleaningbrisbaneco.com.au
- *   SMTP_CC=info@bondcleaningbrisbaneco.com.au   (optional)
  *
  * Parses multipart with the Web FormData API (no formidable) so photo
  * uploads work reliably on Vercel Node serverless.
@@ -22,7 +21,6 @@ export const config = {
 const DEFAULT_MAIL = 'sales@bondcleaningbrisbaneco.com.au';
 const TO = process.env.SMTP_TO || DEFAULT_MAIL;
 const FROM = process.env.SMTP_FROM || process.env.SMTP_USER || TO;
-const CC = process.env.SMTP_CC || '';
 
 /** Vercel request body hard limit is ~4.5 MB — keep under that. */
 const MAX_BODY_BYTES = 4.2 * 1024 * 1024;
@@ -244,7 +242,6 @@ async function sendMail({ subject, html, text, replyTo, attachments }) {
     const info = await transporter.sendMail({
       from: `"Bond Cleaning Brisbane Co. Leads" <${FROM}>`,
       to: TO,
-      cc: CC || undefined,
       replyTo: replyTo || undefined,
       subject,
       text,
