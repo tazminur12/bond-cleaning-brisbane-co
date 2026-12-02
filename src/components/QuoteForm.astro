@@ -168,22 +168,22 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
         </fieldset>
 
         <div class="field field--photos form-step3__photos">
-          <span class="field-label">Photos <span class="hint">(optional, up to 3, 4 MB total)</span></span>
+          <span class="field-label">Photos <span class="hint">(optional, up to 3 — we compress them for you)</span></span>
           <div class="photo-row">
             <label class="photo-tile" for={f('photo1')}>
-              <input class="photo-tile__input" id={f('photo1')} name="photo_1" type="file" accept="image/*" aria-label="Photo 1" />
-              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span>Photo 1</span></span>
+              <input class="photo-tile__input" id={f('photo1')} name="photo_1" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="Photo 1" />
+              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span class="photo-tile__label">Add photo</span></span>
             </label>
             <label class="photo-tile" for={f('photo2')}>
-              <input class="photo-tile__input" id={f('photo2')} name="photo_2" type="file" accept="image/*" aria-label="Photo 2" />
-              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span>Photo 2</span></span>
+              <input class="photo-tile__input" id={f('photo2')} name="photo_2" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="Photo 2" />
+              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span class="photo-tile__label">Add photo</span></span>
             </label>
             <label class="photo-tile" for={f('photo3')}>
-              <input class="photo-tile__input" id={f('photo3')} name="photo_3" type="file" accept="image/*" aria-label="Photo 3" />
-              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span>Photo 3</span></span>
+              <input class="photo-tile__input" id={f('photo3')} name="photo_3" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="Photo 3" />
+              <span class="photo-tile__ui" aria-hidden="true"><Icon name="camera" /><span class="photo-tile__label">Add photo</span></span>
             </label>
           </div>
-          <span class="hint">Oven, bathroom and carpets help us price it exactly.</span>
+          <span class="hint">Oven, bathroom and carpets help us price it exactly. Tap a tile to choose or take a photo.</span>
           <span class="error" data-file-error></span>
         </div>
 

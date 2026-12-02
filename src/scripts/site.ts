@@ -113,6 +113,109 @@ try {
   }
 } catch { utmKeys.forEach((k) => (utm[k] = params.get(k) || '')); }
 
+/* ---------- Quote photo helpers (preview + compress under Vercel 4.5 MB limit) ---------- */
+const PHOTO_MAX_EDGE = 1600;
+const PHOTO_JPEG_QUALITY = 0.72;
+const PHOTO_MAX_TOTAL = 3.2 * 1024 * 1024;
+
+const loadImage = (file: Blob) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('image_load_failed'));
+    };
+    img.src = url;
+  });
+
+async function compressPhoto(file: File): Promise<File> {
+  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') return file;
+  try {
+    const img = await loadImage(file);
+    const scale = Math.min(1, PHOTO_MAX_EDGE / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    const w = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+    const h = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', PHOTO_JPEG_QUALITY));
+    if (!blob || blob.size >= file.size) return file;
+    const base = file.name.replace(/\.[^.]+$/, '') || 'photo';
+    return new File([blob], `${base}.jpg`, { type: 'image/jpeg', lastModified: Date.now() });
+  } catch {
+    return file;
+  }
+}
+
+function bindPhotoTiles(form: HTMLFormElement) {
+  $$<HTMLInputElement>('input[type="file"][name^="photo_"]', form).forEach((input) => {
+    const tile = input.closest('.photo-tile');
+    const ui = tile?.querySelector('.photo-tile__ui');
+    if (!tile || !ui) return;
+
+    const paint = () => {
+      const file = input.files?.[0];
+      tile.classList.toggle('has-file', !!file);
+      const old = ui.querySelector('.photo-tile__preview');
+      if (old) {
+        const prev = (old as HTMLElement).dataset.url;
+        if (prev) URL.revokeObjectURL(prev);
+        old.remove();
+      }
+      const label = ui.querySelector('.photo-tile__label');
+      if (!file) {
+        if (label) label.textContent = input.getAttribute('aria-label') || 'Photo';
+        return;
+      }
+      if (label) label.textContent = file.name.length > 18 ? `${file.name.slice(0, 15)}…` : file.name;
+      if (!file.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(file);
+      const preview = document.createElement('span');
+      preview.className = 'photo-tile__preview';
+      preview.dataset.url = url;
+      preview.style.backgroundImage = `url("${url}")`;
+      ui.prepend(preview);
+    };
+
+    input.addEventListener('change', paint);
+    paint();
+  });
+}
+
+async function buildQuotePayload(form: HTMLFormElement): Promise<FormData> {
+  const fd = new FormData();
+  const skipped = new Set(['photo_1', 'photo_2', 'photo_3']);
+
+  for (const el of Array.from(form.elements)) {
+    const field = el as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    if (!field.name || field.disabled) continue;
+    if (skipped.has(field.name)) continue;
+    if (field instanceof HTMLInputElement && (field.type === 'checkbox' || field.type === 'radio')) {
+      if (field.checked) fd.append(field.name, field.value);
+      continue;
+    }
+    if (field instanceof HTMLInputElement && field.type === 'file') continue;
+    fd.append(field.name, field.value);
+  }
+
+  for (const input of $$<HTMLInputElement>('input[type="file"][name^="photo_"]', form)) {
+    const raw = input.files?.[0];
+    if (!raw) continue;
+    const compressed = await compressPhoto(raw);
+    fd.append(input.name, compressed, compressed.name);
+  }
+
+  return fd;
+}
+
 /* ---------- Quote forms ---------- */
 $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
   const card = form.closest('[data-quote-card]')!;
@@ -123,6 +226,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
 
   $<HTMLInputElement>('[data-page-url]', form)!.value = location.href;
   $$<HTMLInputElement>('[data-utm]', form).forEach((i) => (i.value = utm[i.dataset.utm!] || ''));
+  bindPhotoTiles(form);
 
   const val = (name: string) => (form.elements.namedItem(name) as RadioNodeList | HTMLInputElement | null)?.value || '';
 
@@ -212,28 +316,24 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
   });
 
   form.addEventListener('submit', (e) => {
+    e.preventDefault();
     if (!$<HTMLSelectElement>('select[name="suburb"]', form)!.value) {
-      e.preventDefault();
       showStep(1);
       validateStep1();
       return;
     }
     if (!validateStep2()) {
-      e.preventDefault();
       showStep(2);
       return;
     }
     const consent = $<HTMLInputElement>('input[name="consent"]', form)!;
     const cErr = $('[data-consent-error]', form)!;
     cErr.textContent = consent.checked ? '' : 'Tick the box so we can contact you about this quote.';
-    const files = $$<HTMLInputElement>('input[type="file"]', form).reduce((n, i) => n + (i.files?.[0]?.size || 0), 0);
     const fErr = $('[data-file-error]', form)!;
-    const maxBytes = 4 * 1024 * 1024;
-    fErr.textContent = files > maxBytes ? 'Photos are over 4 MB in total. Remove one or send them on WhatsApp instead.' : '';
-    if (!consent.checked || files > maxBytes) {
-      e.preventDefault();
+    fErr.textContent = '';
+    if (!consent.checked) {
       showStep(3);
-      if (!consent.checked) consent.focus();
+      consent.focus();
       return;
     }
     const subject = $<HTMLInputElement>('input[name="subject"]', form);
@@ -246,45 +346,74 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
       ].filter(Boolean);
       subject.value = `New quote: ${parts.join(' · ')}`;
     }
-    e.preventDefault();
     const btn = $<HTMLButtonElement>('button[type="submit"]', form);
     const status = $('[data-form-status]', form);
-    const setBusy = (busy: boolean) => {
+    const setBusy = (busy: boolean, label?: string) => {
       if (!btn) return;
       btn.disabled = busy;
       btn.textContent = busy
-        ? (btn.dataset.submitLoading || 'Sending…')
+        ? (label || btn.dataset.submitLoading || 'Sending…')
         : (btn.dataset.submitLabel || 'Send for my free quote');
     };
-    setBusy(true);
+    setBusy(true, 'Preparing photos…');
     if (status) {
       status.hidden = false;
       status.className = 'form-status form-status--pending';
-      status.textContent = 'Sending your quote request…';
+      status.textContent = 'Preparing your quote request…';
     }
     track('quote_submit', { suburb: val('suburb'), bedrooms: val('bedrooms'), location: form.dataset.location });
-    fetch('/api/lead', {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' },
-    })
+
+    buildQuotePayload(form)
+      .then((body) => {
+        let total = 0;
+        body.forEach((v) => {
+          if (v instanceof File) total += v.size;
+        });
+        if (total > PHOTO_MAX_TOTAL) {
+          fErr.textContent = 'Photos are still too large after compression. Remove one, or send them on WhatsApp.';
+          throw new Error('photos_too_large');
+        }
+        setBusy(true, 'Sending…');
+        if (status) status.textContent = 'Sending your quote request…';
+        return fetch('/api/lead', {
+          method: 'POST',
+          body,
+          headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' },
+        });
+      })
       .then(async (r) => {
-        if (!r.ok) throw new Error('submit_failed');
+        if (!r) return;
+        let payload: { ok?: boolean; error?: string } = {};
+        try {
+          payload = await r.json();
+        } catch { /* non-JSON */ }
+        if (!r.ok) {
+          const err = new Error(payload.error || 'submit_failed') as Error & { status?: number };
+          err.status = r.status;
+          throw err;
+        }
         if (status) {
           status.className = 'form-status form-status--ok';
           status.textContent = 'Sent — taking you to the next step…';
         }
         location.href = '/thank-you/';
       })
-      .catch(() => {
+      .catch((err: Error & { status?: number }) => {
         setBusy(false);
         showStep(3);
         const wa = $<HTMLAnchorElement>('[data-track="whatsapp_click"]');
         const call = $<HTMLAnchorElement>('[data-track="call_click"]');
+        if (err?.message === 'photos_too_large') {
+          if (status) status.hidden = true;
+          return;
+        }
+        const oversized = err?.status === 413 || err?.message === 'payload_too_large';
         if (status) {
           status.hidden = false;
           status.className = 'form-status form-status--error';
-          status.innerHTML = `Couldn't send just now. <a href="${wa?.href || '/contact/'}">WhatsApp us</a> or <a href="${call?.href || '/contact/'}">call</a>, or try again.`;
+          status.innerHTML = oversized
+            ? `Photos were too large for the server. Remove one or <a href="${wa?.href || '/contact/'}">WhatsApp them</a>.`
+            : `Couldn't send just now. <a href="${wa?.href || '/contact/'}">WhatsApp us</a> or <a href="${call?.href || '/contact/'}">call</a>, or try again.`;
         } else {
           fErr.textContent = 'Could not send just now. Please try again or WhatsApp us.';
         }

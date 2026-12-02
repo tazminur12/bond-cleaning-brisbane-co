@@ -1,26 +1,33 @@
 /**
- * Vercel Serverless Function — quote + partner leads → Outlook SMTP.
+ * Vercel Serverless Function — quote + partner leads → SMTP.
  *
- * Vercel → Project → Settings → Environment Variables:
+ * Set in Vercel → Project → Settings → Environment Variables:
  *   SMTP_HOST=smtp.office365.com   (or smtp.hostinger.com)
  *   SMTP_PORT=587
- *   SMTP_USER=sales@brisbanebondcleaningco.com.au
+ *   SMTP_USER=sales@bondcleaningbrisbaneco.com.au
  *   SMTP_PASS=<password or Microsoft app password>
- *   SMTP_FROM=sales@brisbanebondcleaningco.com.au
- *   SMTP_TO=sales@brisbanebondcleaningco.com.au
- *   SMTP_CC=info@brisbanebondcleaningco.com.au   (optional)
+ *   SMTP_FROM=sales@bondcleaningbrisbaneco.com.au
+ *   SMTP_TO=sales@bondcleaningbrisbaneco.com.au
+ *   SMTP_CC=info@bondcleaningbrisbaneco.com.au   (optional)
+ *
+ * Parses multipart with the Web FormData API (no formidable) so photo
+ * uploads work reliably on Vercel Node serverless.
  */
-import { formidable } from 'formidable';
-import { readFileSync } from 'node:fs';
 import nodemailer from 'nodemailer';
 
 export const config = {
   api: { bodyParser: false },
 };
 
-const TO = process.env.SMTP_TO || 'sales@brisbanebondcleaningco.com.au';
+const DEFAULT_MAIL = 'sales@bondcleaningbrisbaneco.com.au';
+const TO = process.env.SMTP_TO || DEFAULT_MAIL;
 const FROM = process.env.SMTP_FROM || process.env.SMTP_USER || TO;
 const CC = process.env.SMTP_CC || '';
+
+/** Vercel request body hard limit is ~4.5 MB — keep under that. */
+const MAX_BODY_BYTES = 4.2 * 1024 * 1024;
+const MAX_FILE_BYTES = 3.5 * 1024 * 1024;
+const MAX_FILES = 3;
 
 const QUOTE_ORDER = [
   ['name', 'Name'],
@@ -56,6 +63,7 @@ const PARTNER_ORDER = [
 ];
 
 const SKIP = new Set(['bot-field', 'form-name', 'subject', 'photo_1', 'photo_2', 'photo_3']);
+const PHOTO_KEYS = ['photo_1', 'photo_2', 'photo_3'];
 
 function esc(v) {
   return String(v ?? '')
@@ -120,18 +128,94 @@ function buildText(title, lines) {
   return `${title}\n\n${lines.map(({ label, val }) => `${label}: ${val}`).join('\n')}\n`;
 }
 
+async function readRawBody(req) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    total += buf.length;
+    if (total > MAX_BODY_BYTES) {
+      const err = new Error('body_too_large');
+      err.code = 'BODY_TOO_LARGE';
+      throw err;
+    }
+    chunks.push(buf);
+  }
+  return Buffer.concat(chunks);
+}
+
+/**
+ * Parse multipart (or urlencoded) via Web FormData — reliable on Vercel Node.
+ */
+async function parseForm(req) {
+  const contentType = String(req.headers['content-type'] || '');
+  const body = await readRawBody(req);
+
+  if (!contentType) {
+    return { fields: {}, files: {} };
+  }
+
+  const request = new Request('http://localhost/api/lead', {
+    method: 'POST',
+    headers: { 'content-type': contentType },
+    body,
+    duplex: 'half',
+  });
+
+  const formData = await request.formData();
+  const fields = {};
+  const files = {};
+
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === 'string') {
+      if (Object.prototype.hasOwnProperty.call(fields, key)) {
+        const prev = fields[key];
+        fields[key] = Array.isArray(prev) ? [...prev, value] : [prev, value];
+      } else {
+        fields[key] = value;
+      }
+      continue;
+    }
+
+    // File / Blob from multipart
+    const size = value.size || 0;
+    if (!size) continue;
+    if (size > MAX_FILE_BYTES) {
+      const err = new Error('file_too_large');
+      err.code = 'FILE_TOO_LARGE';
+      throw err;
+    }
+    const buffer = Buffer.from(await value.arrayBuffer());
+    const entry = {
+      originalFilename: value.name || key,
+      mimetype: value.type || 'application/octet-stream',
+      size: buffer.length,
+      buffer,
+    };
+    if (Object.prototype.hasOwnProperty.call(files, key)) {
+      const prev = files[key];
+      files[key] = Array.isArray(prev) ? [...prev, entry] : [prev, entry];
+    } else {
+      files[key] = entry;
+    }
+  }
+
+  return { fields, files };
+}
+
 function collectAttachments(files) {
   const attachments = [];
-  for (const key of ['photo_1', 'photo_2', 'photo_3']) {
+  for (const key of PHOTO_KEYS) {
     const entry = files[key];
     const list = entry == null ? [] : Array.isArray(entry) ? entry : [entry];
     for (const f of list) {
-      if (!f?.filepath || !f.size) continue;
+      if (!f?.buffer?.length) continue;
       attachments.push({
-        filename: f.originalFilename || f.newFilename || key,
-        content: readFileSync(f.filepath),
+        filename: f.originalFilename || key,
+        content: f.buffer,
         contentType: f.mimetype || 'application/octet-stream',
       });
+      if (attachments.length >= MAX_FILES) return attachments;
     }
   }
   return attachments;
@@ -156,34 +240,37 @@ async function sendMail({ subject, html, text, replyTo, attachments }) {
     auth: { user, pass },
   });
 
-  const info = await transporter.sendMail({
-    from: `"Bond Cleaning Brisbane Co. Leads" <${FROM}>`,
-    to: TO,
-    cc: CC || undefined,
-    replyTo: replyTo || undefined,
-    subject,
-    text,
-    html,
-    attachments: attachments?.length ? attachments : undefined,
-  });
-
-  return { ok: true, id: info.messageId };
-}
-
-async function parseForm(req) {
-  const form = formidable({
-    multiples: true,
-    maxFileSize: 4 * 1024 * 1024,
-    maxTotalFileSize: 4 * 1024 * 1024,
-    keepExtensions: true,
-  });
-  const [fields, files] = await form.parse(req);
-  return { fields, files };
+  try {
+    const info = await transporter.sendMail({
+      from: `"Bond Cleaning Brisbane Co. Leads" <${FROM}>`,
+      to: TO,
+      cc: CC || undefined,
+      replyTo: replyTo || undefined,
+      subject,
+      text,
+      html,
+      attachments: attachments?.length ? attachments : undefined,
+    });
+    return { ok: true, id: info.messageId };
+  } catch (err) {
+    console.error('SMTP send failed', err?.message || err);
+    return {
+      ok: false,
+      error: 'smtp_send_failed',
+      detail: String(err?.responseCode || err?.code || err?.message || 'unknown'),
+    };
+  }
 }
 
 function wantsJson(req) {
   const accept = String(req.headers.accept || '');
   return accept.includes('application/json') || req.headers['x-requested-with'] === 'fetch';
+}
+
+function respondError(req, res, status, payload) {
+  if (wantsJson(req)) return res.status(status).json(payload);
+  res.writeHead(303, { Location: '/thank-you/?error=1' });
+  return res.end();
 }
 
 export default async function handler(req, res) {
@@ -220,7 +307,9 @@ export default async function handler(req, res) {
     }
 
     const lines = rows(order, data);
-    if (attachments.length) lines.push({ label: 'Photos attached', val: `${attachments.length} file(s) in this email` });
+    if (attachments.length) {
+      lines.push({ label: 'Photos attached', val: `${attachments.length} file(s) in this email` });
+    }
 
     const result = await sendMail({
       subject,
@@ -232,18 +321,17 @@ export default async function handler(req, res) {
 
     if (!result.ok) {
       console.error('lead mail failed', result);
-      if (wantsJson(req)) return res.status(502).json(result);
-      res.writeHead(303, { Location: '/thank-you/?error=1' });
-      return res.end();
+      return respondError(req, res, 502, result);
     }
 
     if (wantsJson(req)) return res.status(200).json({ ok: true, id: result.id });
     res.writeHead(303, { Location: '/thank-you/' });
     return res.end();
   } catch (err) {
-    console.error('api/lead failed', err);
-    if (wantsJson(req)) return res.status(500).json({ ok: false, error: 'server_error' });
-    res.writeHead(303, { Location: '/thank-you/?error=1' });
-    return res.end();
+    console.error('api/lead failed', err?.code || err?.message || err);
+    if (err?.code === 'BODY_TOO_LARGE' || err?.code === 'FILE_TOO_LARGE') {
+      return respondError(req, res, 413, { ok: false, error: 'payload_too_large' });
+    }
+    return respondError(req, res, 500, { ok: false, error: 'server_error' });
   }
 }
