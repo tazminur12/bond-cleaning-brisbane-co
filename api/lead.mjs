@@ -1,16 +1,18 @@
 /**
- * Vercel Serverless Function — quote + partner leads → SMTP.
+ * Vercel Serverless Function — quote + partner leads → QuoteFlow + SMTP.
  *
- * Set in Vercel → Project → Settings → Environment Variables:
- *   SMTP_HOST=smtp.office365.com   (or smtp.hostinger.com)
+ * Vercel → Project → Settings → Environment Variables:
+ *   QUOTEFLOW_WEBHOOK_URL=https://www.sfgquotes.com.au/api/webhooks/enquiry
+ *   QUOTEFLOW_API_KEY=<qf_live_…>          (never expose to the browser)
+ *   SMTP_HOST=smtp.office365.com           (or smtp.hostinger.com)
  *   SMTP_PORT=587
  *   SMTP_USER=sales@bondcleaningbrisbaneco.com.au
  *   SMTP_PASS=<password or Microsoft app password>
  *   SMTP_FROM=sales@bondcleaningbrisbaneco.com.au
  *   SMTP_TO=sales@bondcleaningbrisbaneco.com.au
  *
- * Parses multipart with the Web FormData API (no formidable) so photo
- * uploads work reliably on Vercel Node serverless.
+ * Parses multipart with the Web FormData API so photo uploads work on Vercel.
+ * Photos go out on the SMTP email; QuoteFlow receives the mapped JSON lead.
  */
 import nodemailer from 'nodemailer';
 
@@ -21,6 +23,9 @@ export const config = {
 const DEFAULT_MAIL = 'sales@bondcleaningbrisbaneco.com.au';
 const TO = process.env.SMTP_TO || DEFAULT_MAIL;
 const FROM = process.env.SMTP_FROM || process.env.SMTP_USER || TO;
+const QUOTEFLOW_URL =
+  process.env.QUOTEFLOW_WEBHOOK_URL || 'https://www.sfgquotes.com.au/api/webhooks/enquiry';
+const QUOTEFLOW_KEY = process.env.QUOTEFLOW_API_KEY || '';
 
 /** Vercel request body hard limit is ~4.5 MB — keep under that. */
 const MAX_BODY_BYTES = 4.2 * 1024 * 1024;
@@ -126,6 +131,146 @@ function buildText(title, lines) {
   return `${title}\n\n${lines.map(({ label, val }) => `${label}: ${val}`).join('\n')}\n`;
 }
 
+function parseCount(v) {
+  const n = parseInt(String(v || '').replace(/[^\d]/g, ''), 10);
+  if (!Number.isFinite(n)) return undefined;
+  return Math.min(20, Math.max(0, n));
+}
+
+function mapPropertyType(v) {
+  const s = String(v || '').toLowerCase();
+  if (s.includes('apartment') || s.includes('unit')) return 'APARTMENT';
+  if (s.includes('office')) return 'OFFICE';
+  if (s.includes('commercial')) return 'COMMERCIAL';
+  if (s.includes('house') || s.includes('townhouse') || s.includes('queenslander')) return 'HOUSE';
+  return undefined;
+}
+
+function mapFurnishing(v) {
+  const s = String(v || '').toLowerCase();
+  if (s === 'yes' || s === 'furnished') return 'FURNISHED';
+  if (s === 'no' || s === 'unfurnished') return 'UNFURNISHED';
+  return undefined;
+}
+
+function wantsCarpet(carpets) {
+  const s = String(carpets || '').toLowerCase();
+  if (!s || s === 'none') return false;
+  return true;
+}
+
+function buildMessage(data, formName, photoCount) {
+  const bits = [];
+  if (formName === 'partner') {
+    if (data.agency) bits.push(`Agency: ${data.agency}`);
+    if (data.portfolio) bits.push(`Rentals managed: ${data.portfolio}`);
+    if (data.turnovers) bits.push(`Turnovers / month: ${data.turnovers}`);
+    if (data.notes) bits.push(data.notes);
+    return bits.join('\n') || undefined;
+  }
+  if (data.inspection_date) bits.push(`Inspection / move-out: ${data.inspection_date}`);
+  if (data.contact_preference) bits.push(`Contact preference: ${data.contact_preference}`);
+  if (data.pets) bits.push(`Pets in the lease: ${data.pets}`);
+  if (data.addons) bits.push(`Add-ons: ${data.addons}`);
+  if (data.notes) bits.push(data.notes);
+  if (photoCount) bits.push(`Photos attached on email: ${photoCount}`);
+  if (data.form_location) bits.push(`Form: ${data.form_location}`);
+  return bits.join('\n') || undefined;
+}
+
+function buildAttribution(data) {
+  const attribution = {};
+  if (data.utm_source) attribution.utm_source = data.utm_source;
+  if (data.utm_medium) attribution.utm_medium = data.utm_medium;
+  if (data.utm_campaign) attribution.utm_campaign = data.utm_campaign;
+  if (data.page_url) attribution.landing_page = data.page_url;
+  return Object.keys(attribution).length ? attribution : undefined;
+}
+
+/** Map our quote/partner fields → QuoteFlow enquiry JSON. */
+function toQuoteFlowPayload(data, formName, photoCount) {
+  if (formName === 'partner') {
+    return {
+      name: data.name || data.agency || 'Partner enquiry',
+      email: data.email,
+      phone: data.phone || data.mobile,
+      serviceType: 'Property manager / partner enquiry',
+      message: buildMessage(data, formName, photoCount),
+      source: data.form_location || 'partner-form',
+      state: 'QLD',
+      attribution: buildAttribution(data),
+    };
+  }
+
+  const carpet = wantsCarpet(data.carpets);
+  return {
+    name: data.name,
+    email: data.email,
+    phone: data.mobile || data.phone,
+    suburb: data.suburb && data.suburb !== 'Other' ? data.suburb : undefined,
+    state: 'QLD',
+    propertyType: mapPropertyType(data.property_type),
+    furnishingStatus: mapFurnishing(data.furnished),
+    bedrooms: parseCount(data.bedrooms),
+    bathrooms: parseCount(data.bathrooms),
+    carpetSteamCleaning: carpet,
+    carpetedAreas: carpet ? data.carpets : undefined,
+    serviceType: 'End of Lease Clean',
+    message: buildMessage(data, formName, photoCount),
+    source: data.form_location || data.page_url || 'bond-cleaning-brisbane-co',
+    attribution: buildAttribution(data),
+  };
+}
+
+function pruneUndefined(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (v === undefined || v === null || v === '') continue;
+    out[k] = v;
+  }
+  return out;
+}
+
+async function sendQuoteFlow(payload) {
+  if (!QUOTEFLOW_KEY) {
+    return { ok: false, skipped: true, error: 'quoteflow_not_configured' };
+  }
+
+  try {
+    const res = await fetch(QUOTEFLOW_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-QuoteFlow-Key': QUOTEFLOW_KEY,
+      },
+      body: JSON.stringify(pruneUndefined(payload)),
+    });
+    let body = {};
+    try {
+      body = await res.json();
+    } catch {
+      /* non-JSON */
+    }
+    if (!res.ok) {
+      console.error('QuoteFlow rejected', res.status, body);
+      return {
+        ok: false,
+        error: 'quoteflow_rejected',
+        status: res.status,
+        detail: body?.error || body?.message || res.statusText,
+      };
+    }
+    return {
+      ok: true,
+      id: body?.data?.quoteRequestId || body?.quoteRequestId,
+      body,
+    };
+  } catch (err) {
+    console.error('QuoteFlow request failed', err?.message || err);
+    return { ok: false, error: 'quoteflow_network', detail: String(err?.message || err) };
+  }
+}
+
 async function readRawBody(req) {
   const chunks = [];
   let total = 0;
@@ -175,7 +320,6 @@ async function parseForm(req) {
       continue;
     }
 
-    // File / Blob from multipart
     const size = value.size || 0;
     if (!size) continue;
     if (size > MAX_FILE_BYTES) {
@@ -227,7 +371,7 @@ async function sendMail({ subject, html, text, replyTo, attachments }) {
 
   if (!user || !pass) {
     console.error('SMTP_USER / SMTP_PASS not set');
-    return { ok: false, error: 'smtp_not_configured' };
+    return { ok: false, skipped: true, error: 'smtp_not_configured' };
   }
 
   const transporter = nodemailer.createTransport({
@@ -286,6 +430,10 @@ export default async function handler(req, res) {
       return res.end();
     }
 
+    if (!data.name || !data.email) {
+      return respondError(req, res, 400, { ok: false, error: 'validation_failed' });
+    }
+
     const formName = data['form-name'] || 'form';
     const attachments = collectAttachments(files);
     let subject;
@@ -308,20 +456,44 @@ export default async function handler(req, res) {
       lines.push({ label: 'Photos attached', val: `${attachments.length} file(s) in this email` });
     }
 
-    const result = await sendMail({
-      subject,
-      html: buildHtml(title, lines),
-      text: buildText(title, lines),
-      replyTo: data.email,
-      attachments,
-    });
+    const qfPayload = toQuoteFlowPayload(data, formName, attachments.length);
+    const [qf, mail] = await Promise.all([
+      sendQuoteFlow(qfPayload),
+      sendMail({
+        subject,
+        html: buildHtml(title, lines),
+        text: buildText(title, lines),
+        replyTo: data.email,
+        attachments,
+      }),
+    ]);
 
-    if (!result.ok) {
-      console.error('lead mail failed', result);
-      return respondError(req, res, 502, result);
+    const qfRequired = Boolean(QUOTEFLOW_KEY);
+    const smtpConfigured = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+
+    if (!qfRequired && !smtpConfigured) {
+      return respondError(req, res, 502, { ok: false, error: 'no_delivery_configured' });
+    }
+    if (qfRequired && !qf.ok) {
+      console.error('lead QuoteFlow failed', qf);
+      return respondError(req, res, 502, qf);
+    }
+    if (smtpConfigured && !mail.ok) {
+      // QuoteFlow may already have the lead — still surface mail failure when SMTP is set.
+      console.error('lead mail failed', mail);
+      if (!qfRequired || !qf.ok) return respondError(req, res, 502, mail);
+      // CRM saved; photo email failed — still thank the customer, log the mail issue.
+      console.error('SMTP failed after QuoteFlow success', mail);
     }
 
-    if (wantsJson(req)) return res.status(200).json({ ok: true, id: result.id });
+    if (wantsJson(req)) {
+      return res.status(200).json({
+        ok: true,
+        id: qf.id || mail.id,
+        quoteflow: qf.ok ? { id: qf.id } : undefined,
+        mail: mail.ok ? { id: mail.id } : mail.skipped ? undefined : { warning: mail.error },
+      });
+    }
     res.writeHead(303, { Location: '/thank-you/' });
     return res.end();
   } catch (err) {
