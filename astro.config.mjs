@@ -12,12 +12,38 @@ const PRODUCTION_URLS = [
   'https://www.bondcleaningco.com',
 ];
 const DEFAULT_SITE = 'https://www.bondcleaningbrisbaneco.com.au';
-const SITE_URL = (
-  process.env.SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-  process.env.URL ||
-  DEFAULT_SITE
-).replace(/\/$/, '');
+
+/** Never put a *.vercel.app host into the production sitemap / canonicals. */
+function resolveSiteUrl() {
+  const raw = (process.env.SITE_URL || process.env.URL || '').replace(/\/$/, '');
+  const vercelEnv = process.env.VERCEL_ENV; // production | preview | development
+  const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}`.replace(/\/$/, '') : '';
+  const isVercelApp = (u) => {
+    try {
+      return /\.vercel\.app$/i.test(new URL(u).hostname);
+    } catch {
+      return false;
+    }
+  };
+
+  // Production: always the live domain (Vercel otherwise injects the deployment subdomain).
+  if (vercelEnv === 'production') {
+    if (raw && !isVercelApp(raw)) return raw;
+    return DEFAULT_SITE;
+  }
+
+  // Explicit SITE_URL for local / custom hosts (ignore vercel.app values).
+  if (raw && !isVercelApp(raw)) return raw;
+
+  // Preview / local without SITE_URL: deployment URL is fine (noindex).
+  if (vercelEnv === 'preview' || vercelEnv === 'development') {
+    return vercelUrl || DEFAULT_SITE;
+  }
+
+  return raw || vercelUrl || DEFAULT_SITE;
+}
+
+const SITE_URL = resolveSiteUrl().replace(/\/$/, '');
 
 // Indexable only on a real production domain, never on Vercel preview/dev or when NOINDEX=true.
 const INDEXABLE =
