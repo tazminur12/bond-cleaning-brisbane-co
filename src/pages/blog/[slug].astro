@@ -69,8 +69,15 @@ const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
           </p>
           {post.printChecklist && (
             <div class="article-tools no-print">
+              <a
+                class="btn btn--primary"
+                href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf"
+                download="Bond-Cleaning-Brisbane-Co-End-of-Lease-Checklist.pdf"
+              >
+                <Icon name="printer" /> Download PDF checklist
+              </a>
               <button class="btn btn--secondary" type="button" data-print-checklist>
-                <Icon name="printer" /> Print this checklist
+                <Icon name="printer" /> Print this page
               </button>
               <a class="btn btn--secondary" href="/bond-cleaning-checklist/">Interactive checklist</a>
             </div>

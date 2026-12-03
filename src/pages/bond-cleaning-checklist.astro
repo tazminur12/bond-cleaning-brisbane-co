@@ -59,10 +59,15 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Bond cleaning checklist', 
       <p>This is the room-by-room checklist we clean to. It follows what Queensland property managers check against the entry condition report. Use this bond cleaning checklist (QLD) to do the job yourself, or to check any cleaner's work before your final inspection.</p>
     </div>
     <div class="btn-row no-print">
-      <button class="btn btn--primary btn--lg" type="button" data-print><Icon name="printer" />Download or print as PDF</button>
+      <a
+        class="btn btn--primary btn--lg"
+        href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf"
+        download="Bond-Cleaning-Brisbane-Co-End-of-Lease-Checklist.pdf"
+      ><Icon name="printer" />Download PDF checklist</a>
+      <button class="btn btn--secondary btn--lg" type="button" data-print><Icon name="printer" />Print this page</button>
       <a class="btn btn--secondary btn--lg" href="#rooms">Start ticking</a>
     </div>
-    <p class="small muted">Your ticks are saved in this browser only, so you can come back to it. Nothing is sent to us.</p>
+    <p class="small muted">Download our branded end-of-lease PDF, or tick the interactive list below. Your ticks stay in this browser only.</p>
     <Fragment slot="aside">
       <div class="checklist-hero-aside">
         <img
