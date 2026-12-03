@@ -5,7 +5,7 @@ import type { APIRoute } from 'astro';
  * Preview builds stay crawlable so noindex headers/meta can be verified; thank-you + styleguide stay disallowed.
  */
 export const GET: APIRoute = ({ site }) => {
-  const origin = site?.origin ?? 'https://bondcleaningco.com';
+  const origin = site?.origin ?? 'https://www.bondcleaningbrisbaneco.com.au';
   const sitemap = `${origin}/sitemap-index.xml`;
   const llms = `${origin}/llms.txt`;
   const bots = [

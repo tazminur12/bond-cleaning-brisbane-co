@@ -11,7 +11,7 @@
 export const business = {
   name: 'Bond Cleaning Brisbane Co.',
   identity:
-    'Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals on the Northside and inner north for tenants moving out.',
+    'Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across the Northside and inner north.',
   positioning: "Brisbane Northside's bond cleaning specialists. Free quote, photo-proof, inspection ready.",
   /**
    * Bond Back Guarantee — Cleaner On The Go terms (word for word).

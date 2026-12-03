@@ -1,28 +1,216 @@
 /**
  * Blog posts (tier 4, researching). Each answers one real question, links to one
  * service page and one or two suburb pages, and carries Article + FAQPage schema.
+ * Inline photos: place <!--BLOG_PHOTO:photoKey--> markers in html.
  */
 import type { Faq } from '../data/faqs';
+import type { PhotoKey } from '../data/photos';
 import { rta, RTA_CARPET, RTA_CLEAN, RTA_END } from './shared';
 
 export interface Post {
   slug: string;
   title: string;
+  /** Optional <title> override (defaults to title | brand) */
+  metaTitle?: string;
   description: string;
   published: string;
+  /** ISO date shown as “Last updated” */
+  updated?: string;
   readMins: number;
   query: string;
   excerpt: string;
   html: string;
   faqs: Faq[];
+  featuredPhoto?: PhotoKey;
+  printChecklist?: boolean;
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'bond-cleaning-checklist-qld',
+    title: 'Bond Cleaning Checklist QLD: How to Get Your Full Bond Back in Brisbane',
+    metaTitle: 'Bond Cleaning Checklist QLD (2026): Get Your Full Bond Back',
+    description:
+      'Room-by-room bond cleaning checklist for Brisbane renters, plus the QLD rules on carpets, the Form 14a exit report and bond refunds.',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    readMins: 12,
+    query: 'bond cleaning checklist qld',
+    excerpt:
+      'Queensland rules, a room-by-room tick list, the 10 spots agents check first, Form 14a and how your bond refund works.',
+    featuredPhoto: 'bathroom',
+    printChecklist: true,
+    html: `<p><strong>Quick answer:</strong> In Queensland you must leave your rental in the same condition it was in when you moved in, allowing for fair wear and tear. Dirt, grease and grime are not fair wear and tear. You don't have to use professional cleaners, and your agent can't make you use a particular company. Clean room by room against your entry condition report, fill in your exit condition report (Form 14a), and hand it in with your keys.</p>
+<p>Moving out is stressful enough without arguing over your bond. This guide covers what Queensland law actually requires, a room-by-room checklist, the spots property managers check first, and how the bond refund works after you hand back the keys.</p>
+
+<h2>What QLD law says you have to clean</h2>
+<p>The Residential Tenancies Authority (RTA) sets the rules for Queensland rentals. Four of them matter most when you move out:</p>
+<ul>
+<li><strong>Same condition as the start.</strong> You must leave the property as it was when you moved in, except for fair wear and tear. Fair wear and tear does not include dirt, grime, grease or damage you caused.</li>
+<li><strong>You're not responsible for what was already there.</strong> Damage or poor condition recorded at the start of your lease is not yours to fix.</li>
+<li><strong>Professional cleaners are optional.</strong> You can clean it yourself or hire someone. Your agent can't require a specific cleaning company, a set fee, or a better standard than when you moved in.</li>
+<li><strong>Carpets go back to their starting standard.</strong> If the carpets were professionally cleaned before you moved in, they need to be cleaned to that same standard when you leave. If you agreed to carpet cleaning or pest control as a condition of keeping a pet, that agreement applies.</li>
+</ul>
+<p>Pest control works the same way. The owner must hand over a pest-free property, and you must keep it that way. You can't be charged for pests that were there before you.</p>
+
+<h2>Before you start: three things to gather</h2>
+<ol>
+<li><strong>Your entry condition report (Form 1a)</strong> and any move-in photos. Your exit clean is judged against these. If you don't have a copy, ask your property manager for it now.</li>
+<li><strong>Your lease.</strong> Check for special terms about carpets, pets or gardens.</li>
+<li><strong>Time.</strong> A full bond clean of a 2-bedroom unit takes most of a day, longer if the oven or carpets need serious work. Leave a buffer before your key handover in case anything needs a second go.</li>
+</ol>
+
+<h2>The room-by-room bond cleaning checklist</h2>
+<p>Work from the top of each room down: ceilings and fans first, floors last.</p>
+
+<h3>Kitchen</h3>
+<ul class="checklist">
+<li class="cb">Oven inside and out, including racks, trays and the glass between the door panels (<a href="/oven-cleaning-brisbane/">oven cleaning</a>)</li>
+<li class="cb">Cooktop, knobs and the wall behind it</li>
+<li class="cb">Rangehood surface and filters (soak or replace the filters)</li>
+<li class="cb">Inside and outside every cupboard and drawer, including the shelf edges</li>
+<li class="cb">Benchtops, splashback and grout</li>
+<li class="cb">Sink, tap and drain, polished dry</li>
+<li class="cb">Dishwasher seal and filter</li>
+<li class="cb">Fridge space: the floor and walls where the fridge stood</li>
+</ul>
+<!--BLOG_PHOTO:oven-->
+
+<h3>Bathroom and toilet</h3>
+<ul class="checklist">
+<li class="cb">Shower screen and doors, with soap scum and water marks removed</li>
+<li class="cb">Tiles and grout on walls and floor</li>
+<li class="cb">Bath, including the outside panel</li>
+<li class="cb">Vanity inside and out, plus the basin and taps</li>
+<li class="cb">Mirror and cabinet shelves</li>
+<li class="cb">Toilet inside, outside, the base and behind the bowl</li>
+<li class="cb">Exhaust fan cover</li>
+<li class="cb">Any mould on ceilings or silicone (check whether it was noted at the start)</li>
+</ul>
+<!--BLOG_PHOTO:shower-->
+
+<h3>Bedrooms and living areas</h3>
+<ul class="checklist">
+<li class="cb">Ceiling fans and light fittings</li>
+<li class="cb">Air-conditioner filters and vents</li>
+<li class="cb">Inside wardrobes, including shelves, rails and tracks</li>
+<li class="cb">Skirting boards and door frames</li>
+<li class="cb">Light switches and power points</li>
+<li class="cb">Marks on walls (spot-clean gently and test first)</li>
+</ul>
+
+<h3>Windows, doors and tracks</h3>
+<ul class="checklist">
+<li class="cb">Window glass inside, plus the outside where you can safely reach</li>
+<li class="cb">Window sills and tracks, vacuumed then wiped</li>
+<li class="cb">Sliding door tracks</li>
+<li class="cb">Fly screens</li>
+<li class="cb">Blinds, dusted or washed according to their type</li>
+</ul>
+
+<h3>Laundry</h3>
+<ul class="checklist">
+<li class="cb">Tub and tap</li>
+<li class="cb">Cupboards inside and out</li>
+<li class="cb">Behind and under where the washing machine and dryer stood</li>
+<li class="cb">Dryer lint filter, if the dryer belongs to the property</li>
+</ul>
+
+<h3>Floors and carpets</h3>
+<ul class="checklist">
+<li class="cb">Hard floors vacuumed then mopped, edges and corners included</li>
+<li class="cb">Carpets vacuumed, plus steam cleaned if they were cleaned before you moved in or your lease requires it (<a href="/carpet-steam-cleaning-brisbane/">carpet steam cleaning</a>)</li>
+<li class="cb">Stains treated before steam cleaning</li>
+</ul>
+<!--BLOG_PHOTO:bedroomCarpet-->
+
+<h3>Outside, balcony and garage</h3>
+<ul class="checklist">
+<li class="cb">Balcony or patio swept and mopped, with balustrades wiped</li>
+<li class="cb">Garage swept, with oil stains treated</li>
+<li class="cb">Rubbish and recycling removed, and the bins emptied</li>
+<li class="cb">Gardens and lawns as your lease requires</li>
+</ul>
+<p>If your rental was furnished, check every item against the inventory and clean each one.</p>
+
+<h2>The 10 spots property managers check first</h2>
+<p>These are the items that most often show up on a failed exit report:</p>
+<ol>
+<li>The oven, and the glass inside the door</li>
+<li>Rangehood filters</li>
+<li>Window and sliding door tracks</li>
+<li>Shower screens and grout</li>
+<li>Exhaust fans</li>
+<li>Ceiling fan blades</li>
+<li>Skirting boards</li>
+<li>Light switches and power points</li>
+<li>Inside cupboards and drawers</li>
+<li>Behind and under the fridge and washing machine spots</li>
+</ol>
+<p>If you only have time to double-check part of the house, check these.</p>
+
+<h2>Fill in your exit condition report (Form 14a)</h2>
+<p>Once the property is clean and empty, complete the <strong>exit condition report (Form 14a)</strong>. Go room by room, comparing it with your entry report. Ideally you and your property manager walk through it together. If not, you fill it in first and hand it over with the keys.</p>
+<p>Take dated photos of every room as you finish. Your property manager must send you a completed copy within <strong>three business days</strong>, so check it against your own notes and photos when it arrives.</p>
+
+<h2>How your bond refund works</h2>
+<ol>
+<li><strong>Apply for the refund</strong> with Form 4 (Refund of rental bond) or through the RTA's online bond refund service.</li>
+<li><strong>If everyone agrees,</strong> the RTA aims to process it the same day, and the money can take up to three business days to reach your account.</li>
+<li><strong>If someone disagrees,</strong> the RTA pays out any amount that isn't in dispute and holds the rest. The other party has 14 days to lodge a dispute. If they don't, the bond is paid as the first request asked.</li>
+<li><strong>If your agent claims part of the bond,</strong> they must give you supporting evidence within 14 days of the claim or dispute.</li>
+</ol>
+<p>This is where photos matter. A dated, room-by-room photo record of your clean is your best evidence if a deduction is disputed.</p>
+
+<h2>Should you do it yourself or hire bond cleaners?</h2>
+<p><strong>Doing it yourself</strong> costs only supplies and your time, but a proper bond clean is a full day or more of hard work. Ovens, grout and window tracks take longer than most people expect. Carpets usually need a hired steam cleaner.</p>
+<p><strong>Hiring <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaners</a></strong> saves the time and the stress. When you compare quotes, check four things:</p>
+<ul>
+<li><strong>A fixed price,</strong> confirmed in writing before the job starts</li>
+<li><strong>What's included,</strong> especially the oven, walls, windows and carpets</li>
+<li><strong>What happens if the agent finds something,</strong> and how quickly they'll come back</li>
+<li><strong>Proof of the clean,</strong> such as photos you can show your agent</li>
+</ul>
+
+<h2>How Bond Cleaning Brisbane Co. helps</h2>
+<p>Our <a href="/">bond cleaning Brisbane</a> team cleans rentals across the Northside and inner north, from the CBD, New Farm and Fortitude Valley up to Chermside, Aspley and North Lakes. Every bond clean comes with a fixed price from your photos, a room-by-room photo report you can send to your agent, and a <strong>free carpet steam clean</strong>. <a href="/contact/">Get your fixed-price quote</a>.</p>
+
+<p><em>This guide is general information based on RTA guidance, not legal advice. Check your own lease and the RTA website for your situation.</em></p>
+<p><strong>Sources:</strong> <a href="https://rta.qld.gov.au/ending-a-tenancy/vacating-a-property/cleaning">RTA: Cleaning when vacating</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds/carpet-cleaning-and-pest-control">RTA: Carpet cleaning and pest control</a> · <a href="https://www.rta.qld.gov.au/Renting/Ending-a-tenancy/Exit-condition-report.html">RTA: Exit condition report</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds">RTA: Bond refunds</a></p>`,
+    faqs: [
+      {
+        id: 'bcq1',
+        q: 'Do I have to hire professional cleaners when I move out in QLD?',
+        a: "No. Queensland tenants can clean the property themselves. Your agent can't require a particular cleaning company or a set fee. What matters is that the property is in the same condition as when you moved in, allowing for fair wear and tear.",
+      },
+      {
+        id: 'bcq2',
+        q: 'Do I have to steam clean the carpets at the end of my lease?',
+        a: 'Only if they were professionally cleaned before you moved in, or you agreed to it, for example as a condition of having a pet. Otherwise, the carpets need to be as clean as they were at the start.',
+      },
+      {
+        id: 'bcq3',
+        q: 'Is dirt counted as fair wear and tear?',
+        a: "No. The RTA says fair wear and tear does not include dirt, grime, grease or damage caused by the tenant. Worn carpet from normal use is fair wear and tear; a greasy oven isn't.",
+      },
+      {
+        id: 'bcq4',
+        q: 'How long does a bond refund take in Queensland?',
+        a: 'If everyone signs the refund request, the RTA aims to process it the same day, and the money can take up to three business days to arrive. If someone disputes it, the other party has 14 days to respond.',
+      },
+      {
+        id: 'bcq5',
+        q: 'What form do I fill in when I move out?',
+        a: 'The exit condition report, Form 14a, for houses, townhouses and units. Hand it in with your keys after the property is clean and empty.',
+      },
+    ],
+  },
   {
     slug: 'do-you-have-to-steam-clean-carpets-when-you-move-out-qld',
     title: 'Do You Have to Get Your Carpets Steam Cleaned When You Move Out in QLD?',
     description: 'The Queensland rule on carpet cleaning at the end of a lease, when an agent can ask for a professional clean, and how to avoid paying for one you don\'t need.',
     published: '2026-10-27',
+    updated: '2026-12-02',
     readMins: 6,
     query: 'carpet cleaning end of lease qld',
     excerpt: "Short answer: not always. Carpets go back to their starting standard. Here's when a professional clean is required, and when it isn't.",
@@ -72,6 +260,7 @@ export const posts: Post[] = [
     title: 'What Brisbane Property Managers Check at a Final Inspection',
     description: 'A room-by-room walk-through of a Queensland final inspection: how the exit condition report works, what agents check first, and the items most often flagged.',
     published: '2026-10-27',
+    updated: '2026-12-02',
     readMins: 7,
     query: 'final inspection checklist qld',
     excerpt: 'The agent compares your entry report with the exit report, room by room. Here is the route they take and what they look at.',

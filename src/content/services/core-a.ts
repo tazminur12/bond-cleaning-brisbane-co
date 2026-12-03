@@ -11,7 +11,8 @@ export const coreA: ServiceContent[] = [
     short: 'The full clean to the exit condition report',
     icon: 'home',
     intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We follow the exit condition report the agent will use, clean every item on it, and come back free {reclean} if the agent flags anything.</p>
-<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a fixed price from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>`,
+<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a fixed price from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>
+<p>Prefer to DIY first? Use our room-by-room <a href="/blog/bond-cleaning-checklist-qld/">bond cleaning checklist for QLD</a>, including Form 14a and bond refund steps.</p>`,
     heroPhoto: 'bathroom',
     photos: ['bathroom', 'kitchenSink', 'oven'],
     problem: {

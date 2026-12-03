@@ -4,61 +4,62 @@ import { services, areas, areaUrl } from '../lib/data';
 
 /** Plain-text map of main pages for AI crawlers (llms.txt convention). */
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site?.origin ?? 'https://bondcleaningco.com').replace(/\/$/, '');
-  const line = (path: string, label: string) => `- ${label}: ${origin}${path}`;
+  const origin = (site?.origin ?? 'https://www.bondcleaningbrisbaneco.com.au').replace(/\/$/, '');
+  const link = (path: string, label: string, note?: string) =>
+    note ? `- [${label}](${origin}${path}): ${note}` : `- [${label}](${origin}${path})`;
 
-  const core = [
-    '# Bond Cleaning Brisbane Co.',
-    `# ${business.identity}`,
-    `# Phone: ${business.phone}`,
-    `# Email: ${business.email}`,
-    `# Area: ${business.serviceArea}`,
+  const lines = [
+    `# ${business.name}`,
     '',
-    '## Primary pages',
-    line('/', 'Bond cleaning in Brisbane (homepage)'),
-    line('/services/', 'All bond cleaning services'),
-    line('/areas/', 'Areas we clean (Northside & inner north)'),
-    line('/pricing/', 'Get a free quote'),
-    line('/end-of-lease-cleaning-brisbane/', 'End of lease cleaning Brisbane'),
-    line('/carpet-steam-cleaning-brisbane/', 'Carpet steam cleaning Brisbane'),
-    line('/bond-back-guarantee/', 'Bond Back Guarantee'),
-    line('/bond-cleaning-checklist/', 'QLD bond cleaning checklist'),
-    line('/faq/', 'Bond cleaning FAQs'),
-    line('/our-work/', 'Before & after photos'),
-    line('/reviews/', 'Reviews'),
-    line('/about/', 'About us'),
-    line('/contact/', 'Contact & quote'),
-    line('/blog/', 'Tips & guides'),
+    `> ${business.identity} Every bond clean has a fixed price quoted from photos, a room-by-room photo report for the property manager, and a free carpet steam clean.`,
     '',
-    '## Service pages',
+    `- Website: ${origin}`,
+    `- Phone: ${business.phone}`,
+    `- Email: ${business.email}`,
+    `- Service area: Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge and North Lakes (Queensland, Australia)`,
+    '- Pricing: fixed price per job, quoted from photos before booking',
+    '',
+    '## Main pages',
+    link('/', 'Bond cleaning Brisbane', "what's included, how pricing works, booking"),
+    link('/pricing/', 'Pricing', 'how a fixed-price quote is worked out'),
+    link('/blog/bond-cleaning-checklist-qld/', 'Bond cleaning checklist QLD', 'room-by-room checklist and QLD rules'),
+    link('/faq/', 'FAQ', 'common questions about bond cleans in Queensland'),
+    link('/reviews/', 'Reviews', 'what customers say'),
+    link('/our-work/', 'Our work', 'real before and after photos'),
+    link('/contact/', 'Contact and quotes'),
+    '',
+    '## Services',
   ];
 
   for (const g of serviceGroups) {
-    core.push(`### ${g.name}`);
     for (const s of services.filter((x) => x.group === g.key)) {
-      core.push(line(s.url, s.name));
+      lines.push(link(s.url, s.name));
     }
-    core.push('');
   }
 
-  core.push('## Suburb pages');
+  lines.push('', '## Optional');
+  lines.push(link('/areas/', 'Service areas', 'one page per Northside suburb'));
+  lines.push(link('/blog/', 'Tips and guides'));
+  lines.push('');
+
+  lines.push('## Suburb pages');
   for (const g of areaGroups) {
-    core.push(`### ${g.name}`);
+    lines.push(`### ${g.name}`);
     for (const slug of g.slugs) {
       const a = areas.find((x) => x.slug === slug);
-      if (a) core.push(line(areaUrl(slug), `Bond cleaning ${a.name}`));
+      if (a) lines.push(link(areaUrl(slug), `Bond cleaning ${a.name}`));
     }
-    core.push('');
+    lines.push('');
   }
 
-  core.push('## Notes');
-  core.push(`- Complimentary carpet steam cleaning with every bond clean.`);
-  core.push(`- Bond Back Guarantee: ${business.bondBackGuarantee}`);
-  core.push(`- Quotes are free and fixed in writing from property details (no published dollar prices).`);
-  core.push(`- Sitemap: ${origin}/sitemap-index.xml`);
-  core.push('');
+  lines.push('## Notes');
+  lines.push(`- Complimentary carpet steam cleaning with every bond clean.`);
+  lines.push(`- Bond Back Guarantee: ${business.bondBackGuarantee}`);
+  lines.push(`- Quotes are free and fixed in writing from property details.`);
+  lines.push(`- Sitemap: ${origin}/sitemap-index.xml`);
+  lines.push('');
 
-  return new Response(core.join('\n'), {
+  return new Response(lines.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

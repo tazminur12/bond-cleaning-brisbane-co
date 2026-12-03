@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const origin = (process.env.SITE_URL || 'https://bondcleaningco.com').replace(/\/$/, '');
+const origin = (process.env.SITE_URL || 'https://www.bondcleaningbrisbaneco.com.au').replace(/\/$/, '');
 const key = 'bcbc-indexnow-7f3a9c2e';
 const defaults = [
   `${origin}/`,
@@ -16,6 +16,9 @@ const defaults = [
   `${origin}/areas/`,
   `${origin}/faq/`,
   `${origin}/bond-back-guarantee/`,
+  `${origin}/blog/bond-cleaning-checklist-qld/`,
+  `${origin}/blog/`,
+  `${origin}/llms.txt`,
 ];
 const urlList = process.argv.slice(2).length ? process.argv.slice(2) : defaults;
 

@@ -1,13 +1,16 @@
 ---
-// Intent tier 4 (researching). Article + FAQPage schema.
+// Intent tier 4 (researching). BlogPosting + FAQPage schema.
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import PhotoFigure from '../../components/PhotoFigure.astro';
 import Icon from '../../components/Icon.astro';
 import { posts, type Post } from '../../content/blog';
+import { photos, type PhotoKey } from '../../data/photos';
 import { business } from '../../config/site';
-import { article, faqPage } from '../../lib/schema';
+import { article, faqPage, siteUrl } from '../../lib/schema';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -17,27 +20,84 @@ const url = `/blog/${post.slug}/`;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/blog/' }, { name: post.title, href: url }];
 const others = posts.filter((p) => p.slug !== post.slug);
 const published = new Date(post.published).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const updatedIso = post.updated || post.published;
+const updated = new Date(updatedIso).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const pageTitle = post.metaTitle ? `${post.metaTitle} | ${business.name}` : `${post.title} | ${business.name}`;
+
+const featuredKey = post.featuredPhoto;
+const featured = featuredKey ? photos[featuredKey] : null;
+const ogOptimized = featured
+  ? await getImage({ src: featured.src, width: 1200, height: 1500, format: 'webp' })
+  : null;
+const ogAbs = ogOptimized ? new URL(ogOptimized.src, siteUrl('/')).href : undefined;
+
+const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
 ---
-<BaseLayout title={`${post.title} | ${business.name}`} description={post.description} crumbs={crumbs} ogType="article" schema={[article({ title: post.title, description: post.description, url, published: post.published }), faqPage(post.faqs)]} bodyClass="page-core">
+<BaseLayout
+  title={pageTitle}
+  description={post.description}
+  crumbs={crumbs}
+  ogType="article"
+  ogImageUrl={ogAbs}
+  ogImageAlt={featured?.alt}
+  schema={[
+    article({
+      title: post.title,
+      description: post.description,
+      url,
+      published: post.published,
+      modified: updatedIso,
+      image: ogAbs,
+      type: 'BlogPosting',
+    }),
+    faqPage(post.faqs),
+  ]}
+  bodyClass="page-core page-blog-post"
+>
   <Fragment set:html={`<!-- Intent tier 4 · ${post.query} -->`} />
-  <article class="blog-article">
+  <article class="blog-article" data-blog-article>
     <header class="page-hero page-hero--article">
       <div class="container">
         <div class="article-head">
           <p class="section-label">Guide</p>
           <h1>{post.title}</h1>
           <p class="article-meta">
-            <span>By {business.name}</span>
-            <time datetime={post.published}>{published}</time>
+            <span>By {business.name} team</span>
+            <time datetime={post.published}>Published {published}</time>
+            <span>Last updated <time datetime={updatedIso}>{updated}</time></span>
             <span>{post.readMins} min read</span>
           </p>
+          {post.printChecklist && (
+            <div class="article-tools no-print">
+              <button class="btn btn--secondary" type="button" data-print-checklist>
+                <Icon name="printer" /> Print this checklist
+              </button>
+              <a class="btn btn--secondary" href="/bond-cleaning-checklist/">Interactive checklist</a>
+            </div>
+          )}
         </div>
       </div>
     </header>
 
+    {featured && (
+      <div class="container article-featured">
+        <PhotoFigure k={featured.key} eager caption sizes="(min-width: 900px) 720px, 92vw" />
+      </div>
+    )}
+
     <section class="section section--article-body" aria-label="Article">
       <div class="container">
-        <div class="article-body prose" set:html={post.html} />
+        <div class="article-body prose">
+          {chunks.map((part, i) =>
+            i % 2 === 0 ? (
+              part ? <Fragment set:html={part} /> : null
+            ) : (
+              <div class="article-photo">
+                <PhotoFigure k={part as PhotoKey} caption sizes="(min-width: 900px) 720px, 92vw" />
+              </div>
+            )
+          )}
+        </div>
       </div>
     </section>
   </article>
@@ -84,3 +144,9 @@ const published = new Date(post.published).toLocaleDateString('en-AU', { day: 'n
 
   <CtaBand quoteHref="#quote" />
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-print-checklist]').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+</script>

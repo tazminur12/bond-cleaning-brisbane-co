@@ -51,6 +51,13 @@ export function localBusiness() {
   if (isPlaceholder(business.email)) delete out.email;
   const sameAs = business.sameAs.filter((u) => !isPlaceholder(u));
   if (sameAs.length) out.sameAs = sameAs;
+  out.knowsAbout = [
+    'Bond cleaning',
+    'End of lease cleaning',
+    'Carpet steam cleaning',
+    'Oven cleaning',
+    'Queensland exit condition reports (Form 14a)',
+  ];
   return out;
 }
 
@@ -91,9 +98,17 @@ export const breadcrumb = (items: { name: string; href: string }[]) => ({
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: siteUrl(it.href) })),
 });
 
-export const article = (o: { title: string; description: string; url: string; published: string; modified?: string }) => ({
+export const article = (o: {
+  title: string;
+  description: string;
+  url: string;
+  published: string;
+  modified?: string;
+  image?: string;
+  type?: 'Article' | 'BlogPosting';
+}) => ({
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': o.type || 'Article',
   headline: o.title,
   description: o.description,
   mainEntityOfPage: siteUrl(o.url),
@@ -101,7 +116,7 @@ export const article = (o: { title: string; description: string; url: string; pu
   datePublished: o.published,
   dateModified: o.modified ?? o.published,
   inLanguage: 'en-AU',
-  image: siteUrl('/images/og-bond-cleaning-brisbane-co.jpg'),
+  image: o.image || siteUrl('/images/og-bond-cleaning-brisbane-co.jpg'),
   author: { '@type': 'Organization', name: business.name, url: siteUrl('/') },
   publisher: { '@id': businessId() },
 });
