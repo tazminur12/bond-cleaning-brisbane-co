@@ -73,11 +73,26 @@ const ga4 = business.ga4Id;
     <meta name="twitter:image" content={ogImage} />
     <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
-    {gtm && <script is:inline define:vars={{ gtm }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);</script>}
+    {gtm && (
+      <>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>
+      </>
+    )}
     {!gtm && ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
     {!gtm && ga4 && <script is:inline define:vars={{ ga4 }}>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',ga4);</script>}
   </head>
   <body class:list={['page-site', bodyClass]}>
+    {gtm && (
+      <noscript>
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>
+      </noscript>
+    )}
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">

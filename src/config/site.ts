@@ -54,9 +54,10 @@ export const business = {
     'https://x.com/BondCleaningco',
     'https://au.pinterest.com/brisbanebcc/',
   ] as string[],
-  /** Analytics: set GA4 measurement ID (G-XXXXXXXX) or GTM (GTM-XXXX) at go-live. Empty = no script. */
+  /** Analytics: GA4 measurement ID (G-XXXXXXXX). Leave empty when GTM loads GA4. */
   ga4Id: '',
-  gtmId: '',
+  /** Google Tag Manager container — loaded on every page via BaseLayout. */
+  gtmId: 'GTM-T3RGDJD9',
   /** Bing IndexNow key (file hosted at /{key}.txt). */
   indexNowKey: 'bcbc-indexnow-7f3a9c2e',
   foundingYear: 2026,
