@@ -186,7 +186,7 @@ export const addons: ServiceContent[] = [
       { id: 'wi2', q: 'Do you clean outside windows?', a: 'Yes, where they can be reached safely from the ground or a balcony.' },
       { id: 'wi3', q: 'Do you clean flyscreens?', a: 'Yes, removed where possible and washed.' },
       { id: 'wi4', q: 'Can you remove mould from window frames?', a: 'Yes, surface mould on frames and seals.' },
-      { id: 'wi5', q: 'Are blinds included?', a: 'Blinds are dusted as standard. Detailed slat-by-slat washing is [an add-on].' },
+      { id: 'wi5', q: 'Are blinds included?', a: 'Blinds are dusted as standard. Detailed slat-by-slat washing is quoted separately.' },
       ...pick('F7'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],

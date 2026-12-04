@@ -48,7 +48,9 @@ export const carpetText = (): string =>
 export const bondBackText = (): string => business.bondBackGuarantee;
 
 export const insuranceText = (): string =>
-  flags.insuranceAmount ? `${b('insurance', flags.insuranceAmount)} public liability insured` : 'Public liability insured';
+  confirmed.insurance && flags.insuranceAmount
+    ? `${flags.insuranceAmount} public liability insured`
+    : '';
 
 const vars: Record<string, () => string> = {
   phone: () => business.phone,
@@ -84,7 +86,9 @@ export function t(input: string | undefined | null): string {
   // Legacy bracket placeholders in meta/copy (kept until every string uses {phone})
   if (business.phone && !business.phone.includes('[')) s = s.replaceAll('[PHONE]', business.phone);
   if (business.email && !business.email.includes('[')) s = s.replaceAll('[EMAIL]', business.email);
-  return s.replace(/ {2,}/g, ' ');
+  // Drop unconfirmed [placeholders]. Confirmed facts are written without brackets.
+  s = s.replace(/\s*\[[^\]]*\]/g, '');
+  return s.replace(/ {2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
 }
 
 /** Plain text for schema and meta tags. */

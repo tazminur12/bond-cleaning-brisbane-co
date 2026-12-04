@@ -6,8 +6,8 @@ import Icon from '../components/Icon.astro';
 import NeverDo from '../components/NeverDo.astro';
 import NorthsideMap from '../components/NorthsideMap.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { business, flags } from '../config/site';
-import { t, b, insuranceText } from '../lib/tpl';
+import { business } from '../config/site';
+import { t } from '../lib/tpl';
 import { aboutPage } from '../lib/schema';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
 /** Team block stays hidden until real names and a real photo are supplied. */
@@ -15,14 +15,14 @@ const team: { name: string; role: string; photo: string }[] = [];
 const howCards = [
   {
     icon: 'shield' as const,
-    title: 'Insured',
-    body: `${insuranceText()}. If something is damaged, we tell you straight away and make it right. [Certificate of currency shown here once confirmed.]`,
+    title: 'If something goes wrong',
+    body: 'If something is damaged, we tell you straight away and make it right.',
     html: false,
   },
   {
     icon: 'checkCircle' as const,
-    title: flags.policeChecked ? b('policeChecked', 'Police-checked cleaners') : 'Trained cleaners',
-    body: t('Every cleaner is trained on our bond checklist before working on a job{?ownCrews}. [Our own crews do every clean]{/ownCrews}. [Add true details of how we hire and train.]'),
+    title: 'Trained cleaners',
+    body: t('Every cleaner is trained on our bond checklist before working on a job{?ownCrews}. Our own crews do every clean.{/ownCrews}'),
     html: true,
   },
   {
@@ -63,7 +63,7 @@ const howCards = [
         <p class="section-label">Our story</p>
         <h2 id="story-h2">Built for one day: your final inspection</h2>
         <div class="story-panel__copy">
-          <p>Most cleaning companies do a bit of everything. We do one thing. Bond Cleaning Brisbane Co. was set up by [FOUNDER / TEAM NAME] after seeing the same thing again and again: tenants who'd paid for a "bond clean" and still lost part of their bond to dusty fan blades, greasy rangehood filters and grime in the window tracks.</p>
+          <p>Most cleaning companies do a bit of everything. We do one thing. Bond Cleaning Brisbane Co. was set up after seeing the same thing again and again: tenants who'd paid for a "bond clean" and still lost part of their bond to dusty fan blades, greasy rangehood filters and grime in the window tracks.</p>
           <p>So we built the company around the exit inspection itself. We work from the same checklist your property manager uses. We photograph every room when we finish, so you have proof. We give you a fixed price before we arrive, so there's no argument on the day. And if the agent finds something we missed, we come back and fix it, free, <span set:html={t('{reclean}')} />.</p>
           <p>We only work Brisbane's Northside and inner north, from the CBD and New Farm up to Chermside, Aspley and North Lakes. Staying local means we know the buildings, the lift bookings, the Queenslanders with VJ walls, and the agencies that inspect the hardest.</p>
         </div>

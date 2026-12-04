@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { t } from '../lib/tpl';
 interface Props { h2?: string; headingId?: string }
-const { h2 = 'Our bond back guarantee, in plain English', headingId = 'guarantee-h2' } = Astro.props;
+const { h2 = 'Free re-clean if your agent flags anything', headingId = 'guarantee-h2' } = Astro.props;
 ---
 <section class="section section--sand section--guarantee" aria-labelledby={headingId}>
   <div class="container">
@@ -11,7 +11,7 @@ const { h2 = 'Our bond back guarantee, in plain English', headingId = 'guarantee
         <img class="guarantee__seal-img" src="/images/brand/seal.svg" alt="Inspection Ready seal: the Bond Cleaning Brisbane Co. re-clean promise" width="260" height="260" loading="lazy" decoding="async" />
       </div>
       <div class="guarantee__copy">
-        <p class="section-label">Bond Back Guarantee</p>
+        <p class="section-label">Free re-clean if your agent flags anything</p>
         <h2 id={headingId}>{h2}</h2>
         <p class="lead" set:html={t('{bondBack}')} />
         <ul class="ticks guarantee__ticks">

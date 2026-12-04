@@ -415,7 +415,7 @@ export const posts: Post[] = [
 <li><strong>Proof</strong>: a dated, room-by-room photo report and an invoice for the agent.</li>
 <li><strong>Accountability</strong>: one business, one contact, insured, with a clear process if something goes wrong.</li>
 </ol>
-<p>That's how our <a href="/bond-back-guarantee/">bond back guarantee</a> works. It's also the checklist we'd suggest using to compare any bond cleaner, us included.</p>
+<p>That's how our <a href="/bond-back-guarantee/">free re-clean if your agent flags anything</a> works. It's also the checklist we'd suggest using to compare any bond cleaner, us included.</p>
 
 <h2>A middle option</h2>
 <p>Some renters do most of the clean themselves and book just the hardest parts: the oven, the carpets or the windows and tracks. It's a sensible compromise for a well-kept place. Others do the whole clean and keep a professional's number handy in case the agent sends a list; our failed inspection rescue exists for that.</p>

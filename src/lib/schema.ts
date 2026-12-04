@@ -30,14 +30,6 @@ export function localBusiness() {
     email: business.email,
     address: { '@type': 'PostalAddress', addressLocality: 'Brisbane', addressRegion: 'QLD', addressCountry: 'AU' },
     areaServed: allPlaces(),
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: business.hoursSchema.opens,
-        closes: business.hoursSchema.closes,
-      },
-    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Bond and end of lease cleaning services',
@@ -49,6 +41,16 @@ export function localBusiness() {
   // Placeholders are kept out of structured data so validators don't flag them.
   if (isPlaceholder(business.phoneE164) && isPlaceholder(business.phoneSchema || '')) delete out.telephone;
   if (isPlaceholder(business.email)) delete out.email;
+  if (business.hours && !isPlaceholder(business.hours)) {
+    out.openingHoursSpecification = [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: business.hoursSchema.opens,
+        closes: business.hoursSchema.closes,
+      },
+    ];
+  }
   const sameAs = business.sameAs.filter((u) => !isPlaceholder(u));
   if (sameAs.length) out.sameAs = sameAs;
   out.knowsAbout = [

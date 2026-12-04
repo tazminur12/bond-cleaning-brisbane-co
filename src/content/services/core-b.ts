@@ -199,7 +199,7 @@ export const coreB: ServiceContent[] = [
     tier: 1,
     short: 'Inspection tomorrow? Call us first',
     icon: 'zap',
-    intro: `<p>Inspection tomorrow and the place isn't clean? Call us. When we have a crew free on the Northside we can clean {?sameDay}[the same or next day]{/sameDay}{!sameDay}at the next available slot{/sameDay}. Call before {cutOff} for the best chance.</p>
+    intro: `<p>Inspection tomorrow and the place isn't clean? Call us. When we have a crew free on the Northside we can clean {?sameDay}the same or next day{/sameDay}{!sameDay}at the next available slot{/sameDay}.</p>
 <p>Our urgent bond clean in Brisbane is a full bond clean on short notice, at a fixed price from your photos. Send photos on WhatsApp and we reply with a price within {replyTime}. {?noUrgentSurcharge}[No urgent surcharge.]{/noUrgentSurcharge}</p>`,
     heroPhoto: 'toilet',
     heroAlt: 'Urgent bond clean Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
@@ -233,7 +233,7 @@ export const coreB: ServiceContent[] = [
         id: 'availability',
         eyebrow: 'Honest availability',
         h2: 'Next day bond cleaning: our cut-off and how we decide',
-        html: '<p>Call before {cutOff} for a next-day slot. Whether we can fit you in depends on how many crews are free and where they are on the Northside that day. The last week of the month is the hardest, because most leases end then. We never take a booking we can\'t keep: if the answer is no, we say so in the first call.</p>',
+        html: '<p>Call us about a next-day slot. Whether we can fit you in depends on how many crews are free and where they are on the Northside that day. The last week of the month is the hardest, because most leases end then. We never take a booking we can\'t keep: if the answer is no, we say so in the first call.</p>',
       },
       {
         id: 'no-show',
@@ -248,7 +248,7 @@ export const coreB: ServiceContent[] = [
       html: '<p>Same table as every bond clean: {price:b1} for a 1-bed, {price:b2} for a 2-bed, {price:b3} for a 3-bed. {?noUrgentSurcharge}[No urgent surcharge]{/noUrgentSurcharge}{!noUrgentSurcharge}Any same-day fee is stated in your fixed price{/noUrgentSurcharge}, written in your quote before you say yes.</p>',
     },
     faqs: [
-      { id: 'ur1', q: 'Can you do a bond clean today?', a: 'If a crew is free on the Northside, yes. Call before {cutOff} for the best chance.' },
+      { id: 'ur1', q: 'Can you do a bond clean today?', a: 'If a crew is free on the Northside, yes. Call us for the best chance.' },
       { id: 'ur2', q: "My cleaner didn't turn up. Can you help?", a: "Call us now. We'll check same or next-day availability and give you a fixed price from photos." },
       { id: 'ur3', q: 'Do you charge more for urgent bookings?', a: '{?noUrgentSurcharge}[No urgent surcharge.]{/noUrgentSurcharge}{!noUrgentSurcharge}A small same-day fee of {price:urgent}, stated in your fixed price.{/noUrgentSurcharge}' },
       { id: 'ur4', q: 'Can I send photos on WhatsApp?', a: "Yes. That's the fastest way to get a price." },
@@ -267,7 +267,7 @@ export const coreB: ServiceContent[] = [
     tier: 3,
     short: 'The re-clean promise, in plain English',
     icon: 'shield',
-    intro: `<p><strong>Bond Back Guarantee:</strong> {bondBack}</p>
+    intro: `<p><strong>Free re-clean if your agent flags anything:</strong> {bondBack}</p>
 <p>If your agent flags anything we cleaned, send us their list with your exit report. The guarantee is written on your quote and invoice, with the conditions in plain English.</p>
 <p>This is our bond back guarantee cleaning promise for every bond clean in Brisbane: no extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
     heroPhoto: 'bathroom',
@@ -340,7 +340,7 @@ export const coreB: ServiceContent[] = [
       ...pick('F13', 'F2'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'failed-inspection-reclean-brisbane'],
-    cta: { h2: 'A guarantee worth having.', p: 'Get a free quote with the Bond Back Guarantee written on it.' },
+    cta: { h2: 'A guarantee worth having.', p: 'Get a free quote with a free re-clean if your agent flags anything, written on it.' },
     areasIntro: 'The same guarantee applies in every suburb we clean.',
   },
 

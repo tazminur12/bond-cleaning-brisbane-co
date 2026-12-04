@@ -111,7 +111,7 @@ export const faqs: Record<string, Faq> = {
   C16: {
     id: 'C16',
     q: "What happens if the agent isn't happy?",
-    a: "Send us the agent's list with your exit report. {bondBack} See our <a href=\"/bond-back-guarantee/\">bond back guarantee</a>.",
+    a: "Send us the agent's list with your exit report. {bondBack} See our <a href=\"/bond-back-guarantee/\">free re-clean if your agent flags anything</a>.",
   },
   C17: {
     id: 'C17',
@@ -121,12 +121,12 @@ export const faqs: Record<string, Faq> = {
   C18: {
     id: 'C18',
     q: "What if you don't show up?",
-    a: '[You get an arrival-window SMS the day before. If a cleaner is sick we send a backup crew.]',
+    a: 'If a cleaner is sick we send a backup crew and tell you as early as we can.',
   },
   C19: {
     id: 'C19',
     q: 'Are you insured and police checked?',
-    a: 'Yes. {insurance}{?policeChecked}, and every cleaner is [police checked]{/policeChecked}.',
+    a: 'Ask us when you book and we will tell you what applies to your job.',
   },
   C20: {
     id: 'C20',
@@ -300,7 +300,7 @@ export const faqs: Record<string, Faq> = {
   F19: {
     id: 'F19',
     q: 'Will you damage anything?',
-    a: "We use surface-safe products and a lock-up checklist, and we're {insurance}. If something goes wrong, we tell you straight away and fix it.",
+    a: 'We use surface-safe products and a lock-up checklist. If something goes wrong, we tell you straight away and fix it.',
   },
   F20: {
     id: 'F20',

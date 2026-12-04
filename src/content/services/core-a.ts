@@ -230,7 +230,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     },
     faqs: [
       { id: 'mo1', q: 'When should the move-out clean happen?', a: 'After everything is out and before the final inspection, usually the same or next day after the removalists.' },
-      { id: 'mo2', q: 'What if the removalists run late?', a: "Tell us as soon as you know. We'll move your start time where we can, at no charge [confirm policy]." },
+      { id: 'mo2', q: 'What if the removalists run late?', a: "Tell us as soon as you know. We'll move your start time where we can." },
       { id: 'mo3', q: 'Does the power and water need to be on?', a: 'Yes, both need to be connected on the day.' },
       { id: 'mo4', q: 'Do I need to be there?', a: "No. Leave keys or a lockbox code and we'll send photos when we finish." },
       { id: 'mo5', q: 'Can you take rubbish away?', a: "We don't do rubbish removal as standard. Please clear the property, or ask us about it when booking." },
@@ -436,7 +436,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     },
     faqs: [
       { id: 'ap1', q: 'Do you organise the lift booking?', a: "Yes. Send us the building manager's contact and we'll book the service lift and loading dock." },
-      { id: 'ap2', q: 'Is the balcony included?', a: "Balcony sweep and glass are [included]. Large balconies may be priced separately; it's all in your fixed quote." },
+      { id: 'ap2', q: 'Is the balcony included?', a: "Large balconies may be priced separately; it's all in your fixed quote." },
       { id: 'ap3', q: 'Where do you park in the CBD?', a: "We use loading docks or visitor parking where available. Tell us if there's none so we can plan." },
       { id: 'ap4', q: 'How much is a 1 bedroom apartment bond clean?', a: 'From {price:b1}, fixed. Send photos for an exact price.' },
       { id: 'ap5', q: 'Do you clean the rangehood filters?', a: 'Yes, filters soaked and degreased, canopy wiped inside and out.' },

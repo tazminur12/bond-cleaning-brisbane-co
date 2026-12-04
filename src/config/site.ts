@@ -35,14 +35,14 @@ export const business = {
   email: 'info@brisbanebondcleaningco.com.au',
   /** Quotes and sales enquiries */
   emailSales: 'sales@brisbanebondcleaningco.com.au',
-  hours: '[Mon to Sun, 7am to 7pm]',
+  hours: '',
   hoursSchema: { opens: '07:00', closes: '19:00' },
   serviceArea: "Serving Brisbane's Northside and inner north",
   /** How fast we reply with a fixed price during business hours */
-  replyTime: '[15 minutes]',
-  /** Same/next-day call cut-off */
-  cutOff: '[2pm]',
-  pestPartner: '[licensed pest control partner]',
+  replyTime: 'business hours',
+  /** Same/next-day call cut-off. Empty until confirmed. */
+  cutOff: '',
+  pestPartner: 'a licensed pest partner',
   gbpReviewLink: '[GBP_REVIEW_LINK]',
   /**
    * Social + GBP URLs for LocalBusiness sameAs and footer icons.
@@ -65,23 +65,23 @@ export const business = {
 
 /** Unconfirmed promises. On by default with bracketed wording. */
 export const flags = {
-  payAfter: true,
+  payAfter: false,
   /** Hours we have to come back after the agent's list arrives. null = subject to team availability (COTG). */
   reCleanWindowHours: null as number | null,
   /** Request window after the clean (COTG Bond Back Guarantee: 5 days). */
   guaranteeDays: 5 as number | null,
   /** true = complimentary carpet steam clean with every full bond clean */
   freeCarpet: true,
-  sameDay: true,
-  noWeekendSurcharge: true,
-  /** null = don't mention an insurance amount (police checks still shown if policeChecked) */
-  insuranceAmount: '$20m' as string | null,
-  policeChecked: true,
-  ownCrews: true,
-  splitPayment: true,
-  freeCancellationHours: 48 as number | null,
-  monthlyInvoicing: true,
-  noUrgentSurcharge: true,
+  sameDay: false,
+  noWeekendSurcharge: false,
+  /** null = don't mention insurance until the amount is confirmed */
+  insuranceAmount: null as string | null,
+  policeChecked: false,
+  ownCrews: false,
+  splitPayment: false,
+  freeCancellationHours: null as number | null,
+  monthlyInvoicing: false,
+  noUrgentSurcharge: false,
 };
 
 /** Set an entry to true once the owner confirms it; the [brackets] disappear from that wording. */
