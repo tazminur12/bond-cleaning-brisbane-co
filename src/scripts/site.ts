@@ -7,10 +7,23 @@ const track = (event: string, data: DL = {}) => w.dataLayer.push({ event, page_p
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 
-/* ---------- Click tracking: call_click, whatsapp_click ---------- */
+/* ---------- GA4 events: phone_click, whatsapp_click, quote_click ---------- */
 document.addEventListener('click', (e) => {
-  const el = (e.target as Element).closest<HTMLElement>('[data-track]');
-  if (el) track(el.dataset.track!, { location: el.dataset.trackLocation || '' });
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a');
+  const href = link?.getAttribute('href') || '';
+  const locationName = link?.dataset.trackLocation || '';
+  if (link && href.startsWith('tel:')) {
+    track('phone_click', { link_url: href, location: locationName });
+    return;
+  }
+  if (link && /wa\.me|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
+    track('whatsapp_click', { link_url: href, location: locationName });
+    return;
+  }
+  const quote = (e.target as Element).closest<HTMLAnchorElement>('a[data-quote-link], a[href*="#quote"]');
+  if (quote) {
+    track('quote_click', { link_url: quote.getAttribute('href') || '', location: quote.dataset.trackLocation || '' });
+  }
 });
 
 /* ---------- Quote links: jump to the on-page form when there is one ---------- */
@@ -361,8 +374,6 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
       status.className = 'form-status form-status--pending';
       status.textContent = 'Preparing your quote request…';
     }
-    track('quote_submit', { suburb: val('suburb'), bedrooms: val('bedrooms'), location: form.dataset.location });
-
     buildQuotePayload(form)
       .then((body) => {
         let total = 0;
@@ -396,7 +407,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
           status.className = 'form-status form-status--ok';
           status.textContent = 'Sent — taking you to the next step…';
         }
-        location.href = '/thank-you/';
+        location.href = '/thank-you/?lead=1';
       })
       .catch((err: Error & { status?: number }) => {
         setBusy(false);
@@ -417,7 +428,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
         } else {
           fErr.textContent = 'Could not send just now. Please try again or WhatsApp us.';
         }
-        track('quote_submit_error', { location: form.dataset.location });
+        track('form_error', { location: form.dataset.location });
       });
   });
 });
@@ -459,7 +470,7 @@ $$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
           status.className = 'form-status form-status--ok';
           status.textContent = 'Sent — taking you to the next step…';
         }
-        location.href = '/thank-you/';
+        location.href = '/thank-you/?lead=1';
       })
       .catch(() => {
         setBusy(false);
@@ -470,7 +481,7 @@ $$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
           status.className = 'form-status form-status--error';
           status.innerHTML = `Couldn't send just now. <a href="${wa?.href || '/contact/'}">WhatsApp us</a> or <a href="${call?.href || '/contact/'}">call</a>, or try again.`;
         }
-        track('partner_submit_error');
+        track('form_error', { location: 'partner' });
       });
   });
 });

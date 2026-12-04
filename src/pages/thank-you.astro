@@ -120,9 +120,10 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
   const params = new URLSearchParams(location.search);
   const w = window as unknown as { dataLayer: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
-  if (params.get('error') === '1') {
-    w.dataLayer.push({ event: 'quote_submit_error', page_path: location.pathname });
-  } else {
-    w.dataLayer.push({ event: 'quote_submit_success', page_path: location.pathname });
+  if (params.get('lead') === '1' && params.get('error') !== '1') {
+    w.dataLayer.push({ event: 'form_lead', page_path: location.pathname, form_name: 'website' });
+    params.delete('lead');
+    const next = `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`;
+    history.replaceState({}, '', next);
   }
 </script>

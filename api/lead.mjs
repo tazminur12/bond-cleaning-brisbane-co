@@ -494,7 +494,7 @@ export default async function handler(req, res) {
         mail: mail.ok ? { id: mail.id } : mail.skipped ? undefined : { warning: mail.error },
       });
     }
-    res.writeHead(303, { Location: '/thank-you/' });
+    res.writeHead(303, { Location: '/thank-you/?lead=1' });
     return res.end();
   } catch (err) {
     console.error('api/lead failed', err?.code || err?.message || err);
