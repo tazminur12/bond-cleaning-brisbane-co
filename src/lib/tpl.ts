@@ -42,9 +42,7 @@ export const guaranteeDays = (): string =>
   flags.guaranteeDays ? b('guaranteeDays', `${flags.guaranteeDays} days`) : 'the agreed period';
 
 export const carpetText = (): string =>
-  flags.freeCarpet
-    ? b('freeCarpet', 'free with every full bond clean')
-    : `an add-on quoted per room`;
+  flags.freeCarpet ? business.carpetPromise : 'an add-on quoted per room';
 
 export const bondBackText = (): string => business.bondBackGuarantee;
 

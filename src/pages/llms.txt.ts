@@ -53,8 +53,8 @@ export const GET: APIRoute = ({ site }) => {
   }
 
   lines.push('## Notes');
-  lines.push(`- Complimentary carpet steam cleaning with every bond clean.`);
-  lines.push(`- Free re-clean if your agent flags anything: ${business.bondBackGuarantee}`);
+  lines.push(`- ${business.carpetPromise}`);
+  lines.push(`- ${business.bondBackGuarantee}`);
   lines.push(`- Quotes are free and fixed in writing from property details.`);
   lines.push(`- Sitemap: ${origin}/sitemap-index.xml`);
   lines.push('');

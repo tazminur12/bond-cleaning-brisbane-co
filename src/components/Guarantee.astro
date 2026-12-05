@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { business } from '../config/site';
 import { t } from '../lib/tpl';
 interface Props { h2?: string; headingId?: string }
 const { h2 = 'Free re-clean if your agent flags anything', headingId = 'guarantee-h2' } = Astro.props;
@@ -11,14 +12,10 @@ const { h2 = 'Free re-clean if your agent flags anything', headingId = 'guarante
         <img class="guarantee__seal-img" src="/images/brand/seal.svg" alt="Inspection Ready seal: the Bond Cleaning Brisbane Co. re-clean promise" width="260" height="260" loading="lazy" decoding="async" />
       </div>
       <div class="guarantee__copy">
-        <p class="section-label">Free re-clean if your agent flags anything</p>
+        <p class="section-label">Our re-clean promise</p>
         <h2 id={headingId}>{h2}</h2>
-        <p class="lead" set:html={t('{bondBack}')} />
-        <ul class="ticks guarantee__ticks">
-          <li>Comes with every bond clean. Nothing to buy to "unlock" it.</li>
-          <li set:html={t('Request within {guaranteeDays} of cleaning with your exit report.')} />
-          <li>Covers everything we cleaned. Not damage, repairs or fair wear and tear. Re-cleans are subject to team availability.</li>
-        </ul>
+        <p class="lead">{business.bondBackGuarantee}</p>
+        <p class="mb-0" set:html={t(business.carpetPromise)} />
         <div class="guarantee__cta">
           <a class="btn btn--secondary" href="/bond-back-guarantee/">Read the full guarantee terms <Icon name="arrowRight" /></a>
         </div>

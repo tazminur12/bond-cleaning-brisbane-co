@@ -18,7 +18,7 @@ import { faqPage } from '../lib/schema';
 const faqs = pick('B9', 'B10', 'B11', 'B12', 'B13', 'B15', 'F1', 'F22').filter((f) => !f.flag || flagOn(f.flag));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/pricing/' }];
 const addonPrice = (a: (typeof addons)[number]) =>
-  a.freeWhen && flagOn(a.freeWhen) ? t('{carpet}') : 'Included in your free quote';
+  a.freeWhen && flagOn(a.freeWhen) ? 'Free with every full bond clean' : 'Included in your free quote';
 ---
 <BaseLayout title="Bond Cleaning Quote Brisbane | Bond Cleaning Brisbane Co." description="Get a free bond cleaning quote in Brisbane. A clear quote from your photos, and nothing added without your OK. Free carpet steam clean with every full bond clean." crumbs={crumbs} schema={[faqPage(faqs)]} bodyClass="page-pricing">
   <PageHero eyebrow="Free quote · Brisbane Northside" h1="Get your free bond cleaning quote">
@@ -82,7 +82,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
             <li>Walls spot cleaned</li>
             <li>All floors vacuumed and mopped</li>
             <li>Room-by-room photo report and tax invoice</li>
-            <li>Free re-clean if the agent flags anything we cleaned</li>
+            <li set:html={t('{bondBack}')} />
           </ul>
         </div>
         <div class="inc-panel">
@@ -173,7 +173,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
   <section class="section quote-section surface-aqua" aria-labelledby="bq-h2">
     <div class="container">
       <div class="section-head section-head--center"><p class="section-label">Your exact number</p><h2 id="bq-h2">Get your free quote in writing</h2></div>
-      <p class="hero-offer hero-offer--center" set:html={t('<span aria-hidden="true">✓</span> Complimentary carpet steam cleaning with every bond clean')} />
+      <p class="hero-offer hero-offer--center" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
       <QuoteForm id="qb" location="pricing-bottom" title="Get a Free Quote" />
     </div>
   </section>

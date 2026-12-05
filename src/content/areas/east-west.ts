@@ -226,7 +226,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'sf1', q: 'Do you clean carpeted stairs?', a: 'Yes, vacuumed and steam cleaned with the carpet clean.' },
       { id: 'sf2', q: 'Do you need a gate code?', a: 'Yes please, plus your unit number.' },
-      { id: 'sf3', q: 'How much is a Stafford townhouse bond clean?', a: 'A 2-bed, 2-bath townhouse is {price:b2b2}; a 3-bed is {price:b3}. Carpets are {carpet}.' },
+      { id: 'sf3', q: 'How much is a Stafford townhouse bond clean?', a: 'A 2-bed, 2-bath townhouse is {price:b2b2}; a 3-bed is {price:b3}. {carpet}' },
       { id: 'sf4', q: 'Can you clean on the day the removalists come?', a: "Yes, if they're out by late morning. Tell us their time and we'll start after." },
       { id: 'sf5', q: 'Do I need to be there?', a: 'No. Give us the gate code and key arrangement, and we email you when we lock up.' },
     ],
@@ -319,7 +319,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'mt1', q: 'Do you service Mitchelton every week?', a: "Yes, it's part of our north-west run." },
       { id: 'mt2', q: 'Do you clean blinds?', a: 'Yes, dusted as standard, with detailed washing available.' },
-      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: '{price:b3} for three bedrooms and two bathrooms, fixed from your photos. Carpets are {carpet}.' },
+      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: '{price:b3} for three bedrooms and two bathrooms, fixed from your photos. {carpet}' },
       { id: 'mt4', q: 'Can you fit us in before the end of the month?', a: "Usually, if you book a week or so ahead. Tell us your date and we'll confirm straight away." },
       { id: 'mt5', q: 'Can you work with a lockbox?', a: 'Yes. Give us the code and we will email the photos and invoice once we have locked up.' },
     ],

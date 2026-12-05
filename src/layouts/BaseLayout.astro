@@ -6,7 +6,7 @@ import MobileBar from '../components/MobileBar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { business } from '../config/site';
-import { localBusiness, breadcrumb, siteUrl } from '../lib/schema';
+import { localBusiness, website, breadcrumb, siteUrl } from '../lib/schema';
 import { plain } from '../lib/tpl';
 
 interface Crumb { name: string; href: string }
@@ -37,7 +37,7 @@ const ogImage = ogImageUrl
   ? (ogImageUrl.startsWith('http') ? ogImageUrl : siteUrl(ogImageUrl))
   : siteUrl('/images/og-bond-cleaning-brisbane-co.jpg');
 const ogAlt = ogImageAlt || 'Bond Cleaning Brisbane Co. before and after bond cleaning results in Brisbane';
-const ld = [localBusiness(), ...(crumbs ? [breadcrumb(crumbs)] : []), ...schema];
+const ld = [localBusiness(), website(), ...(crumbs ? [breadcrumb(crumbs)] : []), ...schema];
 const gtm = business.gtmId;
 const ga4 = business.ga4Id;
 ---

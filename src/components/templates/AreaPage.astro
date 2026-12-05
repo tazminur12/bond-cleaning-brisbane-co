@@ -34,7 +34,13 @@ const crumbs = [
   { name: `Bond Cleaning ${area.name}`, href: area.url },
 ];
 const schema = [
-  serviceSchema({ name: `Bond Cleaning in ${area.name}`, serviceType: 'Bond cleaning', url: area.url, description: c.intro, area: area.slug }),
+  serviceSchema({
+    name: `Bond Cleaning ${area.name}`,
+    serviceType: 'Bond cleaning',
+    url: area.url,
+    description: c.intro,
+    area: area.slug,
+  }),
   faqPage(faqs),
 ];
 const waMsg = `Hi, I'd like a bond clean quote for a [x] bed in ${area.name}`;

@@ -268,10 +268,10 @@ export const coreB: ServiceContent[] = [
     short: 'The re-clean promise, in plain English',
     icon: 'shield',
     intro: `<p>{bondBack}</p>
-<p>If your agent flags anything we cleaned, send us their list with your exit report. The guarantee is written on your quote and invoice, with the conditions in plain English.</p>
-<p>This is our bond back guarantee cleaning promise for every bond clean in Brisbane: no extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
+<p>{carpet}</p>
+<p>The guarantee is written on your quote and invoice, with the conditions in plain English. No extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
     heroPhoto: 'bathroom',
-    heroAlt: 'Bond back guarantee cleaning result: shower tiles and grout before and after end of lease cleaning in Brisbane',
+    heroAlt: 'Free re-clean guarantee result: shower tiles and grout before and after end of lease cleaning in Brisbane',
     photos: ['bathroom', 'shower'],
     problem: {
       h2: 'Guarantees that disappear when you need them',

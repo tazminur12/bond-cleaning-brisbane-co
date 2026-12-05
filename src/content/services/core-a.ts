@@ -75,13 +75,13 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'carpet-included',
         eyebrow: 'Included free',
         h2: 'Carpet steam cleaning included, free',
-        html: '<p>Carpets are checked at every exit inspection. We steam clean them as part of the bond clean at no extra cost, and you get the receipt your agent may ask for. Carpet steam cleaning is {carpet}.</p>',
+        html: '<p>Carpets are checked at every exit inspection. We steam clean them as part of the bond clean at no extra cost, and you get the receipt your agent may ask for. {carpet}</p>',
         bg: 'sand',
       },
     ],
     price: {
       h2: 'End of lease cleaning Brisbane quotes',
-      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us a few details and we'll send you a fixed quote, with no hidden fees. Carpets are {carpet}. Your quote arrives in writing before we book you in, and it doesn't move on the day.</p>`,
+      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us a few details and we'll send you a fixed quote, with no hidden fees. {carpet} Your quote arrives in writing before we book you in, and it doesn't move on the day.</p>`,
     },
     faqs: [
       { id: 'eol1', q: 'Is end of lease cleaning the same as a bond clean?', a: 'Yes. In Queensland, end of lease, bond, vacate and exit cleaning all mean the same job: returning the property to its entry condition, less fair wear and tear.' },
@@ -362,7 +362,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'What a house bond clean costs',
-      html: '<p>3 bed, 2 bath: {price:b3}. 4 bed, 2 bath: {price:b4}. 5 bed or more: quoted from photos. Carpets are {carpet}. Garages and patios are priced on your quote so nothing is a surprise.</p>',
+      html: '<p>3 bed, 2 bath: {price:b3}. 4 bed, 2 bath: {price:b4}. 5 bed or more: quoted from photos. {carpet} Garages and patios are priced on your quote so nothing is a surprise.</p>',
     },
     faqs: [
       { id: 'hb1', q: 'How much is a bond clean for a 3 or 4 bedroom house?', a: "A clear quote based on bedrooms, bathrooms and condition: {price:b3} for 3 bed, {price:b4} for 4 bed. Never hourly, so big houses don't creep up." },
@@ -432,7 +432,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'Apartment bond cleaning prices',
-      html: "<p>Studio or 1-bed: {price:b1}. 2-bed, 1 bath: {price:b2}. 2-bed, 2 bath: {price:b2b2}. Carpets in the bedrooms are {carpet}. Sharing the unit? {?splitPayment}[We can split the payment between housemates.]{/splitPayment}</p>",
+      html: "<p>Studio or 1-bed: {price:b1}. 2-bed, 1 bath: {price:b2}. 2-bed, 2 bath: {price:b2b2}. {carpet} Sharing the unit? {?splitPayment}[We can split the payment between housemates.]{/splitPayment}</p>",
     },
     faqs: [
       { id: 'ap1', q: 'Do you organise the lift booking?', a: "Yes. Send us the building manager's contact and we'll book the service lift and loading dock." },

@@ -215,21 +215,21 @@
     },
     {
       "slug": "bond-back-guarantee",
-      "name": "Bond Back Guarantee",
+      "name": "Free Re-Clean Guarantee",
       "group": "core",
-      "h1": "Our Bond Back Guarantee",
-      "title": "Bond Back Guarantee | Bond Cleaning Brisbane Co.",
+      "h1": "Free Re-Clean Guarantee",
+      "title": "Free Re-Clean Guarantee | Bond Cleaning Brisbane Co.",
       "primary": "bond back guarantee cleaning",
       "secondary": [
         "bond guarantee cleaning",
         "bond back cleaners",
         "bond back cleaning"
       ],
-      "lead": "If your agent flags anything we cleaned, send us their list and we come back and fix it free [confirm: within 24 hours / within 72 hours of the inspection]. The guarantee is written on your quote and invoice, with the conditions in plain English.",
-      "gbp": "Bond back guarantee re-clean",
+      "lead": "Free re-clean if your agent flags anything. Send us your exit report within 5 days of the clean and we'll come back and fix anything on the agent's list at no cost. Re-cleans are booked around crew availability.",
+      "gbp": "Free Re-Clean Guarantee",
       "url": "/bond-back-guarantee/",
-      "title_short": "Bond Back Guarantee | Bond Cleaning Brisbane Co.",
-      "meta": "If your agent flags anything we cleaned, we come back and fix it free. The guarantee is in writing on your quote. See the terms."
+      "title_short": "Free Re-Clean Guarantee | Bond Cleaning Brisbane Co.",
+      "meta": "Free re-clean if your agent flags anything. Send us your exit report within 5 days of the clean and we fix the agent's list at no cost."
     },
     {
       "slug": "failed-inspection-reclean-brisbane",

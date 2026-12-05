@@ -30,7 +30,7 @@ import { serviceShort } from '../content/services/index';
 import { homeFaqs } from '../data/home-faqs';
 import { homePhotos, type PhotoKey } from '../data/photos';
 import { t, telHref, waHref } from '../lib/tpl';
-import { website, faqPage } from '../lib/schema';
+import { faqPage } from '../lib/schema';
 
 const title = 'Bond Cleaning Brisbane | End of Lease Cleaning Northside';
 const description =
@@ -62,7 +62,7 @@ const tenSpots = [
   'The floor where the fridge and washing machine stood',
 ];
 ---
-<BaseLayout title={title} description={description} ogTitle={ogTitle} schema={[website(), faqPage(faqs)]} bodyClass="page-home">
+<BaseLayout title={title} description={description} ogTitle={ogTitle} schema={[faqPage(faqs)]} bodyClass="page-home">
   <!-- 1. Hero -->
   <section class="hero hero--flagship" aria-labelledby="h1">
     <div class="container container--wide">

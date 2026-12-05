@@ -1,4 +1,4 @@
-/** JSON-LD builders (templates from the kit's schema-examples.md). No aggregateRating or review, ever. */
+/** JSON-LD builders. No AggregateRating or self-serving review markup, ever. */
 import { business, flags, areaGroups } from '../config/site';
 import { allServices, areas, areaBySlug } from './data';
 import { plain, flagOn } from './tpl';
@@ -6,41 +6,63 @@ import type { Faq } from '../data/faqs';
 
 export const siteUrl = (path = '/') => new URL(path, import.meta.env.SITE).href;
 export const businessId = () => siteUrl('/#business');
+export const websiteId = () => siteUrl('/#website');
 
 const isPlaceholder = (v: string) => !v || v.includes('[');
 
-export const placeOf = (slug: string) => {
+/** Schema description from the Website Takeover Brief (section 08). */
+export const schemaDescription =
+  "Bond and end of lease cleaning on Brisbane's Northside, done to the agent's checklist, with a free carpet steam clean, same-day photo report and a free re-clean if the agent flags anything.";
+
+export const placeOf = (slug: string, withPc = true) => {
   const a = areaBySlug(slug);
-  return { '@type': 'Place', name: `${a.name} QLD ${a.pc}` };
+  return { '@type': 'Place', name: withPc ? `${a.name}, QLD ${a.pc}` : `${a.name}, QLD` };
 };
-export const allPlaces = () => areaGroups.flatMap((g) => g.slugs).map(placeOf);
+export const allPlaces = () => areaGroups.flatMap((g) => g.slugs).map((slug) => placeOf(slug, false));
+
+const primaryOffers = [
+  { name: 'Bond Cleaning Brisbane' },
+  { name: 'End of Lease Cleaning Brisbane' },
+  { name: 'Vacate Cleaning' },
+  { name: 'Carpet Steam Cleaning' },
+  { name: 'Oven & Rangehood Cleaning' },
+];
 
 export function localBusiness() {
   const out: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': businessId(),
-    name: business.name,
-    description: business.identity,
-    slogan: business.positioning,
+    name: business.name.replace(/\.$/, ''),
     url: siteUrl('/'),
-    logo: siteUrl('/images/brand/app-icon-512.png'),
-    image: siteUrl('/images/og-bond-cleaning-brisbane-co.jpg'),
-    telephone: business.phoneSchema || business.phoneE164,
+    telephone: business.phoneE164,
     email: business.email,
-    address: { '@type': 'PostalAddress', addressLocality: 'Brisbane', addressRegion: 'QLD', addressCountry: 'AU' },
-    areaServed: allPlaces(),
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Bond and end of lease cleaning services',
-      itemListElement: allServices
-        .filter((s) => !s.flag || flagOn(s.flag))
-        .map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.gbp, url: siteUrl(s.url) } })),
+    image: siteUrl('/images/before-after/bond-cleaning-brisbane-oven-door-before-after.jpg'),
+    logo: siteUrl('/images/brand/app-icon-512.png'),
+    description: schemaDescription,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Brisbane',
+      addressRegion: 'QLD',
+      addressCountry: 'AU',
     },
+    areaServed: allPlaces(),
+    knowsAbout: [
+      'Bond cleaning',
+      'End of lease cleaning',
+      'Vacate cleaning',
+      'Carpet steam cleaning',
+      'Exit condition report (Form 14a)',
+    ],
+    makesOffer: primaryOffers.map((o) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: o.name },
+    })),
   };
-  // Placeholders are kept out of structured data so validators don't flag them.
-  if (isPlaceholder(business.phoneE164) && isPlaceholder(business.phoneSchema || '')) delete out.telephone;
+
+  if (isPlaceholder(business.phoneE164)) delete out.telephone;
   if (isPlaceholder(business.email)) delete out.email;
+
   if (business.hours && !isPlaceholder(business.hours)) {
     out.openingHoursSpecification = [
       {
@@ -51,29 +73,39 @@ export function localBusiness() {
       },
     ];
   }
+
   const sameAs = business.sameAs.filter((u) => !isPlaceholder(u));
   if (sameAs.length) out.sameAs = sameAs;
-  out.knowsAbout = [
-    'Bond cleaning',
-    'End of lease cleaning',
-    'Carpet steam cleaning',
-    'Oven cleaning',
-    'Queensland exit condition reports (Form 14a)',
-  ];
+
+  // Keep the full service catalogue for internal discovery without conflicting with makesOffer.
+  out.hasOfferCatalog = {
+    '@type': 'OfferCatalog',
+    name: 'Bond and end of lease cleaning services',
+    itemListElement: allServices
+      .filter((s) => !s.flag || flagOn(s.flag))
+      .map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.gbp, url: siteUrl(s.url) } })),
+  };
+
   return out;
 }
 
 export const website = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': siteUrl('/#website'),
+  '@id': websiteId(),
   url: siteUrl('/'),
-  name: business.name,
+  name: business.name.replace(/\.$/, ''),
   inLanguage: 'en-AU',
   publisher: { '@id': businessId() },
 });
 
-export const serviceSchema = (o: { name: string; serviceType: string; url: string; description?: string; area?: string }) => ({
+export const serviceSchema = (o: {
+  name: string;
+  serviceType: string;
+  url: string;
+  description?: string;
+  area?: string;
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: o.name,
@@ -81,7 +113,7 @@ export const serviceSchema = (o: { name: string; serviceType: string; url: strin
   url: siteUrl(o.url),
   ...(o.description ? { description: plain(o.description) } : {}),
   provider: { '@id': businessId() },
-  areaServed: o.area ? placeOf(o.area) : allPlaces(),
+  areaServed: o.area ? placeOf(o.area, true) : allPlaces(),
 });
 
 export const faqPage = (items: Faq[]) => ({
@@ -97,7 +129,12 @@ export const faqPage = (items: Faq[]) => ({
 export const breadcrumb = (items: { name: string; href: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: siteUrl(it.href) })),
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: siteUrl(it.href),
+  })),
 });
 
 export const article = (o: {
@@ -119,7 +156,7 @@ export const article = (o: {
   dateModified: o.modified ?? o.published,
   inLanguage: 'en-AU',
   image: o.image || siteUrl('/images/og-bond-cleaning-brisbane-co.jpg'),
-  author: { '@type': 'Organization', name: business.name, url: siteUrl('/') },
+  author: { '@type': 'Person', name: 'Abdul Basit' },
   publisher: { '@id': businessId() },
 });
 
