@@ -11,7 +11,7 @@ export const addons: ServiceContent[] = [
     short: 'Bond clean, carpets and flea treatment in one',
     icon: 'paw',
     intro: `<p>Had a dog or cat in the rental? Your lease may require a professional carpet clean and flea treatment at the end. We bundle the bond clean, carpet steam clean and pet hair removal, and arrange flea treatment through {pestPartner}, so you get one booking and every receipt the agent asks for.</p>
-<p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. The full bundle is a clear quote from {price:packagePet} for a 2-bed, quoted within {replyTime}.</p>`,
+<p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. {carpet} {pricing} Your quote arrives in writing within {replyTime}.</p>`,
     heroPhoto: 'bedroomCarpet',
     heroAlt: 'Pet owner bond cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['bedroomCarpet', 'carpetStain'],
@@ -41,10 +41,30 @@ export const addons: ServiceContent[] = [
         bg: 'bg',
       },
       {
+        id: 'clause-rules',
+        eyebrow: 'Your paperwork',
+        h2: 'Four questions to answer before you book',
+        html: `<p>Pet clauses are worded differently from lease to lease, and the wording decides what you owe. Work through these from your own paperwork:</p>
+<ol class="checklist">
+<li><strong>Does your lease or pet approval mention carpet cleaning?</strong> If it says carpets must be professionally cleaned at the end, you need a receipt. If it says nothing, the carpets only need to match their starting standard.</li>
+<li><strong>Does it mention flea treatment or pest control?</strong> Pest control is only required if pests came from your tenancy, or it was done at the start and you agreed to do it again.</li>
+<li><strong>Does your entry condition report say the carpets were professionally cleaned?</strong> If so, the agent can expect the same on exit, pet or no pet.</li>
+<li><strong>Is it in writing?</strong> A requirement mentioned only in a phone call is worth confirming by email before you pay for anything.</li>
+</ol>
+<p>Not sure what yours means? Send us the wording and we'll tell you what we would book. You choose the service, not the agent: they can't make you use their carpet or pest company.</p>`,
+      },
+      {
+        id: 'odour',
+        eyebrow: 'Odour treatment',
+        h2: 'Pet odour treatment, not just a surface clean',
+        html: `<p>The worst pet problem at an exit inspection is the smell. Urine soaks below the surface into the carpet backing, so a standard steam clean can look fine and still smell after it dries, and an agent walking in with a closed-up house will notice it straight away.</p>${ticks(['We locate the affected areas first, using a UV light where needed', 'An enzyme treatment is applied to the spots and left to work, breaking down the source of the odour', 'Hot water extraction removes it, then a deodoriser finishes the treated areas', 'Pet hair and dander are cleaned from vents, skirting and door seals'])}<p>Where urine has soaked into the underlay over months, the underlay may need replacing, and we'll tell you rather than charge you for a clean that won't fix it. For the full process, see <a href="/pet-stain-odour-removal-brisbane/">pet stain and odour removal</a>.</p>`,
+        bg: 'sand',
+      },
+      {
         id: 'partner',
         eyebrow: 'Licensed partner',
         h2: 'Flea treatment north Brisbane, by a licensed operator',
-        html: "<p>We are cleaners, not pest controllers, and Queensland requires pest control to be done by a licensed operator. So end of lease pest control is carried out by {pestPartner}, booked for the same day as your clean. You get their treatment certificate with the operator's licence number, the date and the time, inside your photo report. That's the proof the agent wants, and the proof that it was actually done.</p>",
+        html: "<p>We are cleaners, not pest controllers, and Queensland requires pest control to be done by a licensed operator. So end of lease pest control is carried out by {pestPartner}, booked for the same day as your clean. You get the operator's treatment certificate, with the date, inside your photo report. That's the proof the agent wants, and the proof that it was actually done.</p><p>Flea treatment is only needed if your lease requires it or there are fleas in the property. If it's not required, you don't have to book it.</p>",
       },
       {
         id: 'packages',
@@ -54,10 +74,16 @@ export const addons: ServiceContent[] = [
         component: 'packages',
         bg: 'bg',
       },
+      {
+        id: 'reclean',
+        eyebrow: 'After the clean',
+        h2: 'If the agent still flags something',
+        html: '<p>{bondBack} For pet owners, that means any item on the agent\'s list that we cleaned, with the receipts and certificate from the day in your report to show what was done.</p>',
+      },
     ],
     price: {
       h2: 'Pet owner bond cleaning in Brisbane: prices',
-      html: '<p>Bond + carpet + flea for a 2-bed: {price:packagePet}. Bond + carpet: {price:packageCarpet}. Flea treatment on its own through our partner: {price:flea}. All fixed from your photos.</p>',
+      html: '<p>The bundle is quoted from your photos: bond clean, carpet steam clean and flea treatment through our partner, or just the bond clean and carpets if your lease doesn\'t ask for flea treatment. Flea treatment can also be booked on its own. {pricing}</p><p>{carpet}</p>',
     },
     faqs: [
       { id: 'pe1', q: 'What do I need to do at the end of a lease with a pet?', a: "Check your lease. Often it's a professional carpet clean and, if agreed, flea treatment. Our pet owner bond clean covers both." },
@@ -65,6 +91,7 @@ export const addons: ServiceContent[] = [
       { id: 'pe3', q: 'Do you do the flea treatment yourselves?', a: 'No. A licensed pest control partner does it, and the certificate goes in your report.' },
       { id: 'pe4', q: 'How do I know the flea treatment was actually done?', a: "You get the licensed operator's certificate and photos in your report." },
       { id: 'pe5', q: 'Do you remove pet hair from vents and skirting?', a: "Yes, it's part of the bundle." },
+      { id: 'pe6', q: 'Can you get rid of pet urine smell in carpet?', a: 'In most cases, yes, with an enzyme treatment followed by hot water extraction. If urine has soaked into the underlay, we tell you before you pay.' },
       ...pick('A3'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'pet-stain-odour-removal-brisbane', 'bond-back-guarantee'],
@@ -79,14 +106,14 @@ export const addons: ServiceContent[] = [
     tier: 2,
     short: 'Door glass, racks, filters and cooktop',
     icon: 'oven',
-    intro: `<p>The oven is the first thing many property managers open at the final inspection. We take the door glass apart where the model allows, degrease racks, trays and the cavity, and clean the rangehood filters and canopy.</p>
-<p>Our oven cleaning in Brisbane is included in every bond clean, and available on its own for renters and owners on the Northside. A heavy build-up deep clean is {price:ovenDeep}, quoted from a photo within {replyTime}, and takes 1 to 2 hours.</p>`,
+    intro: `<p>Oven cleaning in Brisbane starts with the two spots agents check first: the glass between the oven door panels and the rangehood filters above the cooktop. We take the door glass apart where the model allows, degrease racks, trays and the cavity, and soak and degrease the filters and canopy.</p>
+<p>Oven and rangehood cleaning is part of every bond clean, and available on its own for renters and owners on the Northside. Heavy build-up is agreed as a deep clean from your photo, quoted within {replyTime}, and takes 1 to 2 hours. {pricing}</p>`,
     heroPhoto: 'oven',
     heroAlt: 'Oven cleaning Brisbane: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
     photos: ['oven', 'ovenDoor'],
     problem: {
       h2: 'Streaky glass and a greasy filter',
-      quotes: ['"The agent opened the oven, saw streaks between the glass, and that was a $90 deduction."'],
+      quotes: ['"The agent opened the oven, saw streaks between the glass, and that came off my bond."'],
       paras: [
         "Ovens hold years of baked-on grease, and the worst of it sits where you can't reach: between the panes of the door glass, behind the fan cover and in the rangehood filter above. A quick wipe of the inside makes it look better without passing an inspection.",
         "We clean it in the order an agent checks it: door glass first, then racks and cavity, then the rangehood and cooktop.",
@@ -95,7 +122,7 @@ export const addons: ServiceContent[] = [
     included: {
       h2: 'Oven and range hood: step by step',
       groups: [
-        { h3: 'Oven', items: ['Racks and trays soaked and degreased', 'Cavity, roof, fan cover and seals', 'Door glass inside, outside and between the panes'] },
+        { h3: 'Oven', items: ['Racks and trays soaked and degreased', 'Cavity, roof, fan cover and seals', 'Door glass inside, outside and between the panels'] },
         { h3: 'Range hood cleaning', items: ['Mesh or baffle filters soaked in degreaser', 'Canopy inside and out, light cover', 'Charcoal filters noted if they need replacing'] },
         { h3: 'Cooktop', items: ['Gas: trivets, burners and caps degreased', 'Ceramic and induction: glass scraped and polished', 'Knobs, splashback and benchtop edges'] },
       ],
@@ -104,27 +131,42 @@ export const addons: ServiceContent[] = [
       {
         id: 'door-glass',
         eyebrow: 'Door glass',
-        h2: 'Separating the oven door glass, where the model allows',
-        html: '<p>Most streaks on oven glass are on the inside panes, where grease and steam get trapped. Many oven doors can be safely taken apart to clean between them; some can\'t. We check the model first, separate the glass where it\'s designed to come apart, and photograph the result. If a door can\'t be separated safely, we clean every surface we can reach and tell you so.</p>',
+        h2: 'Cleaning between the oven door panels, where the model allows',
+        html: `<p>Most streaks on oven glass are on the inside panels, where grease and steam get trapped between the layers. You can wipe the outside forever and the haze stays, because it's on glass you can't reach without taking the door apart.</p>
+<p>Many oven doors are designed to come apart for cleaning; some aren't. We check the model first, then:</p>${ticks(['Remove the door and separate the glass panels where it is designed to come apart', 'Clean the inside faces of each panel and the trapped edges, then dry and refit them in the right order', 'Wipe the seals and hinges without soaking them', 'Photograph the glass before and after, in your report'])}<p>If a door can't be separated safely, we clean every surface we can reach and tell you so, rather than force it and risk a broken door.</p>`,
         bg: 'bg',
+      },
+      {
+        id: 'rangehood-filters',
+        eyebrow: 'Rangehood filters',
+        h2: 'Rangehood filters and canopy: the second thing agents lift',
+        html: `<p>The rangehood is above eye level, so it's often forgotten, but agents know that's where cooking grease collects. They'll pull out the filter, check the underside of the canopy and look at the light cover.</p>${ticks(['Mesh and baffle filters soaked in degreaser, then rinsed and dried', 'Canopy cleaned inside and out, including the underside above the cooktop', 'Light cover and fan housing wiped', 'Charcoal (recirculating) filters can\'t be washed clean, so if yours looks spent we note that it needs replacing'])}<p>A greasy filter also drips onto your cooktop, so we clean the rangehood before the cooktop to avoid doing it twice.</p>`,
+      },
+      {
+        id: 'bond-clean',
+        eyebrow: 'Part of every bond clean',
+        h2: 'Oven cleaning in a bond clean, and the re-clean promise',
+        html: '<p>Standard oven and rangehood cleaning is part of every bond clean. If your oven has years of build-up, we tell you from the photos that it needs a deep clean, and that is agreed before we start. {bondBack}</p>',
+        bg: 'sand',
       },
       {
         id: 'bbq',
         eyebrow: 'Extras',
         h2: 'BBQ cleaning and heavy build-up',
-        html: `<p>Outdoor BBQs are often on the inventory in houses and townhouses. We degrease the hotplate, grill, drip tray and hood as an add-on. If your oven has years of build-up, we'll tell you from the photos that it needs a deep clean, and the price is agreed before we start, never added on the day.</p>${ticks(['Professional degreasers safe on enamel and stainless steel', 'No caustic sprays left behind on seals', 'Before and after photos in your report'])}`,
+        html: `<p>Outdoor BBQs are often on the inventory in houses and townhouses. We degrease the hotplate, grill, drip tray and hood as an add-on. If your oven has years of build-up, the extra work is agreed in writing before we start, never added on the day.</p>${ticks(['Professional degreasers safe on enamel and stainless steel', 'No caustic sprays left behind on seals', 'Before and after photos in your report'])}`,
       },
     ],
     price: {
       h2: 'Oven cleaning in Brisbane: prices',
-      html: '<p>Standard oven and rangehood cleaning is included in every bond clean. On its own, or for heavy build-up, a deep clean is {price:ovenDeep}. BBQs are quoted from a photo.</p>',
+      html: '<p>Standard oven and rangehood cleaning is included in every bond clean. On its own, or for heavy build-up, a deep clean is quoted from a photo of your oven, door and rangehood filter. BBQs are quoted from a photo too. {pricing}</p>',
     },
     faqs: [
       { id: 'ov1', q: 'Is oven cleaning included in a bond clean?', a: 'Yes, standard oven and rangehood cleaning is included. Very heavy build-up may be priced as a deep clean, agreed up front.' },
-      { id: 'ov2', q: 'Do you clean between the oven door glass?', a: 'Yes, where the door can be safely separated.' },
+      { id: 'ov2', q: 'Do you clean between the oven door glass?', a: 'Yes, where the door can be safely separated. We photograph the glass before and after.' },
       { id: 'ov3', q: 'How long does an oven clean take?', a: 'Usually 1–2 hours depending on build-up.' },
       { id: 'ov4', q: 'Do you clean BBQs?', a: 'Yes, as an add-on.' },
       { id: 'ov5', q: 'What products do you use?', a: 'Professional degreasers that are safe on enamel and stainless steel.' },
+      { id: 'ov6', q: 'Do you clean the rangehood filters?', a: 'Yes. Mesh and baffle filters are soaked and degreased, and the canopy is cleaned inside and out. Charcoal filters that are spent need replacing.' },
       ...pick('F10'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],

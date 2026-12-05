@@ -55,7 +55,10 @@ export const GET: APIRoute = ({ site }) => {
   lines.push('## Notes');
   lines.push(`- ${business.carpetPromise}`);
   lines.push(`- ${business.bondBackGuarantee}`);
-  lines.push(`- Quotes are free and fixed in writing from property details.`);
+  lines.push(`- ${business.pricingPromise}`);
+  lines.push(link('/our-work/', 'Our work', 'before/after photos and recent job logs'));
+  lines.push(link('/blog/how-much-does-a-bond-clean-cost-in-brisbane/', 'Bond cleaning cost Brisbane guide'));
+  lines.push(link('/blog/how-long-does-it-take-to-get-your-bond-back-in-queensland/', 'How long to get bond back in QLD'));
   lines.push(`- Sitemap: ${origin}/sitemap-index.xml`);
   lines.push('');
 

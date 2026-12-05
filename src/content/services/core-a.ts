@@ -10,11 +10,11 @@ export const coreA: ServiceContent[] = [
     tier: 2,
     short: 'The full clean to the exit condition report',
     icon: 'home',
-    intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We follow the exit condition report the agent will use, clean every item on it, and come back free {reclean} if the agent flags anything.</p>
-<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a clear quote from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>
+    intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We clean to the exit condition report your agent will use, tick every item on it, and photograph every room before we leave.</p>
+<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. {pricing} {bondBack} Your written quote arrives within {replyTime} of your photos, with a room-by-room photo report the same day as the clean.</p>
 <p>Prefer to DIY first? Use our room-by-room <a href="/blog/bond-cleaning-checklist-qld/">bond cleaning checklist for QLD</a>, including Form 14a and bond refund steps, or <a href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf" download>download the PDF checklist</a>.</p>`,
     heroPhoto: 'bathroom',
-    photos: ['bathroom', 'kitchenSink', 'oven'],
+    photos: ['bathroom', 'kitchenSink', 'oven', 'ovenDoor'],
     problem: {
       h2: 'The four ways an end of lease clean goes wrong',
       quotes: [
@@ -38,6 +38,7 @@ export const coreA: ServiceContent[] = [
         { h3: 'Exhaust fans', items: ['Bathroom and laundry exhaust covers dusted and washed'] },
         { h3: 'Cupboards inside', items: ['Inside every kitchen cupboard, drawer and wardrobe', 'The cupboard under the sink'] },
         { h3: 'Shower grout and mould', items: ['Soap scum, glass screen and grout lines', "Surface mould on silicone and ceilings, common in Brisbane's humidity"] },
+        { h3: 'Doors, walls and floors', items: ['Doors and frames wiped, walls spot cleaned for marks and scuffs', 'Hard floors mopped, carpets steam cleaned'] },
       ],
     },
     sections: [
@@ -57,11 +58,46 @@ export const coreA: ServiceContent[] = [
 ${callout('Fair wear and tear covers ageing from normal use, like faded paint or worn carpet in a hallway. It never covers dirt, grease or grime.')}`,
       },
       {
+        id: 'agent-spots',
+        eyebrow: 'The agent spots checklist',
+        h2: '10 spots agents check first at an end of lease inspection',
+        html: `<p>Agents don't have time to run a finger over every surface, so they go to the places where a rushed clean shows. These ten come up again and again in exit condition reports. Check each one before you hand back the keys, or let us do it and photograph the result.</p>
+<ol class="checklist">
+<li><strong>Oven, including the door glass.</strong> The first thing many agents open. Grease between the glass panes and baked-on racks are the usual flags.</li>
+<li><strong>Rangehood filters.</strong> Soaked and degreased, not just wiped on the outside.</li>
+<li><strong>Window and sliding door tracks.</strong> Dust, dead insects and, in Brisbane, mould. An agent just slides the window open.</li>
+<li><strong>Skirting boards.</strong> Dust and scuffs along every room, not only the ones you can see from the doorway.</li>
+<li><strong>Ceiling fans.</strong> The tops of the blades collect a grey layer nobody sees until a ladder comes out.</li>
+<li><strong>Light fittings and light switches.</strong> Covers with dead insects inside, and fingerprints around switches and power points.</li>
+<li><strong>Air-con vents and filters.</strong> Dusty grilles and clogged filters are easy to check and easy to miss.</li>
+<li><strong>Inside cupboards and drawers.</strong> Crumbs, sticky shelves and the cupboard under the sink.</li>
+<li><strong>Shower, grout and screen.</strong> Soap scum, mouldy silicone and fogged glass.</li>
+<li><strong>Exhaust fans.</strong> Bathroom and laundry covers furred with dust.</li>
+</ol>
+<p>These ten are the spots most often flagged, not the whole job. The rest of the clean follows the same entry and exit report, room by room. Our <a href="/bond-cleaning-checklist/">bond cleaning checklist</a> has every item.</p>`,
+        bg: 'sand',
+      },
+      {
         id: 'photo-report',
         eyebrow: 'Proof, not promises',
         h2: 'Your photo report and tax invoice, the same day',
         html: `<p>Before we lock up, we photograph every room: the oven, the inside of the cupboards, the tracks, the fans. The report is dated and emailed to you with the tax invoice, usually before you've finished unpacking at the new place.</p>${ticks(['Forward it straight to your property manager', 'Keep it as evidence if there is ever a dispute', 'See the finish time, so you know the crew stayed until the checklist was done'])}`,
         component: 'photoReport',
+        bg: 'bg',
+      },
+      {
+        id: 'timing',
+        eyebrow: 'Getting the timing right',
+        h2: 'When to book your end of lease clean',
+        html: `<p>The clean should happen after the removalists leave and before the final inspection, so nothing gets scuffed or dusted again. Most renters book it for the day of handover or the day before. Start-of-month and end-of-month dates fill first because that's when most leases end, so lock in your date as soon as you know your move-out day.</p>
+<p>A few things make the day smoother:</p>${ticks(['Everything out of the property, including the garage and any shed', 'Power and water connected on the day', 'Keys or a lockbox code arranged, if you won\'t be there', 'Any notes from your entry report passed on when you book'])}`,
+      },
+      {
+        id: 'reclean',
+        eyebrow: 'If the agent flags something',
+        h2: 'The free re-clean, in writing',
+        html: `<p>{bondBack}</p>
+<p>In practice that means: ask your agent for the exit condition report or their list in writing, send it to us, and we compare it with our dated photos. Anything on the list that we cleaned, we fix. Our photo report shows the condition each area was left in, which keeps the conversation with the agent about facts rather than opinion.</p>`,
         bg: 'bg',
       },
       {
@@ -81,18 +117,20 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'End of lease cleaning Brisbane quotes',
-      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us a few details and we'll send you a fixed quote, with no hidden fees. {carpet} Your quote arrives in writing before we book you in, and it doesn't move on the day.</p>`,
+      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us the suburb, the number of bedrooms and bathrooms, and send a few photos of the kitchen and bathrooms. We'll send you a fixed quote with no hidden fees.</p>
+<p>{pricing} {carpet}</p>`,
     },
     faqs: [
       { id: 'eol1', q: 'Is end of lease cleaning the same as a bond clean?', a: 'Yes. In Queensland, end of lease, bond, vacate and exit cleaning all mean the same job: returning the property to its entry condition, less fair wear and tear.' },
-      { id: 'eol2', q: 'What if the agent says the whole place isn\'t clean?', a: 'Ask for their list and photos, then send them to us. We come back {reclean} and fix anything we cleaned, and our dated photo report shows the condition we left it in.' },
+      { id: 'eol2', q: "What if the agent says the whole place isn't clean?", a: 'Ask for their list and photos in writing, then send them to us. {bondBack} Our dated photo report shows the condition we left it in.' },
       { id: 'eol3', q: 'Do you give me an invoice for the agent?', a: 'Yes. A tax invoice and the room-by-room photo report are emailed the same day, ready to forward.' },
-      { id: 'eol4', q: 'Will the price change on the day?', a: 'No. Your price is fixed from your photos before we arrive. If something wasn\'t in the photos, we agree any change with you in writing before doing it, never mid-clean.' },
+      { id: 'eol4', q: 'Will the price change on the day?', a: "{pricing} Any change is agreed with you in writing before the work, never mid-clean." },
       { id: 'eol5', q: "Can you do it if I've already moved out?", a: "Yes. Leave keys or a lockbox code and we'll send photos and the invoice when we finish." },
+      { id: 'eol6', q: 'Are carpets part of an end of lease clean?', a: '{carpet} Check your lease and entry condition report for what your agent expects, and send us a photo if you are unsure.' },
       ...pick('D24', 'B15'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'Get your bond back without the stress.', p: 'Send a few photos and we\'ll text back a clear quote for your end of lease clean within {replyTime}.' },
+    cta: { h2: 'Get your bond back without the stress.', p: "Send a few photos and we'll text back a clear quote for your end of lease clean within {replyTime}." },
     areasIntro: 'We do end of lease cleans in every one of these 20 suburbs each week. Pick yours to see the local notes.',
   },
 
@@ -104,7 +142,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'What your agent calls the move-out clean',
     icon: 'key',
     intro: `<p>Vacate cleaning, exit cleaning and bond cleaning all mean the clean you book when you leave a rental. Whatever your agent calls it, the standard is the same: the property must match the entry report, less fair wear and tear. That is the standard we clean to.</p>
-<p>Our exit cleaning in Brisbane is for tenants whose property manager has sent a "vacate clean" checklist, and for agents who need a reliable exit clean between tenants. Expect a clear quote from {price:b1} for a 1-bed, confirmed in writing within {replyTime}, and a photo report on the day.</p>`,
+<p>Our exit cleaning in Brisbane is for tenants whose property manager has sent a "vacate clean" checklist, and for agents who need a reliable exit clean between tenants. {pricing} {bondBack} Quotes are confirmed in writing within {replyTime}, with a photo report on the day.</p>`,
     heroPhoto: 'ensuite',
     photos: ['ensuite', 'bathtub'],
     problem: {
@@ -120,7 +158,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     },
     included: {
       h2: 'The exit clean checklist we work from',
-      intro: 'This mirrors the exit condition report. The items in bold are the ones agents flag most often.',
+      intro: 'This mirrors the exit condition report. The items below are the ones agents flag most often.',
       groups: [
         { h3: 'Kitchen cabinets and cupboards', items: ['Inside and out, including shelves, hinges and handles', 'Under-sink cupboard cleaned and dried'] },
         { h3: 'Oven and range hood', items: ['Racks, trays, cavity and door glass', 'Range hood filters degreased'] },
@@ -139,11 +177,35 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         bg: 'bg',
       },
       {
+        id: 'agent-checklist',
+        eyebrow: 'Agent vacate checklist',
+        h2: "Decoding your agent's vacate checklist, line by line",
+        html: `<p>Most vacate checklists are short lists of phrases. Here's what each one means once someone is standing in the room with the entry report in their hand:</p>
+<ul class="ticks">
+<li><strong>"Oven and rangehood clean."</strong> Racks, cavity and door glass, plus the filters above the cooktop. Grease between the glass panes is the classic miss.</li>
+<li><strong>"Cupboards and drawers clean inside."</strong> Every shelf, including the cupboard under the sink and inside the wardrobes.</li>
+<li><strong>"Windows, tracks and sills."</strong> Glass you can reach, plus the tracks and sliding door runners where dust and mould collect.</li>
+<li><strong>"Fans, light fittings and vents free of dust."</strong> Fan blades, light covers, exhaust fans and air-con grilles.</li>
+<li><strong>"Walls and doors free of marks."</strong> Scuffs and fingerprints spot cleaned, light switches wiped.</li>
+<li><strong>"Bathrooms clean and mould free."</strong> Shower screen, grout, silicone, toilet, vanity and mirror.</li>
+<li><strong>"Floors clean."</strong> Hard floors mopped to the edges, carpets returned to their starting standard.</li>
+<li><strong>"Outdoor areas tidy."</strong> Balcony, patio or garage if they're part of your lease.</li>
+</ul>
+<p>Send us your agent's checklist with your photos and we'll clean to it line by line. If the wording is vague, we follow the exit condition report, because that's the document the agent measures you against.</p>`,
+      },
+      {
         id: 'your-right',
         eyebrow: 'Your rights in QLD',
         h2: "You choose your own vacate cleaners",
         html: `<p>A landlord or agent in Queensland can't require you to use a particular carpet cleaning or pest control company, or charge you a set fee for one (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}). For general cleaning, the ${rta(RTA_CLEAN, 'RTA cleaning guide')} is clear that you can do it yourself or hire someone.</p>
 <p>So you're free to compare vacate cleaners on what matters: a clear quote, a guarantee that lasts past the inspection, and proof of the work. If your agent does recommend someone, that's fine too. Just remember you still answer to the entry condition report, whoever cleans.</p>`,
+        bg: 'bg',
+      },
+      {
+        id: 'property-managers',
+        eyebrow: 'For property managers',
+        h2: 'Exit cleaning for property managers and agents',
+        html: `<p>If you manage rentals, the exit clean is the step between tenants that decides how fast a property can be re-let. We work for agents who want it done to the checklist, with proof they can attach to the file.</p>${ticks(['We clean to your exit checklist or the exit condition report for each property', 'A dated, room-by-room photo report on every job, ready to attach to the tenancy file', 'One contact person, so you are not chasing a roster', 'Fixed quotes from photos, so the owner knows the cost before the clean is booked'])}<p>Tenants are free to choose their own cleaner in Queensland, so the most useful thing you can send them is the standard, not a supplier name. If a tenant sends us your checklist, we work from it. Recurring turnovers are covered on our page for <a href="/property-manager-cleaning-brisbane/">property manager cleaning in Brisbane</a>.</p>`,
       },
       {
         id: 'packages',
@@ -156,7 +218,8 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'Exit cleaning in Brisbane: what it costs',
-      html: '<p>Exit cleaning is priced like every other bond clean we do: by bedrooms and bathrooms, fixed from your photos. From {price:b1} for a studio or 1-bed and {price:b2} for a 2-bed unit. Garages, balconies and patios are add-ons, so tell us when you book and they\'re in your price.</p>',
+      html: `<p>Exit cleaning is priced like every other bond clean we do: by bedrooms and bathrooms, from your photos, with a written quote before you book. Garages, balconies and patios are add-ons, so tell us when you book and they're in your quote.</p>
+<p>{pricing} {carpet}</p>`,
     },
     faqs: [
       { id: 'vac1', q: 'What is a vacate clean?', a: "It's the clean done when a tenant leaves a rental, the same as a bond or end of lease clean." },
@@ -164,10 +227,11 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       { id: 'vac3', q: 'Is an exit clean different from a regular clean?', a: 'Yes. It covers inside cupboards, ovens, rangehoods, tracks, skirting, fans and walls: the things a weekly clean skips and an inspection checks.' },
       { id: 'vac4', q: 'How soon before the inspection should I book?', a: 'Ideally the day before or the morning of handover, after the removalists have gone.' },
       { id: 'vac5', q: 'Do you clean garages and outdoor areas?', a: "Yes, as add-ons. Tell us when you book so they're in your clear quote." },
+      { id: 'vac6', q: "I'm a property manager. Can you work from our checklist?", a: 'Yes. Send the checklist or the exit condition report and we clean to it, with a dated photo report you can attach to the file.' },
       ...pick('C21', 'D25'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'Exit clean booked in under a minute.', p: "Four taps for your price, then we confirm the date in writing." },
+    cta: { h2: 'Exit clean booked in under a minute.', p: "Four taps for your quote, then we confirm the date in writing." },
     areasIntro: 'Exit cleaners on the Northside every day. Choose your suburb for access and parking notes.',
   },
 

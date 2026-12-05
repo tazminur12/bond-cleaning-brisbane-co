@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoFigure from '../../components/PhotoFigure.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { jobs } from '../../content/jobs';
+import { areaUrl } from '../../lib/data';
+import { article } from '../../lib/schema';
+import { business } from '../../config/site';
+import { waHref, telHref } from '../../lib/tpl';
+import Icon from '../../components/Icon.astro';
+
+export function getStaticPaths() {
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Our work', href: '/our-work/' },
+  { name: job.h1, href: `/our-work/${job.slug}/` },
+];
+const schema = [
+  article({
+    title: job.title,
+    description: job.meta,
+    url: `/our-work/${job.slug}/`,
+    published: job.published,
+    type: 'Article',
+  }),
+];
+---
+<BaseLayout title={job.title} description={job.meta} crumbs={crumbs} schema={schema} ogType="article" bodyClass="page-core">
+  <article class="section section--job">
+    <div class="container prose-home">
+      <p class="eyebrow eyebrow--soft">Job log · {job.month}</p>
+      <h1>{job.h1}</h1>
+      <p class="lead">{job.summary}</p>
+      <ul class="job-meta">
+        <li><strong>Suburb:</strong> <a href={areaUrl(job.suburbSlug)}>Bond cleaning {job.suburb}</a></li>
+        <li><strong>Property:</strong> {job.property}</li>
+        <li><strong>Completed:</strong> {job.month}</li>
+      </ul>
+      <div class="job-body" set:html={job.html} />
+      <div class="job-photos">
+        {job.photos.map((k) => (
+          <PhotoFigure k={k} sizes="(min-width: 720px) 320px, 92vw" />
+        ))}
+      </div>
+      <div class="btn-row btn-row--stack" style="margin-top:1.5rem">
+        <a class="btn btn--primary" href="/pricing/#quote">Get my free quote</a>
+        <a class="btn btn--secondary" href={waHref()} data-track="whatsapp_click" data-track-location="job-log"><Icon name="whatsapp" />WhatsApp photos</a>
+        <a class="hero__call" href={telHref()} data-track="call_click" data-track-location="job-log">Call {business.phone}</a>
+      </div>
+      <p class="muted"><a href="/our-work/">← All before and after photos</a></p>
+    </div>
+  </article>
+  <CtaBand />
+</BaseLayout>

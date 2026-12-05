@@ -11,8 +11,8 @@ export const carpet: ServiceContent[] = [
     short: 'Hot water extraction with the receipt',
     icon: 'droplet',
     intro: `<p><strong>Complimentary with every bond clean. Also available on its own.</strong></p>
-<p>In Queensland, carpets must be returned to the condition they were in at the start of your lease. If they were professionally cleaned when you moved in, or you had a pet, expect the agent to ask for a receipt. We steam clean with hot water extraction and give you the receipt. With a bond clean, {carpet}</p>
-<p>Our end of lease carpet cleaning in Brisbane covers bedrooms, living areas and stairs across the Northside, booked on the same day as your bond clean. Standalone carpet cleans are quoted in writing within {replyTime}.</p>`,
+<p>In Queensland, carpets must be returned to the condition they were in at the start of your lease. If they were professionally cleaned when you moved in, or you had a pet, expect the agent to ask for a receipt. We steam clean with hot water extraction and give you the receipt.</p>
+<p>Our end of lease carpet cleaning in Brisbane covers bedrooms, living areas and stairs across the Northside, booked on the same day as your bond clean. {carpet} Standalone carpet cleans are quoted in writing within {replyTime}. {pricing}</p>`,
     heroPhoto: 'carpet',
     heroAlt: 'End of lease carpet cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['carpet', 'bedroomCarpet', 'stairCarpet'],
@@ -37,14 +37,35 @@ export const carpet: ServiceContent[] = [
         id: 'qld-rule',
         eyebrow: 'The QLD carpet rule',
         h2: 'Do I have to steam clean carpets when I move out in QLD?',
-        html: `<p>Only back to their starting standard. The RTA says carpets must be left in the same condition as at the start of the tenancy, less fair wear and tear. A professional clean can be required if the carpets were professionally cleaned when you moved in, or if you agreed to it in the lease because you had a pet. An agent also can't make you use their carpet cleaner or charge a set fee (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}).</p>${callout('Check your entry condition report and lease for the words "professionally cleaned". If neither mentions it and there was no pet, a thorough vacuum may be enough.')}`,
+        html: `<p>Only back to their starting standard. The RTA says carpets must be left in the same condition as at the start of the tenancy, less fair wear and tear. A professional clean can be required if the carpets were professionally cleaned when you moved in, or if you agreed to it in the lease because you had a pet. An agent also can't make you use their carpet cleaner or charge a set fee (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}).</p>
+<p>In practice, check three places before you book:</p>${ticks(['Your entry condition report: does it say the carpets were professionally cleaned or steam cleaned?', 'Your lease and any pet approval: is a professional carpet clean written in as a condition?', 'Your agent\'s exit checklist: what exactly does it ask for?'])}${callout('If none of the three mention a professional clean and there was no pet, a thorough vacuum may be enough. If you are unsure, send us the wording and we will tell you what we would do.')}`,
         bg: 'bg',
+      },
+      {
+        id: 'hot-water',
+        eyebrow: 'The method',
+        h2: 'What hot water extraction is, and why agents accept it',
+        html: `<p>Hot water extraction, often called steam cleaning, is the carpet method most agents and manufacturers expect. A machine injects hot water and a cleaning solution into the pile, then pulls it straight back out with strong suction. The dirt, grease and residue leave with the water, instead of being pushed deeper or left behind as a sticky shampoo film.</p>
+<p>That's different from a vacuum, which only lifts loose dust and hair, and different from a quick surface wipe. Done properly it lifts the grey traffic lanes in hallways, the body oils around beds and the dust that settles into living room carpet. We pre-vacuum first so grit doesn't turn to mud, and we control how much water goes in so the carpet is damp rather than soaked.</p>`,
+      },
+      {
+        id: 'free-with-bond',
+        eyebrow: 'Free with your bond clean',
+        h2: 'Carpet steam cleaning is free with every full bond clean',
+        html: `<p>{carpet}</p>${ticks(['Book your bond clean and the carpet clean goes on the same job and the same invoice', 'You get the itemised receipt for your agent in your photo report', 'Tell us about stairs and hallways when you send your photos so they are on your written quote'])}<p>Only need the carpets? That's fine too. Standalone carpet cleans are quoted from photos. {pricing}</p>`,
+        bg: 'sand',
+      },
+      {
+        id: 'stairs',
+        eyebrow: 'Stairs and tricky spots',
+        h2: 'Stair carpet, hallways and bedrooms',
+        html: "<p>Stairs are where carpet takes the most wear: every tread has a worn nose and a dusty edge, and they're easy for an agent to check from the bottom step. We work them by hand tool, step by step, then groom the pile so the finish looks even. Bedrooms and hallways get the machine, with corners and edges done by hand. If you have a stain that needs separate attention, see <a href=\"/carpet-stain-removal-brisbane/\">carpet stain removal</a>.</p>",
       },
       {
         id: 'dry',
         eyebrow: 'Drying time',
         h2: 'How long carpets take to dry, and what to expect',
-        html: `<p>Most carpets are dry in {dryCarpet} with windows open or the air-con running. Brisbane's humid summer days slow that down a little, so we usually clean carpets early in the bond clean and leave them to dry while we finish the kitchen and bathrooms. We don't soak carpets, which is what causes slow drying, shrinkage and that damp smell.</p>${ticks(['Walk on them in clean socks only until dry', 'Keep furniture off for a few hours, or use the pads we leave', 'Leave windows open or the air-con on'])}`,
+        html: `<p>Carpets are damp, not soaked, when we finish, and dry faster with windows open or the air-con running. Brisbane's humid summer days slow that down a little, so we usually clean carpets early in the bond clean and leave them to dry while we finish the kitchen and bathrooms. We don't soak carpets, which is what causes slow drying, shrinkage and that damp smell.</p>${ticks(['Walk on them in clean socks only until dry', 'Keep furniture off for a few hours, or use the pads we leave', 'Leave windows open or the air-con on'])}`,
       },
       {
         id: 'receipt',
@@ -61,9 +82,11 @@ export const carpet: ServiceContent[] = [
     faqs: [
       { id: 'cs1', q: 'Do I have to steam clean the carpets when I move out in QLD?', a: 'Only back to the condition at the start. If they were professionally cleaned at move-in or you agreed to it because of a pet, the agent can ask for it.' },
       { id: 'cs2', q: 'Is carpet cleaning included in the bond clean?', a: '{?freeCarpet}Yes. Carpet steam cleaning is complimentary with every bond clean.{/freeCarpet}{!freeCarpet}It\'s an add-on quoted per room.{/freeCarpet}' },
-      { id: 'cs3', q: 'How long do carpets take to dry?', a: 'Usually {dryCarpet} with windows open or the air-con on.' },
+      { id: 'cs3', q: 'How long do carpets take to dry?', a: 'They are left damp, not soaked, and dry faster with windows open or the air-con on. Humid Brisbane days take longer.' },
       { id: 'cs4', q: 'Will you give me a receipt?', a: 'Yes, an itemised receipt you can forward to your agent.' },
       { id: 'cs5', q: 'Can my agent make me use their carpet cleaner?', a: 'No. In Queensland you can choose your own carpet cleaner.' },
+      { id: 'cs6', q: 'What is hot water extraction?', a: 'A machine injects hot water and cleaning solution into the carpet, then extracts it with strong suction, pulling dirt out with it. It is what most people mean by steam cleaning.' },
+      { id: 'cs7', q: 'Do you clean stair carpet?', a: 'Yes. Stairs are done step by step with a hand tool, and they are counted on your quote, so mention them when you send photos.' },
       ...pick('D27'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
@@ -204,10 +227,10 @@ export const carpet: ServiceContent[] = [
   {
     slug: 'mattress-cleaning-brisbane',
     tier: 2,
-    short: 'Steam cleaned, usable the same day',
+    short: 'Low-moisture steam clean, photographed',
     icon: 'bed',
-    intro: `<p>Leaving a furnished rental, or just want a fresh bed? We steam clean and deodorise mattresses, treat stains, and leave them dry enough to use the same day.</p>
-<p>Our mattress cleaning in Brisbane is booked with a furnished bond clean or on its own, for singles through to kings. From {price:mattress} a mattress, quoted within {replyTime}, usually dry in {dryMattress}.</p>`,
+    intro: `<p>Mattress cleaning in Brisbane is for tenants leaving a furnished rental and anyone who wants a fresh bed. We steam clean and deodorise mattresses, treat stains, and use a low-moisture method so the mattress is not left soaked.</p>
+<p>We clean mattresses for renters across the Northside, from Bracken Ridge and Aspley to the inner north, for singles through to kings. It's booked with a furnished bond clean or on its own. {pricing} Quotes arrive in writing within {replyTime}.</p>`,
     heroPhoto: 'mattress',
     heroAlt: 'Mattress cleaning Brisbane uses the same hot water extraction as this bedroom carpet, shown before and after steam cleaning during a Brisbane bond clean',
     photos: ['mattress'],
@@ -216,7 +239,7 @@ export const carpet: ServiceContent[] = [
       quotes: ['"The inventory listed the mattress as \'clean, no stains\'. It wasn\'t any more."'],
       paras: [
         "In a furnished rental, the mattress is on the inventory like any other item, and agents do lift the sheets at the final inspection. A sweat mark or a spilled drink can turn into a claim for a replacement.",
-        "A proper mattress clean takes an hour or so and, done right, leaves the mattress dry enough to sleep on that night.",
+        "A proper mattress clean takes about an hour per mattress and, done with low moisture, leaves the bed ready to use again much sooner than a soaked one.",
       ],
     },
     included: {
@@ -236,25 +259,46 @@ export const carpet: ServiceContent[] = [
         bg: 'bg',
       },
       {
+        id: 'method',
+        eyebrow: 'Low moisture',
+        h2: 'How we steam clean a mattress without soaking it',
+        html: `<p>A mattress holds moisture far longer than carpet, so a soaking wet clean is the fastest way to a damp, musty bed. We vacuum first with a HEPA filter to lift dust and dust mites, work the seams and piping by hand, then use a low-moisture hot water extraction pass to lift sweat, body oils and marks. A fan or open windows finish the drying.</p>${ticks(['Both sides cleaned where the mattress can be turned', 'Organic stains such as sweat, drinks and body fluids pre-treated before extraction', 'Deodoriser to lift stale smells', 'A photo of each side in your report'])}`,
+      },
+      {
+        id: 'bracken-ridge',
+        eyebrow: 'Bracken Ridge and the Northside',
+        h2: 'Mattress cleaning in Bracken Ridge and nearby suburbs',
+        html: `<p>Many of our mattress cleans are in family homes and furnished units around <a href="/bond-cleaning-bracken-ridge/">Bracken Ridge</a>, Aspley and North Lakes, where tenants leave a bed behind for the next occupant or move their own to a new place. We can do the mattress on the same visit as your bond clean, so there is one booking, one invoice and one photo report, whichever suburb you are leaving.</p>
+<p>Brisbane's warm, humid climate is hard on mattresses. Sweat, humidity and a closed-up bedroom over summer can leave marks and a stale smell, and children and pets add their own. That's why we dry-clean first and keep the water to a minimum.</p>`,
+        bg: 'sand',
+      },
+      {
+        id: 'stains',
+        eyebrow: 'Stains',
+        h2: 'What a mattress clean can and can\'t fix',
+        html: "<p>Most organic stains improve a lot after pre-treatment and extraction. Old, set stains may fade rather than disappear, and we tell you which is likely from your photo before you book. A mattress that has been badly soaked, has visible mould through the fabric or is worn out is a replacement job, not a clean. If we think that applies, we say so rather than charge you for a clean that won't fix it.</p>",
+      },
+      {
         id: 'own-bed',
         eyebrow: 'Your own mattress',
         h2: 'Mattress steam cleaning before a move',
-        html: "<p>Moving your own bed into a new place? It's the easiest time to clean it, while it's out of the frame and before it goes into a fresh bedroom. Steam cleaning lifts dust mites, sweat marks and the smell that builds up over years, and the low-moisture method means it's dry by bedtime in most Brisbane weather. Book it on the same day as your <a href=\"/move-out-cleaning-brisbane/\">move-out clean</a> and we'll do it before the removalists load it.</p>",
+        html: "<p>Moving your own bed into a new place? It's the easiest time to clean it, while it's out of the frame and before it goes into a fresh bedroom. Steam cleaning lifts dust mites, sweat marks and the smell that builds up over years, and the low-moisture method keeps drying time short in most Brisbane weather. Book it on the same day as your <a href=\"/move-out-cleaning-brisbane/\">move-out clean</a> and we'll do it before the removalists load it.</p>",
       },
     ],
     price: {
       h2: 'Mattress cleaning in Brisbane: prices',
-      html: '<p>{price:mattress} per mattress, any size, with a small extra for double-sided cleaning. Booked with a <a href="/furnished-property-bond-cleaning-brisbane/">furnished bond clean</a>, it goes on the same invoice.</p>',
+      html: '<p>Priced per mattress from your photos, with a small extra for double-sided cleaning. {pricing} Booked with a <a href="/furnished-property-bond-cleaning-brisbane/">furnished bond clean</a>, it goes on the same invoice.</p>',
     },
     faqs: [
       { id: 'ma1', q: 'Do I need to clean the mattress in a furnished rental?', a: "If the inventory or lease says so, or it's stained. Check your condition report." },
-      { id: 'ma2', q: 'How long until I can sleep on it?', a: 'Usually {dryMattress} to dry.' },
+      { id: 'ma2', q: 'How long until I can sleep on it?', a: 'We use low moisture, so it dries much faster than a soaked mattress. Open windows or a fan help, and humid Brisbane days take longer.' },
       { id: 'ma3', q: 'Can you remove stains from a mattress?', a: 'Most organic stains improve a lot; some old stains may remain.' },
       { id: 'ma4', q: 'Is it safe for kids and pets?', a: 'Yes. We use low-toxicity products and hot water extraction.' },
       { id: 'ma5', q: 'Can you do it with the bond clean?', a: 'Yes, add it when you book.' },
+      { id: 'ma6', q: 'Do you clean mattresses in Bracken Ridge?', a: 'Yes. We clean mattresses across Bracken Ridge, Aspley, North Lakes and the rest of our 20 Northside and inner north suburbs, on their own or with a bond clean.' },
     ],
     related: ['furnished-property-bond-cleaning-brisbane', 'upholstery-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
-    cta: { h2: 'A fresh mattress by tonight.', p: 'Add it to your bond clean or book it on its own.' },
+    cta: { h2: 'A fresh mattress, steam cleaned.', p: 'Add it to your bond clean or book it on its own.' },
     areasIntro: 'Mattress cleaning in every suburb we serve.',
   },
 

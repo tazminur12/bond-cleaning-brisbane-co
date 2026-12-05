@@ -5,6 +5,7 @@
  */
 import type { Faq } from '../data/faqs';
 import type { PhotoKey } from '../data/photos';
+import { business } from '../config/site';
 import { rta, RTA_CARPET, RTA_CLEAN, RTA_END } from './shared';
 
 export interface Post {
@@ -207,34 +208,63 @@ export const posts: Post[] = [
   },
   {
     slug: 'do-you-have-to-steam-clean-carpets-when-you-move-out-qld',
-    title: 'Do You Have to Get Your Carpets Steam Cleaned When You Move Out in QLD?',
-    description: 'The Queensland rule on carpet cleaning at the end of a lease, when an agent can ask for a professional clean, and how to avoid paying for one you don\'t need.',
+    title: 'Carpet Cleaning at End of Lease in QLD: Do You Have to Steam Clean?',
+    metaTitle: 'Carpet Cleaning End of Lease QLD: Do You Have to Steam Clean?',
+    description: "The Queensland rule on end of lease carpet cleaning: when an agent can ask for a professional clean, what a receipt needs to show, and how to avoid paying for one you don't need.",
     published: '2026-10-27',
-    updated: '2026-12-02',
-    readMins: 6,
+    updated: '2026-12-05',
+    readMins: 8,
     query: 'carpet cleaning end of lease qld',
     excerpt: "Short answer: not always. Carpets go back to their starting standard. Here's when a professional clean is required, and when it isn't.",
-    html: `<p><strong>Short answer: not always.</strong> In Queensland, carpets must be returned to the condition they were in at the start of your tenancy, less fair wear and tear. A professional carpet clean can be required only in two situations: the carpets were professionally cleaned when you moved in, or you agreed to a professional clean in your lease, usually because you had a pet.</p>
-<p>That's the rule from the Residential Tenancies Authority (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}). Everything else in this guide is about applying it to your lease without overpaying, and without losing bond money.</p>
+    html: `<p><strong>Short answer: not always.</strong> For carpet cleaning at the end of a lease in Queensland, carpets must go back to the condition they were in at the start of your tenancy, less fair wear and tear. A professional steam clean can be required in only two situations: the carpets were professionally cleaned when you moved in, or you agreed to a professional clean in your lease, usually because you had a pet.</p>
+<p>That's the rule from the Residential Tenancies Authority (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}). The rest of this guide is about applying it to your own lease without overpaying, and without losing bond money over carpets.</p>
 
 <h2>What "back to their starting standard" means</h2>
-<p>Your entry condition report records how the carpets looked on day one. At the exit inspection, the property manager compares the carpets with that record. If they're as clean as they were, apart from normal wear in walkways, you've met the standard. If there are new stains, ground-in dirt or pet odour, you haven't.</p>
-<p>So the question isn't really "do I have to steam clean?". It's "will the carpets match the entry report if I don't?". A short lease in a bedroom you barely used might only need a thorough vacuum. Three years with kids and a dog almost certainly needs more.</p>
+<p>Your entry condition report (Form 1a) records how the carpets looked on day one. At the exit inspection, the property manager compares the carpets with that record. If they're as clean as they were, apart from normal wear in walkways, you've met the standard. If there are new stains, ground-in dirt or pet odour, you haven't.</p>
+<p>So the real question isn't "do I have to steam clean?". It's "will the carpets match the entry report if I don't?". A short lease in a bedroom you barely used might only need a thorough vacuum. Three years with kids and a dog almost certainly needs more.</p>
+<p>It also works in your favour. If the entry report says "carpet: stained near window" or "worn at entry", you aren't responsible for putting that right. You are only responsible for what changed while you lived there.</p>
+
+<h2>Fair wear and tear on carpet</h2>
+<p>The ${rta(RTA_CLEAN, 'RTA says')} fair wear and tear is the normal ageing that comes from everyday living. On carpet, that means things like flattened pile in a hallway or a slight colour change near a sunny window. It doesn't cover dirt, grime, spills, burns, pet damage or stains that happened during your tenancy.</p>
+<p>In practice, most disputes about carpet come down to that line. Flattened pile is yours to leave. A red wine mark isn't.</p>
 
 <h2>When an agent can ask for a professional carpet clean</h2>
 <h3>1. The carpets were professionally cleaned at the start</h3>
-<p>Check your entry condition report and the lease. If either says the carpets were professionally cleaned before you moved in, the agent can expect the same standard at the end. Keep the receipt from your clean; it's the proof they'll ask for.</p>
+<p>Check your entry condition report and the lease. If either says the carpets were professionally cleaned before you moved in, the agent can expect the same standard at the end. Keep the receipt from your clean: it's the proof they'll ask for.</p>
 <h3>2. You agreed to it because of a pet</h3>
 <p>Many Queensland leases with pets include a special term requiring professional carpet cleaning, and sometimes flea treatment, at the end of the tenancy. If you signed it, it applies. Read the exact wording: some clauses only mention carpets, some mention pest control too.</p>
 <h3>3. Neither applies</h3>
-<p>If the carpets weren't professionally cleaned at the start and there's no pet clause, the agent can't insist on a professional clean as a rule. They can still claim against your bond if the carpets are dirtier than at the start, so the practical question is whether you can get them back to that standard yourself.</p>
+<p>If the carpets weren't professionally cleaned at the start and there's no pet clause, the agent can't insist on a professional clean as a rule. They can still claim against your bond if the carpets are dirtier than at the start, so the practical question is whether you can get them back to that standard yourself, and prove it.</p>
 
 <h2>Can the agent make me use their carpet cleaner?</h2>
 <p>No. In Queensland a landlord or agent can't require you to use a particular carpet cleaning or pest control company, or charge you a set fee for it. You can choose your own cleaner, as long as the result meets the standard. If an agent tells you otherwise, point them politely to the ${rta(RTA_CARPET, 'RTA guidance')}.</p>
+<p>If your agent sends you a "preferred supplier" list, treat it as a suggestion. Get your own quote, keep the invoice, and put it in your exit folder.</p>
+
+<h2>What a carpet cleaning receipt should show</h2>
+<p>When a pet clause or an entry report requires a professional clean, the receipt is your proof. A useful one lists:</p>
+<ul>
+<li>The business name and contact details</li>
+<li>The date of the clean (after you moved out, ideally)</li>
+<li>The property address</li>
+<li>The rooms or areas cleaned</li>
+<li>The method, such as hot water extraction</li>
+</ul>
+<p>A card receipt with only a total isn't much use if the agent queries it. Before-and-after photos taken on the day make it even stronger.</p>
+
+<!--BLOG_PHOTO:bedroomCarpet-->
 
 <h2>DIY hire machine or professional clean?</h2>
-<p>Supermarket hire machines can work on lightly soiled carpets in a small unit. They're less effective on traffic lanes, pet urine and older stains, and they leave more water in the carpet, which slows drying. If your lease requires a professional clean, a DIY hire won't meet it, and you won't have the receipt the agent wants.</p>
+<p>Supermarket hire machines can work on lightly soiled carpets in a small unit. They're less effective on traffic lanes, pet urine and older stains, and they tend to leave more water in the carpet, which slows drying. If your lease requires a professional clean, a DIY hire won't meet it, and you won't have the receipt the agent wants.</p>
 <p>A professional hot water extraction clean pre-treats stains, rinses the pile and extracts most of the moisture. Carpets are usually dry within a few hours with the windows open. For pet urine, an enzyme treatment is needed first, otherwise the smell can come back as the carpet dries.</p>
+<p>A fair rule: if the lease is silent on carpets and they're in good shape, a careful DIY job can be enough. If a clause or the entry report mentions a professional clean, book one and keep the receipt.</p>
+
+<h2>Stains, pet odour and stairs</h2>
+<p>Three areas trip people up more than the open floor does.</p>
+<ul>
+<li><strong>Stains.</strong> Treat them early. Old marks that have been set by heat or cleaning products are much harder to lift. Tell your cleaner what caused each one.</li>
+<li><strong>Pet odour.</strong> Surface cleaning rarely removes it. Urine needs an enzyme treatment so the smell doesn't return in Brisbane's humidity. We cover that under <a href="/pet-stain-odour-removal-brisbane/">pet stain and odour removal</a>.</li>
+<li><strong>Stairs and hallways.</strong> They carry the most traffic, and agents often look there first. A cleaner will usually count them as rooms on your quote.</li>
+</ul>
 
 <h2>What to do before your inspection</h2>
 <ol>
@@ -244,46 +274,62 @@ export const posts: Post[] = [
 <li><strong>Book carpets last</strong>, after the removalists but before the inspection, so nothing is dragged across them.</li>
 <li><strong>Keep the receipt</strong> and before and after photos together, ready to forward.</li>
 </ol>
+<p>If the agent flags the carpets after the inspection, ask for the item in writing, with photos. Compare it with your entry report before you agree to anything. If you can't agree, the RTA's free dispute resolution service is the next step.</p>
 
 <h2>How we handle carpets at end of lease</h2>
-<p>We steam clean carpets with hot water extraction as part of our <a href="/carpet-steam-cleaning-brisbane/">end of lease carpet cleaning</a>, on the same day as the bond clean. Spot stain treatment is included, pet odour gets enzyme treatment, and you get an itemised receipt in your photo report. Family homes in <a href="/bond-cleaning-aspley/">Aspley</a> and <a href="/bond-cleaning-bracken-ridge/">Bracken Ridge</a> are where we do the most of these, often with a pet clause in the lease.</p>
-<blockquote>The rule in one line: carpets go back to how they were at the start. A professional clean is only compulsory if they were professionally cleaned at move-in or you agreed to it, usually because of a pet.</blockquote>`,
+<p>Our carpet promise: ${business.carpetPromise}</p>
+<p>That's part of our <a href="/carpet-steam-cleaning-brisbane/">end of lease carpet cleaning</a>, done on the same day as your bond clean. Spot stain treatment is part of the job, pet odour gets enzyme treatment, and you get an itemised receipt in your photo report. If you're booking the whole property, see <a href="/">bond cleaning Brisbane</a> for how the clean works. Family homes in <a href="/bond-cleaning-aspley/">Aspley</a> and <a href="/bond-cleaning-bracken-ridge/">Bracken Ridge</a> are where we do the most of these, often with a pet clause in the lease.</p>
+
+<blockquote>The rule in one line: carpets go back to how they were at the start. A professional clean is only compulsory if they were professionally cleaned at move-in or you agreed to it, usually because of a pet.</blockquote>
+
+<p><em>This guide is general information based on RTA guidance, not legal advice. Check your own lease and the RTA website for your situation.</em></p>`,
     faqs: [
       { id: 'b1a', q: 'Is carpet steam cleaning compulsory at the end of a lease in Queensland?', a: 'No, not always. Carpets must go back to their starting standard. A professional clean can be required if the carpets were professionally cleaned at move-in or you agreed to it in the lease, usually because of a pet.' },
       { id: 'b1b', q: 'Can my agent tell me which carpet cleaner to use?', a: "No. A landlord or agent in Queensland can't require a particular carpet cleaning company or charge a set fee for it." },
       { id: 'b1c', q: 'Will a hire machine from the supermarket be enough?', a: "Sometimes, for light soiling and no pet clause. If your lease requires a professional clean, a DIY hire won't meet it, and you won't have the receipt." },
       { id: 'b1d', q: 'How long do carpets take to dry after steam cleaning?', a: 'Usually a few hours with windows open or the air-con on, which is why we clean carpets early in the bond clean.' },
+      { id: 'b1e', q: 'What if the carpets were already stained when I moved in?', a: "Then check your entry condition report. Marks recorded at the start aren't yours to fix. You're only responsible for changes that happened during your tenancy, beyond fair wear and tear." },
+      { id: 'b1f', q: 'What proof of a carpet clean will an agent accept?', a: 'A receipt showing the business, date, address, rooms and method is the usual proof. Before and after photos taken on the day make it stronger.' },
     ],
   },
   {
     slug: 'what-brisbane-property-managers-check-at-a-final-inspection',
-    title: 'What Brisbane Property Managers Check at a Final Inspection',
-    description: 'A room-by-room walk-through of a Queensland final inspection: how the exit condition report works, what agents check first, and the items most often flagged.',
+    title: 'What Brisbane Property Managers Check at an Exit Inspection',
+    metaTitle: 'Exit Inspection Checklist Brisbane: What Agents Check',
+    description: 'An exit inspection checklist for Brisbane renters: how the Queensland exit condition report works, what property managers check room by room, and the items most often flagged.',
     published: '2026-10-27',
-    updated: '2026-12-02',
-    readMins: 7,
-    query: 'final inspection checklist qld',
+    updated: '2026-12-05',
+    readMins: 8,
+    query: 'exit inspection checklist brisbane',
     excerpt: 'The agent compares your entry report with the exit report, room by room. Here is the route they take and what they look at.',
-    html: `<p>At a final inspection, your property manager compares the property with the entry condition report you signed when you moved in, using the exit condition report (Form 14a). They walk the property room by room and note anything that is dirtier or more damaged than at the start, beyond fair wear and tear. Those notes are what a bond claim is built on.</p>
-<p>Knowing the route they take, and what they look at, is the easiest way to protect your bond. Here's the walk-through, the way it usually happens.</p>
+    html: `<p>At an exit inspection, your property manager compares the property with the entry condition report you signed when you moved in, using the exit condition report (Form 14a). They walk the property room by room and note anything that is dirtier or more damaged than at the start, beyond fair wear and tear. Those notes are what a bond claim is built on.</p>
+<p>Knowing the route they take, and what they look at, is the easiest way to protect your bond. Here's the walk-through, the way it usually happens, plus a checklist you can run yourself the day before.</p>
 
 <h2>Before they arrive: the two reports</h2>
 <p>The entry condition report is your baseline. It records the condition of each room when you moved in, often with photos. The exit condition report uses the same rooms and items. The ${rta(RTA_CLEAN, 'RTA explains the cleaning standard')}: the property should be left in the same condition as at the start of the tenancy, apart from fair wear and tear.</p>
 <p><strong>Fair wear and tear</strong> covers ageing from normal use, like faded curtains or worn carpet in a hallway. It doesn't cover dirt, grime, grease or damage that happened during the tenancy.</p>
+<p>Two practical points. First, if something was already marked on the entry report, it isn't yours to fix. Second, the agent isn't judging the property against a "brand new" standard. They're judging it against the day you moved in.</p>
+
+<h2>Who is there, and when it happens</h2>
+<p>Exit inspections usually happen after you've handed back the keys, or at a booked time on your last day. You're welcome to attend, but you don't have to. If you can't be there, complete your own copy of the Form 14a, take dated photos of every room and hand it in with the keys.</p>
+<p>In Brisbane, agents often book several inspections back to back on the last days of the month. That means they work quickly and follow a fixed route. A property that's visibly clean on the first look gets a faster and easier inspection.</p>
 
 <h2>The walk-through, room by room</h2>
 <h3>Kitchen: the oven comes first</h3>
 <p>Almost every inspection starts in the kitchen, and most agents open the oven. They look at the door glass, including between the panes, the racks and the back wall. Then they look up at the rangehood filter, open a few cupboards, check the under-sink cupboard and run a hand along the benchtop edge. The dishwasher filter and the space where the fridge stood are common surprises.</p>
+
+<!--BLOG_PHOTO:ovenDoor-->
+
 <h3>Bathrooms: grout, glass and the exhaust fan</h3>
 <p>In the bathroom they check shower glass and tiles for soap scum, grout lines for mould, the toilet including behind the pedestal, and the mirror. In Brisbane's humidity, mould on silicone and ceilings is common, so expect them to look up at the exhaust fan cover too.</p>
 <h3>Bedrooms and living areas: up, down and along</h3>
-<p>Here the checks are quick and physical. The agent looks up at the ceiling fan and light fittings, runs a finger along the skirting boards, checks light switches and door frames, and opens the wardrobes. Air-con filters and vents are checked in rooms with split systems.</p>
+<p>Here the checks are quick and physical. The agent looks up at the ceiling fan and light fittings, runs a finger along the skirting boards, checks light switches and door frames, and opens the wardrobes. Air-con filters and vents are checked in rooms with split systems. They'll also look at the carpet against the entry report; see our guide to <a href="/blog/do-you-have-to-steam-clean-carpets-when-you-move-out-qld/">carpet cleaning at end of lease in QLD</a>.</p>
 <h3>Windows and sliding doors: the track test</h3>
 <p>Expect the agent to slide a window or the balcony door open and look at the track. Tracks collect dust, dead insects and mould, and they are one of the most common items on an exit report. Sills, frames, flyscreens and blinds are checked at the same time.</p>
 <h3>Laundry and outdoor areas</h3>
 <p>In the laundry: the tub, the floor waste and behind the washing machine space. Outside: the patio or balcony, the garage floor and any area included in your lease. Pet owners can expect questions about carpets and fleas if there's a pet clause.</p>
 
-<h2>The items most often flagged</h2>
+<h2>Exit inspection checklist: the items most often flagged</h2>
 <ul>
 <li>Window tracks and sliding door tracks</li>
 <li>Skirting boards and top of door frames</li>
@@ -296,76 +342,245 @@ export const posts: Post[] = [
 </ul>
 <p>Our <a href="/bond-cleaning-checklist/">bond cleaning checklist</a> covers all of these, in inspection order, and you can tick it off on your phone.</p>
 
+<h2>Common mistakes that cost renters bond money</h2>
+<ul>
+<li><strong>Cleaning before the removalists.</strong> Boxes and furniture drag dirt across floors and scuff skirting boards you've just wiped.</li>
+<li><strong>Forgetting the oven glass and rangehood filter.</strong> They're the first things an agent looks at.</li>
+<li><strong>Skipping tracks and vents.</strong> They're quick to check and easy to miss.</li>
+<li><strong>Not photographing the finished clean.</strong> Without dated photos, you have no evidence if something is disputed.</li>
+<li><strong>Signing a report you disagree with.</strong> Note your disagreement on the form before you sign.</li>
+</ul>
+
+<h2>A quick pre-inspection check you can run yourself</h2>
+<p>Set aside 20 minutes the day before. Carry a torch (for oven corners and tracks) and a clean white cloth. Wipe your finger along a skirting board, a door frame and a window sill: if the cloth comes away grey, an agent will notice. Check the oven, rangehood filter, shower glass, exhaust fan and every cupboard. Fix what you find, then take your dated photos last.</p>
+
+<h2>What isn't a cleaning problem</h2>
+<p>Not everything on an exit report is the tenant's job. Agents sometimes note items that are really maintenance or wear:</p>
+<ul>
+<li>Mould from a leak or a faulty exhaust fan, rather than from daily use</li>
+<li>Faded paint, loose handles and worn carpet in walkways</li>
+<li>Anything recorded as damaged on the entry report</li>
+</ul>
+<p>If you disagree with an item, say so on your copy of the report, with a photo, rather than just signing.</p>
+
 <h2>What happens after the inspection</h2>
 <p>If everything matches, the agent signs off and you can lodge your bond refund with the RTA. If they find problems, they'll usually send a list and a deadline to fix them. Ask for the list in writing with photos. A vague "the unit wasn't up to standard" isn't something you can fix; a list of specific items is. For bonds lodged after 30 September 2024, an agent who claims against the bond must provide supporting evidence within 14 days (see the ${rta(RTA_END, "RTA's ending a tenancy guide")}).</p>
+<p>If you booked a clean with us and the agent flags something we cleaned, here is our promise: ${business.bondBackGuarantee} The details are on our <a href="/bond-back-guarantee/">free re-clean guarantee</a> page.</p>
 
 <h2>How to walk through it yourself first</h2>
 <p>The day before your inspection, do the agent's route: open the oven, look up at every fan, slide every window, open every cupboard. Photograph each room in daylight. If you've booked an <a href="/end-of-lease-cleaning-brisbane/">end of lease clean</a>, your dated photo report does this for you and becomes your evidence if there's ever a dispute.</p>
-<p>In apartment-heavy suburbs like <a href="/bond-cleaning-brisbane-city/">Brisbane City</a>, inspections are short and focus on balcony glass, galley kitchens and internal bathrooms. In townhouse areas like <a href="/bond-cleaning-chermside/">Chermside</a>, add stairs, balustrades and air-con filters to your list.</p>`,
+<p>In apartment-heavy suburbs like <a href="/bond-cleaning-brisbane-city/">Brisbane City</a>, inspections are short and focus on balcony glass, galley kitchens and internal bathrooms. In townhouse areas like <a href="/bond-cleaning-chermside/">Chermside</a>, add stairs, balustrades and air-con filters to your list.</p>
+
+<p><em>This guide is general information based on RTA guidance, not legal advice. Check your own lease and the RTA website for your situation.</em></p>`,
     faqs: [
       { id: 'b2a', q: 'What is Form 14a?', a: 'Form 14a is the exit condition report in Queensland. The agent uses it to record the condition of the property at the end of the tenancy and compare it with the entry condition report.' },
-      { id: 'b2b', q: 'What do agents check first at a final inspection?', a: 'Usually the oven and rangehood, then bathrooms, then fans, skirting, window tracks and inside cupboards.' },
-      { id: 'b2c', q: 'Do I need to attend the final inspection?', a: "You don't have to, but it helps to be available. Keep your own photos and any cleaning report so you can respond to a list quickly." },
+      { id: 'b2b', q: 'What do agents check first at an exit inspection?', a: 'Usually the oven and rangehood, then bathrooms, then fans, skirting, window tracks and inside cupboards.' },
+      { id: 'b2c', q: 'Do I need to attend the exit inspection?', a: "You don't have to, but it helps to be available. Keep your own photos and any cleaning report so you can respond to a list quickly." },
       { id: 'b2d', q: 'What if the agent finds problems?', a: 'Ask for a written list with photos and a deadline, compare it with your entry report, and fix the items before the deadline. If you used a cleaner with a re-clean guarantee, send them the list.' },
+      { id: 'b2e', q: 'Can the agent charge me for things that were already damaged?', a: "Not if they're recorded on your entry condition report. You're only responsible for changes during your tenancy, beyond fair wear and tear." },
+    ],
+  },
+  {
+    slug: 'how-long-does-it-take-to-get-your-bond-back-in-queensland',
+    title: 'How Long Does It Take to Get Your Bond Back in Queensland?',
+    metaTitle: 'How Long to Get Bond Back in QLD? RTA Timeline and Form 4',
+    description: 'How long a Queensland bond refund takes, from the exit report and Form 4 to RTA processing, 14-day dispute windows and what slows a refund down.',
+    published: '2026-12-05',
+    updated: '2026-12-05',
+    readMins: 8,
+    query: 'how long to get bond back qld',
+    excerpt: 'If you and your agent both sign Form 4, a bond refund can be quick. Here is the RTA timeline, and what slows it down.',
+    featuredPhoto: 'bathroom',
+    html: `<p>Most Queensland bonds are refunded within days when the tenant and agent both sign Form 4. The RTA aims to process agreed refunds the same day, with money arriving within three business days. If the agent disputes the claim, the other party has 14 days to respond, so it takes longer.</p>
+
+<p>That's the short version. The timing depends on one thing: whether you and your property manager agree on the condition of the property. This guide walks through each step, who has to do what, and the most common reasons a refund drags on.</p>
+
+<h2>The Queensland bond refund timeline at a glance</h2>
+<ol>
+<li><strong>Hand back the keys and complete the exit condition report (Form 14a).</strong> You and your property manager compare the property with your entry report.</li>
+<li><strong>The agent signs and returns the exit report.</strong> Your agent should send you a completed copy within three business days.</li>
+<li><strong>Lodge Form 4 (Refund of rental bond)</strong> with the RTA, online or on paper.</li>
+<li><strong>If both of you sign,</strong> the RTA aims to process the refund the same day. Funds can take up to three business days to reach your account.</li>
+<li><strong>If only one of you signs,</strong> the RTA notifies the other party, who has 14 days to lodge a dispute. If they don't, the bond is paid as the first request asked.</li>
+<li><strong>If there's a dispute,</strong> the RTA pays out any amount nobody disagrees on and holds the rest while the Dispute Resolution Service tries to help you reach agreement.</li>
+</ol>
+<p>Always check the current timeframes on the ${rta(RTA_END, "RTA's ending a tenancy section")}, as the rules and processing times can change.</p>
+
+<h2>What is Form 4?</h2>
+<p><strong>Form 4 is the "Refund of rental bond" form.</strong> It tells the RTA who should receive the bond and how much each person gets. A tenant, a property manager or a landlord can lodge it. It's usually quickest when it carries both signatures and the bond is split exactly as agreed.</p>
+<p>You'll need:</p>
+<ul>
+<li>Your rental bond number (it's on your bond lodgement receipt)</li>
+<li>The amount each party is receiving, which for a full refund is the whole bond to you</li>
+<li>Your correct bank details, double-checked before you submit</li>
+<li>A signature from you and, if it's a joint request, from the agent or landlord</li>
+</ul>
+
+<!--BLOG_PHOTO:oven-->
+
+<h2>When you and your agent agree</h2>
+<p>This is the best case. The property is clean and in the same condition as your entry report, the agent has no list of problems, and both of you sign Form 4. The RTA can then process the request quickly, and you're usually paid within a few business days.</p>
+<p>The biggest thing you can do to land in this case is to pass the exit inspection. That means working through the agent's route: oven, rangehood, bathroom grout, tracks, fans and skirting. Our guide to <a href="/blog/what-brisbane-property-managers-check-at-a-final-inspection/">what Brisbane property managers check at an exit inspection</a> shows what they look at, and the <a href="/bond-cleaning-checklist/">bond cleaning checklist</a> gives you a room-by-room list.</p>
+
+<h2>What if your agent doesn't respond?</h2>
+<p>You don't have to wait forever for a signature. If your agent hasn't signed Form 4, you can lodge a refund request on your own. The RTA then notifies the agent or landlord, and they have 14 days to dispute it. If they don't, the RTA pays the bond as you asked.</p>
+<p>It's worth sending a polite, written reminder first. Many delays are just a busy property manager at the end of the month. But if you've handed back the keys and the property was left clean, you can move the process forward yourself.</p>
+
+<h2>What if your agent claims part of the bond?</h2>
+<p>If the agent or landlord wants part of the bond for cleaning, repairs or unpaid rent, they lodge their own claim on Form 4. You'll get a notice from the RTA. From there:</p>
+<ul>
+<li>You have <strong>14 days</strong> to respond to the notice. If you agree, you sign. If you disagree, you lodge a dispute.</li>
+<li>For bonds lodged after 30 September 2024, an agent who claims against the bond must provide supporting evidence within 14 days of making the claim.</li>
+<li>The RTA pays out any amount that isn't in dispute. The disputed part stays with the RTA.</li>
+<li>The RTA's free Dispute Resolution Service then contacts both sides to try to reach an agreement. If it can't be resolved, either party can take the matter to QCAT, the Queensland tribunal.</li>
+</ul>
+<p>This is where dated photos matter. A room-by-room photo record taken at the end of your clean is your best evidence if a cleaning deduction is disputed.</p>
+
+<h2>Why refunds get delayed</h2>
+<p>When a refund takes longer than a week or two, it's usually one of these:</p>
+<ul>
+<li><strong>Cleaning items on the exit report.</strong> The agent flags the oven, tracks or carpets and wants them fixed before signing.</li>
+<li><strong>A missing signature.</strong> Forms with one signature are processed, but the other party gets the 14-day notice window.</li>
+<li><strong>Wrong bank details or a wrong bond number.</strong> This is easy to avoid by checking before you submit.</li>
+<li><strong>Disagreements about damage or wear.</strong> Items that were already noted on your entry report can cause arguments if no one checks it.</li>
+<li><strong>Unpaid rent or other charges.</strong> The agent may claim these from the bond.</li>
+</ul>
+
+<h2>Joint tenants and bond splits</h2>
+<p>If more than one person is on the lease, Form 4 needs to say how the bond is split, and everyone entitled to a share should be on it. The simplest way to avoid a hold-up is to agree the split between housemates before anyone lodges. If one tenant moves out early and others stay, check with your agent about how the bond will be handled, as the lease and the RTA rules both matter here.</p>
+
+<h2>What if the property wasn't left clean enough?</h2>
+<p>If your agent says the cleaning wasn't up to standard, don't panic and don't sign anything yet. Ask for the specific items in writing, with photos, and compare them with your entry report. Anything that was already marked at the start isn't yours to fix. For the rest, a quick fix before the agent's deadline often means the agent signs Form 4 straight afterwards, and the refund moves on from there.</p>
+<p>That's often the fastest route to your money. A disputed claim can sit for a while, but a short re-clean usually can't.</p>
+
+<h2>How to get your bond back faster</h2>
+<ol>
+<li><strong>Clean to the agent's checklist</strong> and photograph every room, dated, once you finish.</li>
+<li><strong>Complete your exit report</strong> (Form 14a) properly and hand it in with the keys.</li>
+<li><strong>Lodge Form 4 the same day</strong> you return the keys, with the correct bond number and bank details.</li>
+<li><strong>Keep every message in writing,</strong> so you can show what was agreed and when.</li>
+<li><strong>If the agent flags a cleaning item, fix it fast.</strong> A prompt re-clean removes the most common reason for a delay.</li>
+</ol>
+
+<h2>How cleaning fits into your bond timeline</h2>
+<p>Cleaning issues are the most common reason an agent holds a bond signature. A proper <a href="/">bond cleaning Brisbane</a> job done to the agent's checklist, with a photo report, takes most of that risk away. Our <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> service works to the same list that property managers use.</p>
+<p>If the agent does flag something we cleaned, here is our promise: ${business.bondBackGuarantee} See the <a href="/bond-back-guarantee/">free re-clean guarantee</a> for how it works. We also make it easy to compare options: get a clear quote on the <a href="/pricing/">bond cleaning prices</a> page, with nothing added without your OK.</p>
+
+<p><em>This guide is general information based on RTA guidance, not legal advice. Timeframes and forms can change, so check the RTA website for your situation.</em></p>
+<p><strong>Sources:</strong> ${rta(RTA_END, 'RTA: Ending a tenancy')} · ${rta('https://www.rta.qld.gov.au/ending-a-tenancy/bond-refunds', 'RTA: Bond refunds')} · ${rta(RTA_CLEAN, 'RTA: Cleaning when vacating')}</p>`,
+    faqs: [
+      { id: 'bk1', q: 'How long does the RTA take to refund a bond?', a: 'When both parties sign Form 4, the RTA aims to process it the same day and the money can take up to three business days to reach your account. If it is disputed, the process takes longer.' },
+      { id: 'bk2', q: 'Can I lodge Form 4 without my agent signing?', a: 'Yes. If your agent or landlord does not respond, you can lodge the refund request yourself. The RTA notifies them and they have 14 days to dispute it before the bond is paid as you asked.' },
+      { id: 'bk3', q: 'What is Form 4 in Queensland?', a: 'Form 4 is the Refund of rental bond form. It tells the RTA who gets the bond and how much, and it can be lodged by the tenant, the agent or the landlord.' },
+      { id: 'bk4', q: 'What happens if my agent disputes my bond refund?', a: 'The RTA pays out any amount that is not in dispute and holds the rest. Its free Dispute Resolution Service tries to help both sides agree, and unresolved disputes can go to QCAT.' },
+      { id: 'bk5', q: 'Can an agent keep my bond for cleaning?', a: 'They can claim for cleaning that does not meet the standard in your entry report, but they have to back it up with evidence. Dated photos of your clean are the best way to answer a claim.' },
+      { id: 'bk6', q: 'What is the fastest way to get my bond back?', a: 'Pass the exit inspection, hand in your exit report with the keys and lodge Form 4 the same day with your correct bond number and bank details.' },
     ],
   },
   {
     slug: 'how-much-does-a-bond-clean-cost-in-brisbane',
-    title: 'How Much Does a Bond Clean Cost in Brisbane? (Real Prices)',
-    description: 'What a bond clean costs in Brisbane by property size, what is included, what costs extra, and why clear quotes beat hourly rates and "from $45" adverts.',
+    title: 'How Much Does Bond Cleaning Cost in Brisbane? (2026 Guide)',
+    metaTitle: 'Bond Cleaning Cost Brisbane (2026 Guide): What Affects the Price',
+    description: 'What affects the cost of bond cleaning in Brisbane: property size, condition, what is included, hidden costs to avoid, and how to get an accurate quote from photos.',
     published: '2026-10-27',
-    updated: '2026-12-02',
-    readMins: 6,
-    query: 'bond cleaning brisbane prices',
-    excerpt: 'Most Brisbane bond cleans cost between about $250 and $600 before carpets. Here is what moves the price, and what a fair quote includes.',
-    html: `<p><strong>Most bond cleans in Brisbane cost between about $250 and $600 before carpets</strong>, depending on the number of bedrooms and bathrooms and the condition of the property. A studio or 1-bed unit sits at the lower end. A 4-bed house with two bathrooms, a garage and a patio sits at the top, or above it.</p>
-<p>That range hides a lot of variation, so this guide explains what moves the price, what a fair quote includes, and the pricing tricks to watch for. For our own clear quotes by bedroom, see the <a href="/pricing/">bond cleaning prices</a> page.</p>
+    updated: '2026-12-05',
+    readMins: 8,
+    query: 'bond cleaning cost brisbane',
+    excerpt: 'Bond cleaning cost in Brisbane depends on size, condition and what is included. Here is what moves the price, and how to get an accurate quote.',
+    html: `<p><strong>Bond cleaning cost in Brisbane depends on four things:</strong> the number of bedrooms and bathrooms, the condition of the property, what's included in the quote, and any extras like carpets or outdoor areas. There's no single standard price, so the best way to compare is a written quote based on photos of your own property.</p>
+<p>This guide explains what moves the price, what a fair quote includes, the hidden costs to watch for and how a professional clean compares with doing it yourself. For a quote on your own property, see our <a href="/pricing/">bond cleaning prices</a> page.</p>
 
-<h2>What decides the price</h2>
+<h2>What affects the price</h2>
 <h3>Bedrooms and bathrooms</h3>
-<p>These are the biggest factors. Bathrooms take the longest per square metre: grout, glass, the toilet, the vanity and the exhaust fan. That's why a 2-bed with two bathrooms costs more than a 2-bed with one.</p>
+<p>These are the biggest factors. Bathrooms take the longest per square metre: grout, glass, the toilet, the vanity and the exhaust fan. That's why a 2-bed with two bathrooms takes more work than a 2-bed with one.</p>
 <h3>Condition</h3>
 <p>Years of oven build-up, heavy mould or smoke-stained walls add real time. A fair cleaner prices this from photos before the day. An unfair one "discovers" it on the day.</p>
 <h3>Carpets and add-ons</h3>
-<p>Carpet steam cleaning, balconies, garages, full wall washing and flea treatment are usually priced on top. Some companies include carpets; if they do, check how many rooms.</p>
+<p>Carpet steam cleaning, balconies, garages, full wall washing and flea treatment are often priced separately. Some companies include carpets; if they do, check how many rooms. Our carpet promise: ${business.carpetPromise}</p>
 <h3>Property type</h3>
 <p>Queenslanders, highsets and larger houses take longer than their bedroom count suggests: more windows, louvres, fans, skirting and outdoor space. Apartments are quicker but may involve lift bookings and strict building hours.</p>
+<h3>Timing</h3>
+<p>The last days of the month are the busiest for bond cleaners. Booking early gives you more choice, and a rushed booking can limit your options.</p>
 
-<h2>How long a bond clean takes</h2>
-<p>As a guide, with a team of two: a 1-bed unit takes about three to four hours, a 2-bed about four to five, a 3-bed house six to seven, and a 4-bed most of a day. Very dirty properties take longer. If a quote is hourly, multiply these by the hourly rate to see what you might really pay.</p>
-
-<h2>Clear quote vs hourly rate</h2>
-<p>Hourly pricing sounds fair, but it moves on the day and rewards slow work. Many of the complaints Brisbane renters post about bond cleaners start the same way: "the quote was $300, the bill was $600". A clear quote, set from photos and written down, removes that risk. Any change should be agreed with you in writing before the work starts, never halfway through.</p>
-
-<h2>What about "from $45" adverts?</h2>
-<p>Very low advertised prices are usually for one room, one hour, or a clean that excludes the oven, the walls, the windows or the guarantee. They're the starting point for a conversation, not the price you'll pay. When comparing quotes, compare the total for your whole property with everything on your lease included.</p>
-
-<h2>What a fair bond clean quote includes</h2>
+<h2>Typical price ranges by property size</h2>
+<p>We don't publish a dollar range here, because any figure can mislead: two 3-bed houses can need very different amounts of work. What does hold true is how the price scales by size:</p>
 <ul>
-<li>The whole property: kitchen, oven, rangehood, bathrooms, laundry, every room</li>
-<li>Inside cupboards and wardrobes, tracks, fans, skirting and light switches</li>
-<li>Walls spot cleaned</li>
-<li>A written list of what's included and what isn't</li>
-<li>A re-clean guarantee that lasts past your inspection date, without extra fees</li>
-<li>An invoice, and ideally a photo report you can forward to the agent</li>
+<li><strong>Studios and 1-bed units</strong> sit at the lower end, with one bathroom and a small kitchen. Condition and oven build-up are the main variables.</li>
+<li><strong>2-bed units and apartments</strong> step up mainly through the second bathroom, balcony glass and the extra wardrobes and floors.</li>
+<li><strong>3-bed houses and townhouses</strong> add more windows and tracks, bigger living areas and often a garage or patio.</li>
+<li><strong>4-bed and larger homes</strong> take a team a full day or more, with more bathrooms, stairs and outdoor space.</li>
 </ul>
+<p>Within each size, the two things that shift the quote most are the number of bathrooms and how heavy the build-up is in the oven and wet areas. Our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> pages show how each is quoted.</p>
 
-<h2>Ways to keep the cost down</h2>
+<h2>What's included vs extra</h2>
+<p>A fair bond clean quote covers the whole property, to the agent's checklist. It should list:</p>
+<ul>
+<li>Kitchen, oven, rangehood, cooktop and inside all cupboards</li>
+<li>Bathrooms, toilets and the laundry</li>
+<li>Windows, tracks and sliding doors, plus blinds and fly screens</li>
+<li>Ceiling fans, light fittings, exhaust fans and air-con filters</li>
+<li>Skirting boards, doors, light switches and walls spot cleaned</li>
+<li>All floors</li>
+<li>A written re-clean promise and an invoice with a photo report</li>
+</ul>
+<p><strong>Extras</strong> are usually things beyond the inside of the home: balconies, patios and garages, pressure washing, pet treatments, heavy mould that needs specialist work and, at many companies, carpet steam cleaning. Always ask which of these are on the quote and which aren't.</p>
+
+<!--BLOG_PHOTO:kitchenSink-->
+
+<h2>Hidden costs to watch for</h2>
+<ul>
+<li><strong>Hourly rates.</strong> They sound fair, but they move on the day and reward slow work. A clear quote set from photos is easier to compare.</li>
+<li><strong>"From" prices.</strong> Very low advertised prices often cover one room, one hour, or a clean without the oven, walls, windows or guarantee. Compare the total for your whole property.</li>
+<li><strong>Carpet charged per room</strong> after the quote is agreed, when you thought it was included.</li>
+<li><strong>Re-clean fees.</strong> Some companies charge to come back, or only return for a few days. Ask for the exact terms in writing.</li>
+<li><strong>Extras on the day.</strong> Oven, windows or walls "discovered" after the clean has started.</li>
+<li><strong>Cancellation or access fees</strong> if you can't be home for the clean.</li>
+</ul>
+<p>Our pricing promise: ${business.pricingPromise}</p>
+
+<h2>DIY vs professional cost</h2>
+<p>Cleaning yourself isn't free. Add up the cost of your time, the products, and any hire equipment, then add the risk of a re-clean if the agent flags items and you can't get back in. A typical full bond clean of a 2-bed takes one person most of a long day or two.</p>
+<ul>
+<li><strong>DIY costs:</strong> oven cleaner, mould remover, microfibre cloths, a track brush, a ladder for fans, a carpet machine hire if the carpets need it, and your own hours.</li>
+<li><strong>Professional costs:</strong> a clear quote for the whole property, with the photo report and re-clean terms included.</li>
+</ul>
+<p>Our <a href="/blog/is-a-professional-bond-clean-worth-it/">honest guide to whether a professional bond clean is worth it</a> helps you decide which makes sense for your property.</p>
+
+<h2>How to get an accurate quote from photos</h2>
+<p>A quote from photos beats a guess, because it lets the cleaner see what they're pricing. To get one:</p>
 <ol>
-<li><strong>Empty the property completely</strong> before the clean. Cleaning around boxes takes longer.</li>
-<li><strong>Send good photos</strong> so the quote is accurate: oven, bathrooms, carpets and any problem areas.</li>
-<li><strong>Only book what your lease requires.</strong> If there's no carpet clause and the carpets are fine, you may not need a carpet clean.</li>
-<li><strong>Book early.</strong> The last days of the month are the busiest, and late bookings have less choice.</li>
-<li><strong>Do the easy jobs yourself</strong>, like removing rubbish and wiping out the fridge.</li>
+<li><strong>Photograph the oven</strong> inside, including the door glass and racks.</li>
+<li><strong>Photograph each bathroom,</strong> including the shower, grout and the toilet.</li>
+<li><strong>Show the carpets and floors,</strong> especially stained or high-traffic areas.</li>
+<li><strong>Note the extras:</strong> balcony, patio, garage, stairs, pets, furnished or unfurnished.</li>
+<li><strong>Share your lease details,</strong> such as a carpet or pet clause, and your move-out date.</li>
 </ol>
+<p>Then ask for the quote in writing, with what's included and what isn't. Any change on the day should be agreed with you before the work happens, not afterwards.</p>
 
-<h2>Example: a family house on the Northside</h2>
-<p>A 3-bed, 2-bath lowset in <a href="/bond-cleaning-kedron/">Kedron</a> with a patio and a single garage needs a full bond clean, the patio washed and the garage swept. Priced properly, that's one fixed number with the patio and garage listed as add-ons, booked for the day after the removalists. Our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> is priced exactly this way. A 2-bed apartment in <a href="/bond-cleaning-newstead/">Newstead</a> is quicker, but adds a lift booking and balcony glass.</p>`,
+<h2>Questions to ask any bond cleaner</h2>
+<p>Whoever you choose, a few questions sort fair quotes from risky ones:</p>
+<ul>
+<li>Is the price fixed from my photos, or hourly?</li>
+<li>Does it cover the whole property on my agent's checklist, including the oven and tracks?</li>
+<li>Are carpets included, and if so, how many rooms?</li>
+<li>What happens if my agent flags something, and for how long does the offer last?</li>
+<li>Will I get a photo report and an invoice I can forward to the agent?</li>
+</ul>
+<p>If a company can't answer these in writing, the quote is probably not as simple as it sounds. A cleaner who is confident in their work will put the answers on the quote.</p>
+
+<h2>Why two similar properties can be priced differently</h2>
+<p>Take two 2-bed units in the same building. One has been cleaned regularly, has a clean oven and one bathroom with fresh silicone. The other has two bathrooms, grease on the rangehood and mould along the shower grout. They share a floor plan, but they aren't the same job. This is why a fair cleaner asks for photos first and why a flat "per bedroom" price from an advert rarely matches the final invoice.</p>
+
+<h2>Where to get a quote</h2>
+<p>Our <a href="/">bond cleaning Brisbane</a> team quotes from your photos and cleans to the agent's checklist across the Northside and inner north. The same job is called <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> when your lease is ending. For a family home in <a href="/bond-cleaning-kedron/">Kedron</a>, for example, the quote lists the patio and garage as add-ons and books the day after the removalists. <a href="/pricing/">Get your free quote</a>.</p>
+
+<p><em>Prices depend on your property and are confirmed in a written quote before you book.</em></p>`,
     faqs: [
-      { id: 'b3a', q: 'How much is a bond clean in Brisbane?', a: 'Most bond cleans in Brisbane cost between about $250 and $600 before carpets, depending on bedrooms, bathrooms and condition.' },
-      { id: 'b3b', q: 'How much should a 3 bedroom bond clean cost in Brisbane?', a: 'A 3-bed house usually sits towards the upper middle of that range before carpets, more if it has extra bathrooms, a garage or heavy build-up. Ask for a clear quote from photos.' },
-      { id: 'b3c', q: 'Is it cheaper to pay by the hour?', a: 'Rarely. Hourly rates move on the day. A clear quote set from photos is easier to compare and can\'t blow out.' },
-      { id: 'b3d', q: 'Are carpets included in the price?', a: 'Sometimes. Check how many rooms are included, and whether your lease actually requires a professional carpet clean.' },
+      { id: 'b3a', q: 'How much does bond cleaning cost in Brisbane?', a: 'It depends on bedrooms, bathrooms, condition and what the quote includes. The most reliable way to get a number is a written quote based on photos of your own property.' },
+      { id: 'b3b', q: 'What makes a bond clean quote go up?', a: 'Extra bathrooms, heavy oven or mould build-up, carpets and outdoor areas priced separately, and hourly rates that run over. Photos before the day help avoid surprises.' },
+      { id: 'b3c', q: 'Is it cheaper to pay by the hour?', a: "Rarely. Hourly rates move on the day. A written quote set from photos is easier to compare and can't blow out." },
+      { id: 'b3d', q: 'Are carpets included in the price?', a: 'It varies by company. Check how many rooms are covered, and whether your lease actually requires a professional carpet clean.' },
+      { id: 'b3e', q: 'Is a cheap bond clean worth it?', a: 'Only if it covers your whole property and your lease checklist. Very low advertised prices often leave out the oven, walls, windows or any re-clean promise.' },
     ],
   },
   {
