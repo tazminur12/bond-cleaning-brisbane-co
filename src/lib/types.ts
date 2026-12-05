@@ -69,6 +69,8 @@ export interface AreaContent {
   faqs: Faq[];
   nearbyIntro: string;
   cta: { h2: string; p: string };
+  /** Optional customer review id from reviews.json (max 2 suburb pages per review). */
+  reviewId?: string;
   /** Fill from a real booking only. null = section not rendered at all. */
   realJob: null | {
     street: string;

@@ -19,6 +19,7 @@ import NorthsideMap from '../NorthsideMap.astro';
 import { business } from '../../config/site';
 import { serviceBySlug, areaBySlug, areaUrl, groupOfArea } from '../../lib/data';
 import { areaContent } from '../../content/areas/index';
+import reviews from '../../data/reviews.json';
 import { t, telHref, waHref, flagOn } from '../../lib/tpl';
 import { serviceSchema, faqPage } from '../../lib/schema';
 import type { AreaData } from '../../lib/types';
@@ -27,7 +28,7 @@ interface Props { area: AreaData }
 const { area } = Astro.props;
 const c = areaContent[area.slug];
 const group = groupOfArea(area.slug)!;
-const faqs = c.faqs.filter((f) => !f.flag || flagOn(f.flag));
+const faqs = c.faqs.filter((f) => !f.flag || flagOn(f.flag)).slice(0, 3);
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Areas', href: '/areas/' },
@@ -45,6 +46,7 @@ const schema = [
 ];
 const waMsg = `Hi, I'd like a bond clean quote for a [x] bed in ${area.name}`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const review = c.reviewId ? (reviews as { id: string; name: string; text: string; tags?: string[] }[]).find((r) => r.id === c.reviewId) : null;
 ---
 <BaseLayout title={area.title} description={area.meta} crumbs={crumbs} schema={schema} bodyClass="page-area">
   <Fragment set:html={`<!-- Intent tier ${c.tier} · ${area.primary} · persona: ${c.persona} -->`} />
@@ -56,15 +58,15 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           <h1>{area.h1}</h1>
           <div class="lead hero__lead" set:html={t(c.intro)} />
           <div class="btn-row btn-row--stack">
-            <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
-            <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="area-hero"><Icon name="phone" />Call {business.phone}</a>
-            <a class="btn btn--secondary btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="area-hero"><Icon name="whatsapp" />WhatsApp</a>
+            <a class="btn btn--primary btn--lg" href="#quote">Get my free quote</a>
+            <a class="btn btn--secondary btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="area-hero"><Icon name="whatsapp" />WhatsApp photos</a>
+            <a class="hero__call" href={telHref()} data-track="call_click" data-track-location="area-hero">Call {business.phone}</a>
           </div>
           <PromiseChips />
           <TrustRow />
         </div>
         <div class="page-hero__aside">
-          <QuoteForm id="qt" anchor suburb={area.name} location={`${area.slug}-top`} title={`Get your ${area.name} price`} />
+          <QuoteForm id="qt" anchor suburb={area.name} location={`${area.slug}-top`} title={`Get your ${area.name} free quote`} />
         </div>
       </div>
     </div>
@@ -95,6 +97,23 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
   <RealJob job={c.realJob} suburb={area.name} />
 
+  {review && (
+    <section class="section section--area-review surface-ivory" aria-labelledby="review-h2">
+      <div class="container">
+        <p class="section-label">Customer review</p>
+        <h2 id="review-h2">What a customer said about their bond clean</h2>
+        <blockquote class="area-review">
+          <p>“{review.text}”</p>
+          <footer>
+            <strong>{review.name}</strong>
+            {review.tags?.length ? <span class="muted"> · {review.tags.join(' · ')}</span> : null}
+          </footer>
+        </blockquote>
+        <p class="mb-0"><a href="/reviews/">Read more bond cleaning Brisbane reviews</a></p>
+      </div>
+    </section>
+  )}
+
   <section class="section section--area-extra surface-sand" aria-labelledby="extra-h2">
     <div class="container">
       <div class="area-extra">
@@ -120,10 +139,10 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <div class="container">
       <div class="section-head">
         <p class="section-label">Before and after</p>
-        <h2 id="ba-h2">Results from our Brisbane bond cleans</h2>
+        <h2 id="ba-h2">A real job photo from our Brisbane bond cleans</h2>
         <p>{c.photoIntro}</p>
       </div>
-      <PhotoGrid keys={c.photos} cols={2} animate={false} eagerCount={2} />
+      <PhotoGrid keys={c.photos} cols={2} animate={false} eagerCount={1} />
     </div>
   </section>
 
@@ -166,7 +185,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <div class="container">
       <div class="section-head areas-intro">
         <p class="section-label">Nearby</p>
-        <h2 id="near-h2">Nearby areas we clean</h2>
+        <h2 id="near-h2">Nearby suburbs we clean</h2>
         <p>{c.nearbyIntro}</p>
       </div>
       <div class="area-near">

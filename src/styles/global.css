@@ -6452,6 +6452,22 @@ tbody tr:hover td { background: var(--mint-50); }
 .hero-offer--inline { margin-top: 1rem; max-width: 40rem; }
 .hero-offer--center { justify-content: center; text-align: center; margin-inline: auto; max-width: 40rem; }
 .form-offer { margin: 0 0 12px; font-size: 0.875rem; }
+.area-review {
+  margin: 0 0 1rem;
+  padding: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+  background: #fff;
+  border: 1px solid rgba(220, 227, 234, 0.95);
+  border-left: 4px solid var(--mint-500);
+  border-radius: var(--radius-sm);
+}
+.area-review p {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.area-review footer {
+  font-size: 0.95rem;
+}
 .answer-box {
   max-width: 46rem;
   padding: clamp(1.25rem, 1rem + 1.2vw, 1.85rem) clamp(1.2rem, 1rem + 1vw, 1.75rem);
