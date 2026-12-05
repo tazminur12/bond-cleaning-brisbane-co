@@ -20,14 +20,14 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a Quote', href: '/pric
 const addonPrice = (a: (typeof addons)[number]) =>
   a.freeWhen && flagOn(a.freeWhen) ? t('{carpet}') : 'Included in your free quote';
 ---
-<BaseLayout title="Bond Cleaning Quote Brisbane | Bond Cleaning Brisbane Co." description="Get a free bond cleaning quote in Brisbane. Every property is priced on your home and what you need — fixed quote, no hidden fees. Complimentary carpet steam cleaning with every bond clean." crumbs={crumbs} schema={[faqPage(faqs)]} bodyClass="page-pricing">
+<BaseLayout title="Bond Cleaning Quote Brisbane | Bond Cleaning Brisbane Co." description="Get a free bond cleaning quote in Brisbane. A clear quote from your photos, and nothing added without your OK. Free carpet steam clean with every full bond clean." crumbs={crumbs} schema={[faqPage(faqs)]} bodyClass="page-pricing">
   <PageHero eyebrow="Free quote · Brisbane Northside" h1="Get your free bond cleaning quote">
     <div class="lead">
-      <p><strong>Quick answer:</strong> Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across the Northside and inner north. Every quote is a fixed price from your photos, with complimentary carpet steam cleaning and a room-by-room photo report.</p>
-      <p>Every property is different, so we price each clean on your home and what you need. Tell us a few details and we'll send you a fixed quote, with no hidden fees.</p>
+      <p><strong>Quick answer:</strong> Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across the Northside and inner north. Every full bond clean includes a free carpet steam clean and a room-by-room photo report.</p>
+      <p set:html={t('{pricing}')} />
       <p class="mb-0 muted">What we'll ask: property type · bedrooms and bathrooms · suburb · moving-out date · any extras (blinds, walls, balcony, garage)</p>
     </div>
-    <p class="hero-offer" set:html={t('<span aria-hidden="true">✓</span> Complimentary carpet steam cleaning with every bond clean')} />
+    <p class="hero-offer" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
     <PromiseChips />
     <div class="btn-row btn-row--stack">
       <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
@@ -127,8 +127,8 @@ const addonPrice = (a: (typeof addons)[number]) =>
           <p>A fair bond clean price is one number that covers the whole property, the oven, the tracks and the re-clean, written down before anyone arrives. That's the only way we price.</p>
           <h3>Why fixed beats hourly</h3>
           <ul>
-            <li><strong>Hourly rewards slow work.</strong> A fixed price rewards finishing the checklist properly.</li>
-            <li><strong>Hourly moves on the day.</strong> A fixed price is agreed from your photos before we come.</li>
+            <li><strong>Hourly rewards slow work.</strong> A clear quote from your photos rewards finishing the checklist properly.</li>
+            <li><strong>Hourly moves on the day.</strong> Nothing is added without your OK.</li>
             <li><strong>Hourly makes the guarantee awkward.</strong> Who pays for the return visit? With us, nobody: it's included.</li>
           </ul>
           <h3>What can change a price (honestly)</h3>

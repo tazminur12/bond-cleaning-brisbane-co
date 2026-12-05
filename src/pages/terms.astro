@@ -16,9 +16,9 @@ const sections = [
   { id: 'contact', title: '9. Contact' },
 ];
 ---
-<BaseLayout title="Terms and Guarantee Conditions | Bond Cleaning Brisbane Co." description="Plain-English terms for bond cleans by Bond Cleaning Brisbane Co.: fixed prices, payment, cancellations, access, the re-clean guarantee and your Australian Consumer Law rights." crumbs={crumbs} bodyClass="page-core">
+<BaseLayout title="Terms and Guarantee Conditions | Bond Cleaning Brisbane Co." description="Plain-English terms for bond cleans by Bond Cleaning Brisbane Co.: quotes from photos, payment, cancellations, access, the re-clean guarantee and your Australian Consumer Law rights." crumbs={crumbs} bodyClass="page-core">
   <PageHero eyebrow="Plain English" h1="Terms and Guarantee Conditions">
-    <p class="lead">The short version: your price is fixed in writing, we clean to the agent's checklist, and if the agent flags anything we cleaned, we come back and fix it free.</p>
+    <p class="lead" set:html={t('The short version: {pricing} We clean to the agent\'s checklist, and if the agent flags anything we cleaned, we come back and fix it free.')} />
     <Fragment slot="aside">
       <aside class="legal-hero-aside" aria-label="Related pages">
         <img
@@ -52,7 +52,7 @@ const sections = [
         </nav>
         <div class="legal-doc prose">
           <h2 id="your-quote-and-price">1. Your quote and price</h2>
-          <p>We quote a fixed price from your photos and details, in writing, before we book you in. The quote lists what's included and what isn't. If the property differs from the photos (for example an area you didn't mention, or much heavier build-up), we'll show you and agree any change in writing before we start that work. You can say no. We never change the price mid-clean.</p>
+          <p set:html={t('{pricing} The quote lists what\'s included and what isn\'t. You can say no to any extra work.')} />
           <h2 id="payment">2. Payment</h2>
           <p set:html={t(flags.payAfter ? `${b('payAfter', "You pay after the clean, once you've seen the photo report")}. We don't take deposits.` : 'Payment terms are set out on your quote.')} />
           <h2 id="cancelling-or-changing">3. Cancelling or changing a booking</h2>

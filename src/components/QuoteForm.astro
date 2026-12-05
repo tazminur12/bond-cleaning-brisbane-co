@@ -203,6 +203,6 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
         </div>
       </div>
     </div>
-    <p class="form-micro" set:html={t(`No spam. We'll contact you once, the way you choose.<br />Fixed price in writing.{?payAfter} ${b('payAfter', 'Pay after the clean')}.{/payAfter}`)} />
+    <p class="form-micro" set:html={t(`No spam. We'll contact you once, the way you choose.<br />{pricing}{?payAfter} ${b('payAfter', 'Pay after the clean')}.{/payAfter}`)} />
   </form>
 </div>

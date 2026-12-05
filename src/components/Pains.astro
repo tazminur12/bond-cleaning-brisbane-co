@@ -5,7 +5,7 @@ import { flags } from '../config/site';
 import { t, b } from '../lib/tpl';
 const items = [
   { q: '"They said they\'d come back for the agent\'s list, then stopped answering."', fix: t('Re-clean promise in writing. We come back {reclean} and keep coming back until the agent signs off.') },
-  { q: '"The quote was $300. On the day it was $660."', fix: 'Fixed price from your photos, in writing. Any change is agreed with you before work starts, never mid-clean.' },
+  { q: '"The quote was $300. On the day it was $660."', fix: t('{pricing}') },
   { q: '"No guarantee unless I paid for walls and the oven."', fix: 'One guarantee on every bond clean. Nothing to buy to unlock it, no buried conditions.' },
   { q: '"They wanted the full amount before they started."', fix: flags.payAfter ? `${b('payAfter', 'Pay after the clean')}, once you've seen the photo report.` : 'Clear payment terms on your quote, agreed before we book you in.' },
   { q: '"Window tracks, the rangehood and the exhaust fans were all on the agent\'s list."', fix: 'We clean to the Form 14a exit checklist and photograph every room, so nothing is left to memory.' },

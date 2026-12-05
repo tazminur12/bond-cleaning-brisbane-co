@@ -166,14 +166,14 @@ export const posts: Post[] = [
 <p><strong>Doing it yourself</strong> costs only supplies and your time, but a proper bond clean is a full day or more of hard work. Ovens, grout and window tracks take longer than most people expect. Carpets usually need a hired steam cleaner.</p>
 <p><strong>Hiring <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaners</a></strong> saves the time and the stress. When you compare quotes, check four things:</p>
 <ul>
-<li><strong>A fixed price,</strong> confirmed in writing before the job starts</li>
+<li><strong>A clear quote,</strong> confirmed in writing before the job starts</li>
 <li><strong>What's included,</strong> especially the oven, walls, windows and carpets</li>
 <li><strong>What happens if the agent finds something,</strong> and how quickly they'll come back</li>
 <li><strong>Proof of the clean,</strong> such as photos you can show your agent</li>
 </ul>
 
 <h2>How Bond Cleaning Brisbane Co. helps</h2>
-<p>Our <a href="/">bond cleaning Brisbane</a> team cleans rentals across the Northside and inner north, from the CBD, New Farm and Fortitude Valley up to Chermside, Aspley and North Lakes. Every bond clean comes with a fixed price from your photos, a room-by-room photo report you can send to your agent, and a <strong>free carpet steam clean</strong>. <a href="/contact/">Get your fixed-price quote</a>.</p>
+<p>Our <a href="/">bond cleaning Brisbane</a> team cleans rentals across the Northside and inner north, from the CBD, New Farm and Fortitude Valley up to Chermside, Aspley and North Lakes. Every bond clean comes with a clear quote from your photos, a room-by-room photo report you can send to your agent, and a <strong>free carpet steam clean</strong>. <a href="/contact/">Get your free quote</a>.</p>
 
 <p><em>This guide is general information based on RTA guidance, not legal advice. Check your own lease and the RTA website for your situation.</em></p>
 <p><strong>Sources:</strong> <a href="https://rta.qld.gov.au/ending-a-tenancy/vacating-a-property/cleaning">RTA: Cleaning when vacating</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds/carpet-cleaning-and-pest-control">RTA: Carpet cleaning and pest control</a> · <a href="https://www.rta.qld.gov.au/Renting/Ending-a-tenancy/Exit-condition-report.html">RTA: Exit condition report</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds">RTA: Bond refunds</a></p>`,
@@ -312,14 +312,14 @@ export const posts: Post[] = [
   {
     slug: 'how-much-does-a-bond-clean-cost-in-brisbane',
     title: 'How Much Does a Bond Clean Cost in Brisbane? (Real Prices)',
-    description: 'What a bond clean costs in Brisbane by property size, what is included, what costs extra, and why fixed prices beat hourly rates and "from $45" adverts.',
+    description: 'What a bond clean costs in Brisbane by property size, what is included, what costs extra, and why clear quotes beat hourly rates and "from $45" adverts.',
     published: '2026-10-27',
     updated: '2026-12-02',
     readMins: 6,
     query: 'bond cleaning brisbane prices',
     excerpt: 'Most Brisbane bond cleans cost between about $250 and $600 before carpets. Here is what moves the price, and what a fair quote includes.',
     html: `<p><strong>Most bond cleans in Brisbane cost between about $250 and $600 before carpets</strong>, depending on the number of bedrooms and bathrooms and the condition of the property. A studio or 1-bed unit sits at the lower end. A 4-bed house with two bathrooms, a garage and a patio sits at the top, or above it.</p>
-<p>That range hides a lot of variation, so this guide explains what moves the price, what a fair quote includes, and the pricing tricks to watch for. For our own fixed prices by bedroom, see the <a href="/pricing/">bond cleaning prices</a> page.</p>
+<p>That range hides a lot of variation, so this guide explains what moves the price, what a fair quote includes, and the pricing tricks to watch for. For our own clear quotes by bedroom, see the <a href="/pricing/">bond cleaning prices</a> page.</p>
 
 <h2>What decides the price</h2>
 <h3>Bedrooms and bathrooms</h3>
@@ -334,8 +334,8 @@ export const posts: Post[] = [
 <h2>How long a bond clean takes</h2>
 <p>As a guide, with a team of two: a 1-bed unit takes about three to four hours, a 2-bed about four to five, a 3-bed house six to seven, and a 4-bed most of a day. Very dirty properties take longer. If a quote is hourly, multiply these by the hourly rate to see what you might really pay.</p>
 
-<h2>Fixed price vs hourly rate</h2>
-<p>Hourly pricing sounds fair, but it moves on the day and rewards slow work. Many of the complaints Brisbane renters post about bond cleaners start the same way: "the quote was $300, the bill was $600". A fixed price, set from photos and written down, removes that risk. Any change should be agreed with you in writing before the work starts, never halfway through.</p>
+<h2>Clear quote vs hourly rate</h2>
+<p>Hourly pricing sounds fair, but it moves on the day and rewards slow work. Many of the complaints Brisbane renters post about bond cleaners start the same way: "the quote was $300, the bill was $600". A clear quote, set from photos and written down, removes that risk. Any change should be agreed with you in writing before the work starts, never halfway through.</p>
 
 <h2>What about "from $45" adverts?</h2>
 <p>Very low advertised prices are usually for one room, one hour, or a clean that excludes the oven, the walls, the windows or the guarantee. They're the starting point for a conversation, not the price you'll pay. When comparing quotes, compare the total for your whole property with everything on your lease included.</p>
@@ -363,8 +363,8 @@ export const posts: Post[] = [
 <p>A 3-bed, 2-bath lowset in <a href="/bond-cleaning-kedron/">Kedron</a> with a patio and a single garage needs a full bond clean, the patio washed and the garage swept. Priced properly, that's one fixed number with the patio and garage listed as add-ons, booked for the day after the removalists. Our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> is priced exactly this way. A 2-bed apartment in <a href="/bond-cleaning-newstead/">Newstead</a> is quicker, but adds a lift booking and balcony glass.</p>`,
     faqs: [
       { id: 'b3a', q: 'How much is a bond clean in Brisbane?', a: 'Most bond cleans in Brisbane cost between about $250 and $600 before carpets, depending on bedrooms, bathrooms and condition.' },
-      { id: 'b3b', q: 'How much should a 3 bedroom bond clean cost in Brisbane?', a: 'A 3-bed house usually sits towards the upper middle of that range before carpets, more if it has extra bathrooms, a garage or heavy build-up. Ask for a fixed price from photos.' },
-      { id: 'b3c', q: 'Is it cheaper to pay by the hour?', a: 'Rarely. Hourly rates move on the day. A fixed price set from photos is easier to compare and can\'t blow out.' },
+      { id: 'b3b', q: 'How much should a 3 bedroom bond clean cost in Brisbane?', a: 'A 3-bed house usually sits towards the upper middle of that range before carpets, more if it has extra bathrooms, a garage or heavy build-up. Ask for a clear quote from photos.' },
+      { id: 'b3c', q: 'Is it cheaper to pay by the hour?', a: 'Rarely. Hourly rates move on the day. A clear quote set from photos is easier to compare and can\'t blow out.' },
       { id: 'b3d', q: 'Are carpets included in the price?', a: 'Sometimes. Check how many rooms are included, and whether your lease actually requires a professional carpet clean.' },
     ],
   },
@@ -405,12 +405,12 @@ export const posts: Post[] = [
 <li><strong>Products and hire.</strong> Oven cleaner, mould remover, microfibre cloths, a track brush, a ladder for fans, and a carpet machine if needed.</li>
 <li><strong>The re-clean risk.</strong> If the agent flags items and you can't get back to fix them, they may arrange a cleaner and claim the cost from your bond.</li>
 </ol>
-<p>Our <a href="/pricing/">pricing page</a> has a small calculator to run your own numbers against a fixed price.</p>
+<p>Our <a href="/pricing/">pricing page</a> has a small calculator to run your own numbers against a clear quote.</p>
 
 <h2>What makes a professional clean worth paying for</h2>
 <p>Not every professional clean is worth it. The value comes from four things, and a cleaner who can't offer them is mostly selling labour:</p>
 <ol>
-<li><strong>A fixed price in writing</strong>, set from photos, that doesn't change on the day.</li>
+<li><strong>A clear quote in writing</strong>, set from photos, that doesn't change on the day.</li>
 <li><strong>A guarantee that outlasts your inspection</strong>, with no extra fee, so a list from the agent costs you nothing.</li>
 <li><strong>Proof</strong>: a dated, room-by-room photo report and an invoice for the agent.</li>
 <li><strong>Accountability</strong>: one business, one contact, insured, with a clear process if something goes wrong.</li>
@@ -425,7 +425,7 @@ export const posts: Post[] = [
     faqs: [
       { id: 'b4a', q: 'Do I need professional bond cleaning in QLD?', a: 'No. You can clean it yourself. The property must be left in the same condition as at the start of the tenancy, apart from fair wear and tear.' },
       { id: 'b4b', q: 'How long does a DIY bond clean take?', a: 'For one person, a 2-bed unit usually takes 10 to 14 hours to do properly, more if the oven or bathroom needs heavy cleaning.' },
-      { id: 'b4c', q: 'What should a professional bond clean include?', a: 'A fixed price in writing, the full checklist including oven, tracks and cupboards, a re-clean guarantee that lasts past your inspection, and an invoice and photo report.' },
+      { id: 'b4c', q: 'What should a professional bond clean include?', a: 'A clear quote in writing, the full checklist including oven, tracks and cupboards, a re-clean guarantee that lasts past your inspection, and an invoice and photo report.' },
       { id: 'b4d', q: 'Can I just book the oven and carpets?', a: 'Yes. Many renters do the rest themselves and book the hardest parts separately.' },
     ],
   },

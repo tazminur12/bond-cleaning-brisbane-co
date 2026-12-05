@@ -42,7 +42,7 @@ export const business = {
   hours: '',
   hoursSchema: { opens: '07:00', closes: '19:00' },
   serviceArea: "Serving Brisbane's Northside and inner north",
-  /** How fast we reply with a fixed price during business hours */
+  /** How fast we reply with a quote during business hours */
   replyTime: 'business hours',
   /** Same/next-day call cut-off. Empty until confirmed. */
   cutOff: '',

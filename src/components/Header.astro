@@ -92,35 +92,7 @@ const isCurrent = (href: string) => (path === href ? 'page' : undefined);
   </div>
   <nav aria-label="Mobile">
     <ul>
-      <li>
-        <details>
-          <summary>Services <Icon name="chevronDown" /></summary>
-          <ul class="m-sub">
-            {serviceGroups.map((g) => (
-              <>
-                <li class="m-group">{g.name}</li>
-                {servicesInGroup(g.key).map((s) => <li><a href={s.url}>{s.name}</a></li>)}
-              </>
-            ))}
-            <li class="m-group"><a href="/services/">All services</a></li>
-          </ul>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>Areas <Icon name="chevronDown" /></summary>
-          <ul class="m-sub">
-            {areaGroups.map((g) => (
-              <>
-                <li class="m-group">{g.name}</li>
-                {g.slugs.map((slug) => <li><a href={areaUrl(slug)}>{areaBySlug(slug).name}</a></li>)}
-              </>
-            ))}
-            <li class="m-group"><a href="/areas/">All areas</a></li>
-          </ul>
-        </details>
-      </li>
-      {mainNav.filter((i) => !i.mega).map((i) => <li><a class="m-link" href={i.href}>{i.label}</a></li>)}
+      {mainNav.map((i) => <li><a class="m-link" href={i.href}>{i.label}</a></li>)}
       <li><a class="m-link" href="/bond-cleaning-checklist/">Checklist</a></li>
       <li><a class="m-link" href="/contact/">Contact</a></li>
     </ul>

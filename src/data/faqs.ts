@@ -76,7 +76,7 @@ export const faqs: Record<string, Faq> = {
   B10: {
     id: 'B10',
     q: 'Why do some bond cleaning quotes go up on the day?',
-    a: 'Usually because of hourly rates or "from" prices. We quote a fixed price from your photos, in writing, before we arrive, so the price doesn\'t change on the day.',
+    a: 'Usually because of hourly rates or "from" prices. {pricing}',
   },
   B11: {
     id: 'B11',
@@ -180,7 +180,7 @@ export const faqs: Record<string, Faq> = {
   E29: {
     id: 'E29',
     q: 'I failed my inspection with another cleaner. Can you help?',
-    a: 'Yes. Send the agent\'s list and photos and we\'ll quote a fixed price for those items. We can often fix them the same or next day. See our <a href="/failed-inspection-reclean-brisbane/">failed inspection rescue clean</a>.',
+    a: 'Yes. Send the agent\'s list and photos and we\'ll quote a clear quote for those items. We can often fix them the same or next day. See our <a href="/failed-inspection-reclean-brisbane/">failed inspection rescue clean</a>.',
   },
   E30: {
     id: 'E30',

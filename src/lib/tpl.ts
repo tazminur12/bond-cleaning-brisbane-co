@@ -5,8 +5,9 @@
  *   {phone} {email} {hours} {replyTime} {cutOff} {pestPartner} {insurance}
  *   {reclean}        → "subject to team availability" (or "within N hours" if set)
  *   {guaranteeDays}  → "5 days" (COTG Bond Back window)
- *   {bondBack}       → full COTG Bond Back Guarantee sentence
- *   {carpet}         → "complimentary with every bond clean" or add-on wording
+ *   {bondBack}       → full re-clean promise sentence
+ *   {carpet}         → free carpet steam clean wording or add-on wording
+ *   {pricing}        → clear quote / nothing added without OK
  *   {price:b2}       → "$330" or "a free quote" when quote-based
  *   {cancel}         → "[up to 48 hours before]"
  *   {?flag}…{/flag}  → kept only when the flag is on
@@ -42,10 +43,12 @@ export const guaranteeDays = (): string =>
 
 export const carpetText = (): string =>
   flags.freeCarpet
-    ? b('freeCarpet', 'complimentary with every bond clean')
+    ? b('freeCarpet', 'free with every full bond clean')
     : `an add-on quoted per room`;
 
 export const bondBackText = (): string => business.bondBackGuarantee;
+
+export const pricingText = (): string => business.pricingPromise;
 
 export const insuranceText = (): string =>
   confirmed.insurance && flags.insuranceAmount
@@ -64,6 +67,7 @@ const vars: Record<string, () => string> = {
   guaranteeDays,
   bondBack: bondBackText,
   carpet: carpetText,
+  pricing: pricingText,
   cancel: () => (flags.freeCancellationHours ? b('cancellation', `up to ${flags.freeCancellationHours} hours before`) : ''),
   name: () => business.name,
   turnaround: () => b('turnaround', '24–48 hours'),

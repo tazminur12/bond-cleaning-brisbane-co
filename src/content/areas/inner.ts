@@ -6,7 +6,7 @@ export const inner: AreaContent[] = [
     slug: 'brisbane-city',
     tier: 2,
     persona: 'Working renters, QUT Gardens Point students and hospital staff on short leases',
-    intro: `<p>Bond cleaning in Brisbane City costs a fixed price set from your photos, not an hourly rate. We clean CBD apartment towers, serviced apartments and studios across Brisbane City 4000 to the agent's exit checklist, book the service lift for you, and email a room-by-room photo report the same day. Studios and 1-beds start at {price:b1}, priced within {replyTime}. If the property manager flags anything we cleaned, we come back {reclean}.</p>`,
+    intro: `<p>Bond cleaning in Brisbane City costs a clear quote set from your photos, not an hourly rate. We clean CBD apartment towers, serviced apartments and studios across Brisbane City 4000 to the agent's exit checklist, book the service lift for you, and email a room-by-room photo report the same day. Studios and 1-beds start at {price:b1}, priced within {replyTime}. If the property manager flags anything we cleaned, we come back {reclean}.</p>`,
     local: {
       h2: 'What renting in the CBD means for your bond clean',
       paras: [
@@ -45,14 +45,14 @@ export const inner: AreaContent[] = [
       { id: 'cbd5', q: 'Do I have to stay in the apartment while you clean?', a: "No. Leave the swipe tag and keys with concierge or the agent, and we'll email you the photos when we lock up." },
     ],
     nearbyIntro: 'Moving a few blocks? We also clean the neighbouring inner-north suburbs.',
-    cta: { h2: 'Leaving a CBD apartment? Get a fixed price in 60 seconds.', p: "Send your building manager's details with your photos and we'll handle the lift." },
+    cta: { h2: 'Leaving a CBD apartment? Get a clear quote in 60 seconds.', p: "Send your building manager's details with your photos and we'll handle the lift." },
     realJob: null,
   },
   {
     slug: 'fortitude-valley',
     tier: 2,
     persona: 'Young professionals and short-lease renters in Valley apartments',
-    intro: `<p>Bond cleaning in Fortitude Valley is a fixed-price job here: we quote from your photos before we arrive and the price doesn't move. Our crews clean apartments, studios and converted warehouse units across Fortitude Valley 4006 to the agent's exit checklist, with a dated photo report the same day. One-beds start at {price:b1}, quoted within {replyTime}, and we return {reclean} if the agent flags anything we cleaned.</p>`,
+    intro: `<p>Bond cleaning in Fortitude Valley is quoted from your photos here: we quote from your photos before we arrive and the price doesn't move. Our crews clean apartments, studios and converted warehouse units across Fortitude Valley 4006 to the agent's exit checklist, with a dated photo report the same day. One-beds start at {price:b1}, quoted within {replyTime}, and we return {reclean} if the agent flags anything we cleaned.</p>`,
     local: {
       h2: 'Valley apartments: what makes the clean different',
       paras: [
@@ -92,14 +92,14 @@ export const inner: AreaContent[] = [
       { id: 'fv5', q: 'What if I hand the keys back before you finish?', a: "That's fine. Many Valley tenants drop keys to the agent the night before; we arrange access with them and send you the report." },
     ],
     nearbyIntro: 'Next door to the Valley, we also clean:',
-    cta: { h2: 'Moving out of the Valley? Get your fixed price.', p: 'Photos of the kitchen, bathroom and balcony are all we need.' },
+    cta: { h2: 'Moving out of the Valley? Get your clear quote.', p: 'Photos of the kitchen, bathroom and balcony are all we need.' },
     realJob: null,
   },
   {
     slug: 'new-farm',
     tier: 2,
     persona: 'Renters in Queenslanders, art deco flats and walk-up unit blocks',
-    intro: `<p>Bond cleaning in New Farm means Queenslanders, art deco flats and 1960s and 70s walk-up unit blocks, each with its own quirks. We clean them across New Farm 4005 to the agent's exit checklist at a fixed price from your photos: {price:b1} for a 1-bed flat, {price:b3} for a 3-bed house. You get the price within {replyTime}, a photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in New Farm means Queenslanders, art deco flats and 1960s and 70s walk-up unit blocks, each with its own quirks. We clean them across New Farm 4005 to the agent's exit checklist at a clear quote from your photos: {price:b1} for a 1-bed flat, {price:b3} for a 3-bed house. You get the price within {replyTime}, a photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Renting in New Farm: timber, stairs and character',
       paras: [
@@ -138,14 +138,14 @@ export const inner: AreaContent[] = [
       { id: 'nf5', q: 'Can I leave the keys and go?', a: 'Yes. A lockbox or the agent works fine; the photo report shows you every room once we finish.' },
     ],
     nearbyIntro: 'Also close to New Farm:',
-    cta: { h2: 'Leaving a New Farm rental? Get a fixed price.', p: "Tell us if it's a walk-up or a Queenslander and send a few photos." },
+    cta: { h2: 'Leaving a New Farm rental? Get a clear quote.', p: "Tell us if it's a walk-up or a Queenslander and send a few photos." },
     realJob: null,
   },
   {
     slug: 'newstead',
     tier: 2,
     persona: 'Professionals in riverside apartment towers',
-    intro: `<p>Bond cleaning in Newstead is mostly big glass and big balconies. We clean riverside apartment towers and townhouses across Newstead 4006 to the agent's exit checklist, at a fixed price from your photos: {price:b2} for a typical 2-bed. We book the lift and loading bay, send a photo report the same day, and return {reclean} if anything we cleaned is flagged. Quotes come back within {replyTime}.</p>`,
+    intro: `<p>Bond cleaning in Newstead is mostly big glass and big balconies. We clean riverside apartment towers and townhouses across Newstead 4006 to the agent's exit checklist, at a clear quote from your photos: {price:b2} for a typical 2-bed. We book the lift and loading bay, send a photo report the same day, and return {reclean} if anything we cleaned is flagged. Quotes come back within {replyTime}.</p>`,
     local: {
       h2: 'Newstead towers: glass, balconies and strict move-out hours',
       paras: [
@@ -184,7 +184,7 @@ export const inner: AreaContent[] = [
       { id: 'ns5', q: "I'm already in Melbourne. Can you still do it?", a: 'Yes. We arrange access with your agent or concierge and email the photos and invoice.' },
     ],
     nearbyIntro: 'Nearby suburbs we clean:',
-    cta: { h2: 'Moving out of a Newstead apartment?', p: 'Get a fixed price and we organise the lift booking for you.' },
+    cta: { h2: 'Moving out of a Newstead apartment?', p: 'Get a clear quote and we organise the lift booking for you.' },
     realJob: null,
   },
   {
@@ -230,14 +230,14 @@ export const inner: AreaContent[] = [
       { id: 'bh5', q: "I'm on shift on the day. Is that OK?", a: "Yes. Leave the keys with the agent or in a lockbox and we'll email the report when we're done." },
     ],
     nearbyIntro: 'Bowen Hills neighbours we also clean:',
-    cta: { h2: 'Finishing a lease in Bowen Hills?', p: 'Get a fixed price that fits around your roster.' },
+    cta: { h2: 'Finishing a lease in Bowen Hills?', p: 'Get a clear quote that fits around your roster.' },
     realJob: null,
   },
   {
     slug: 'windsor',
     tier: 2,
     persona: 'Queenslander renters and families',
-    intro: `<p>Bond cleaning in Windsor covers Queenslanders, workers' cottages and small unit blocks from Lutwyche Road to Breakfast Creek. We clean them across Windsor 4030 to the agent's exit checklist, at a fixed price from your photos: {price:b2} for a 2-bed unit, {price:b3} for a 3-bed house. You hear back within {replyTime}, get a photo report on the day, and we return {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Windsor covers Queenslanders, workers' cottages and small unit blocks from Lutwyche Road to Breakfast Creek. We clean them across Windsor 4030 to the agent's exit checklist, at a clear quote from your photos: {price:b2} for a 2-bed unit, {price:b3} for a 3-bed house. You hear back within {replyTime}, get a photo report on the day, and we return {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Windsor homes: high ceilings and under-house laundries',
       paras: [
@@ -247,7 +247,7 @@ export const inner: AreaContent[] = [
     },
     access: {
       h3: 'Stairs and under-house areas',
-      html: '<p>Highset Queenslanders often have stairs and under-house storage. Tell us if the under-house area or laundry downstairs is part of your lease, so it\'s in your fixed price. Most Windsor streets have easy kerbside parking; near the station it\'s tighter on weekdays. End of lease cleaning in Windsor highsets includes the front stairs, so we bring a stair tool.</p>',
+      html: '<p>Highset Queenslanders often have stairs and under-house storage. Tell us if the under-house area or laundry downstairs is part of your lease, so it\'s in your clear quote. Most Windsor streets have easy kerbside parking; near the station it\'s tighter on weekdays. End of lease cleaning in Windsor highsets includes the front stairs, so we bring a stair tool.</p>',
     },
     checks: {
       h3: 'What Windsor agents look at',
@@ -269,21 +269,21 @@ export const inner: AreaContent[] = [
       { slug: 'window-cleaning-brisbane', anchor: 'window and louvre cleaning', why: 'louvres and sash windows' },
     ],
     faqs: [
-      { id: 'wd1', q: 'Is the under-house laundry part of the bond clean?', a: "If it's in your lease, yes. Tell us so it's in your fixed price." },
+      { id: 'wd1', q: 'Is the under-house laundry part of the bond clean?', a: "If it's in your lease, yes. Tell us so it's in your clear quote." },
       { id: 'wd2', q: 'Do you clean high ceiling fans?', a: 'Yes, every blade, with the right ladders.' },
       { id: 'wd3', q: 'What will a Windsor Queenslander bond clean cost?', a: 'From {price:b3} for 3 bedrooms and 2 bathrooms. The downstairs areas are added as lines on your quote, so nothing is guessed.' },
       { id: 'wd4', q: 'Can you clean in Windsor next week?', a: 'Usually, yes. We are in the area most days; end-of-month dates are the first to go.' },
       { id: 'wd5', q: 'Can the agent let you in?', a: 'Yes. Many Windsor agents hold the keys after handover; we arrange access directly with them.' },
     ],
     nearbyIntro: 'Around Windsor, we also clean:',
-    cta: { h2: 'Moving out of a Windsor rental?', p: "Tell us what's downstairs and get a fixed price for the whole house." },
+    cta: { h2: 'Moving out of a Windsor rental?', p: "Tell us what's downstairs and get a clear quote for the whole house." },
     realJob: null,
   },
   {
     slug: 'albion',
     tier: 2,
     persona: 'Unit renters near the station and tenants in older timber homes',
-    intro: `<p>Bond cleaning in Albion usually means a walk-up unit near the station or an older timber house off Sandgate Road. We clean both across Albion 4010 to the agent's exit checklist, at a fixed price set from your photos, starting at {price:b1} for a 1-bed unit. You get the price within {replyTime}, a photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Albion usually means a walk-up unit near the station or an older timber house off Sandgate Road. We clean both across Albion 4010 to the agent's exit checklist, at a clear quote set from your photos, starting at {price:b1} for a 1-bed unit. You get the price within {replyTime}, a photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Albion: older blocks, older bathrooms',
       paras: [

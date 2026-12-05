@@ -11,7 +11,7 @@ export const coreA: ServiceContent[] = [
     short: 'The full clean to the exit condition report',
     icon: 'home',
     intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We follow the exit condition report the agent will use, clean every item on it, and come back free {reclean} if the agent flags anything.</p>
-<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a fixed price from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>
+<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. Most Brisbane end of lease cleans cost between about $250 and $600 before carpets. Ours is a clear quote from {price:b1}, sent in writing within {replyTime} of your photos, with a room-by-room photo report the same day.</p>
 <p>Prefer to DIY first? Use our room-by-room <a href="/blog/bond-cleaning-checklist-qld/">bond cleaning checklist for QLD</a>, including Form 14a and bond refund steps, or <a href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf" download>download the PDF checklist</a>.</p>`,
     heroPhoto: 'bathroom',
     photos: ['bathroom', 'kitchenSink', 'oven'],
@@ -24,7 +24,7 @@ export const coreA: ServiceContent[] = [
       ],
       paras: [
         "You can pay for an end of lease clean and still lose part of your bond. It usually comes down to the small things nobody photographed: a greasy rangehood filter, dust along the skirting, grime packed into the sliding door track. When there's no record of how the place was left, it's your word against the agent's.",
-        "The other trap is price. A quote that looks cheap on the phone grows on the day once the cleaner \"finds\" the walls or the oven. We fix both problems the same way: a fixed price from your photos before we arrive, and a dated photo of every room when we leave.",
+        "The other trap is price. A quote that looks cheap on the phone grows on the day once the cleaner \"finds\" the walls or the oven. We fix both problems the same way: a clear quote from your photos before we arrive, and a dated photo of every room when we leave.",
       ],
     },
     included: {
@@ -92,7 +92,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       ...pick('D24', 'B15'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'Get your bond back without the stress.', p: 'Send a few photos and we\'ll text back a fixed price for your end of lease clean within {replyTime}.' },
+    cta: { h2: 'Get your bond back without the stress.', p: 'Send a few photos and we\'ll text back a clear quote for your end of lease clean within {replyTime}.' },
     areasIntro: 'We do end of lease cleans in every one of these 20 suburbs each week. Pick yours to see the local notes.',
   },
 
@@ -104,7 +104,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'What your agent calls the move-out clean',
     icon: 'key',
     intro: `<p>Vacate cleaning, exit cleaning and bond cleaning all mean the clean you book when you leave a rental. Whatever your agent calls it, the standard is the same: the property must match the entry report, less fair wear and tear. That is the standard we clean to.</p>
-<p>Our exit cleaning in Brisbane is for tenants whose property manager has sent a "vacate clean" checklist, and for agents who need a reliable exit clean between tenants. Expect a fixed price from {price:b1} for a 1-bed, confirmed in writing within {replyTime}, and a photo report on the day.</p>`,
+<p>Our exit cleaning in Brisbane is for tenants whose property manager has sent a "vacate clean" checklist, and for agents who need a reliable exit clean between tenants. Expect a clear quote from {price:b1} for a 1-bed, confirmed in writing within {replyTime}, and a photo report on the day.</p>`,
     heroPhoto: 'ensuite',
     photos: ['ensuite', 'bathtub'],
     problem: {
@@ -143,7 +143,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         eyebrow: 'Your rights in QLD',
         h2: "You choose your own vacate cleaners",
         html: `<p>A landlord or agent in Queensland can't require you to use a particular carpet cleaning or pest control company, or charge you a set fee for one (${rta(RTA_CARPET, 'RTA: carpet cleaning and pest control')}). For general cleaning, the ${rta(RTA_CLEAN, 'RTA cleaning guide')} is clear that you can do it yourself or hire someone.</p>
-<p>So you're free to compare vacate cleaners on what matters: a fixed price, a guarantee that lasts past the inspection, and proof of the work. If your agent does recommend someone, that's fine too. Just remember you still answer to the entry condition report, whoever cleans.</p>`,
+<p>So you're free to compare vacate cleaners on what matters: a clear quote, a guarantee that lasts past the inspection, and proof of the work. If your agent does recommend someone, that's fine too. Just remember you still answer to the entry condition report, whoever cleans.</p>`,
       },
       {
         id: 'packages',
@@ -163,7 +163,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       { id: 'vac2', q: 'My agent said I must use their cleaner. Is that right?', a: "No. In Queensland a landlord or agent can't make you use a particular cleaning, carpet or pest company. You can choose your own." },
       { id: 'vac3', q: 'Is an exit clean different from a regular clean?', a: 'Yes. It covers inside cupboards, ovens, rangehoods, tracks, skirting, fans and walls: the things a weekly clean skips and an inspection checks.' },
       { id: 'vac4', q: 'How soon before the inspection should I book?', a: 'Ideally the day before or the morning of handover, after the removalists have gone.' },
-      { id: 'vac5', q: 'Do you clean garages and outdoor areas?', a: "Yes, as add-ons. Tell us when you book so they're in your fixed price." },
+      { id: 'vac5', q: 'Do you clean garages and outdoor areas?', a: "Yes, as add-ons. Tell us when you book so they're in your clear quote." },
       ...pick('C21', 'D25'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
@@ -178,8 +178,8 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     tier: 2,
     short: 'Timed between the removalists and the inspection',
     icon: 'truck',
-    intro: `<p>Moving out is a week of boxes, utilities and keys. The clean is the one part that decides whether you get your bond back. Book a fixed-price move out clean timed for after the removalists leave and before your final inspection, and we handle the rest.</p>
-<p>Our move out cleaning in Brisbane suits families and renters on the Northside who need it done in a single, well-timed day. A fixed price from {price:b1}, a reply within {replyTime}, and photos in your inbox before the inspection.</p>`,
+    intro: `<p>Moving out is a week of boxes, utilities and keys. The clean is the one part that decides whether you get your bond back. Book a move out clean quoted from your photos timed for after the removalists leave and before your final inspection, and we handle the rest.</p>
+<p>Our move out cleaning in Brisbane suits families and renters on the Northside who need it done in a single, well-timed day. A clear quote from {price:b1}, a reply within {replyTime}, and photos in your inbox before the inspection.</p>`,
     heroPhoto: 'laundry',
     photos: ['laundry', 'toilet'],
     problem: {
@@ -237,7 +237,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       ...pick('F12', 'E30'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'One less thing in moving week.', p: 'Book the clean with your removalist and get a fixed price in writing today.' },
+    cta: { h2: 'One less thing in moving week.', p: 'Book the clean with your removalist and get a clear quote from your photos today.' },
     areasIntro: 'Moving out of one of these suburbs? We clean all 20 every week.',
   },
 
@@ -249,7 +249,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'Start the lease clean, with dated proof',
     icon: 'calendar',
     intro: `<p>Moving into a rental that wasn't cleaned properly? A move-in clean gets the place to the standard you'll be expected to leave it in, and our dated photo report doubles as evidence for your entry condition report.</p>
-<p>We do move in cleaning in Brisbane for new tenants, buyers and investors on the Northside, usually on the day you get the keys. A fixed price, often a little under a bond clean, quoted from photos within {replyTime}, from {price:b1} for a 1-bed.</p>`,
+<p>We do move in cleaning in Brisbane for new tenants, buyers and investors on the Northside, usually on the day you get the keys. A clear quote, often a little under a bond clean, quoted from photos within {replyTime}, from {price:b1} for a 1-bed.</p>`,
     heroPhoto: 'cupboard',
     photos: ['cupboard', 'showerScreen'],
     problem: {
@@ -292,13 +292,13 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     faqs: [
       { id: 'mi1', q: 'Should I clean before I move into a rental?', a: "If it wasn't left clean, yes, and note it on your entry condition report with photos so you're not charged for it later." },
       { id: 'mi2', q: 'Can your photos help with my entry condition report?', a: 'Yes. Our dated photo report shows the condition after cleaning, which is useful evidence alongside your own report.' },
-      { id: 'mi3', q: 'Is a move-in clean cheaper than a bond clean?', a: 'Often a little, because the property is usually in better condition. You get a fixed price from photos.' },
+      { id: 'mi3', q: 'Is a move-in clean cheaper than a bond clean?', a: 'Often a little, because the property is usually in better condition. You get a clear quote from photos.' },
       { id: 'mi4', q: 'Do you clean inside cupboards before I unpack?', a: 'Yes, inside every cupboard, drawer and wardrobe.' },
       { id: 'mi5', q: 'Can you clean the day I get the keys?', a: 'Usually yes. Book early, as start-of-month dates fill fast.' },
       ...pick('E33'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'Start your new lease clean.', p: 'Tell us the key date and we\'ll lock in your move-in clean with a fixed price.' },
+    cta: { h2: 'Start your new lease clean.', p: 'Tell us the key date and we\'ll lock in your move-in clean with a clear quote.' },
     areasIntro: 'Moving into one of these suburbs? We do move-in cleans across all 20.',
   },
 
@@ -318,7 +318,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       quotes: ['"The hourly rate seemed fine until it took eleven hours."', '"Nobody touched the garage or the patio, and both were on the agent\'s list."'],
       paras: [
         "A house bond clean is where hourly pricing hurts. More rooms means more hours, and the bill keeps climbing while you watch. Big houses also have the jobs people forget: high fans, louvres, the garage floor, the patio, the downstairs laundry.",
-        "We quote houses as a fixed price by bedrooms and bathrooms and list the outdoor areas on your quote, so the garage and patio are either in the price or clearly not booked.",
+        "We quote houses as a clear quote by bedrooms and bathrooms and list the outdoor areas on your quote, so the garage and patio are either in the price or clearly not booked.",
       ],
     },
     included: {
@@ -343,7 +343,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'lowset-highset',
         eyebrow: 'Lowset and highset',
         h2: 'Lowset, highset and what is under the house',
-        html: "<p>A lowset brick home in Aspley or Bracken Ridge is all on one level, usually with a garage and a patio out the back. A highset in Wavell Heights or Kedron often has a downstairs laundry, a rumpus room or under-house storage. If those areas are part of your lease, they're part of the inspection. Tell us what's downstairs when you book and it goes into your fixed price.</p>",
+        html: "<p>A lowset brick home in Aspley or Bracken Ridge is all on one level, usually with a garage and a patio out the back. A highset in Wavell Heights or Kedron often has a downstairs laundry, a rumpus room or under-house storage. If those areas are part of your lease, they're part of the inspection. Tell us what's downstairs when you book and it goes into your clear quote.</p>",
       },
       {
         id: 'house-prices',
@@ -365,15 +365,15 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       html: '<p>3 bed, 2 bath: {price:b3}. 4 bed, 2 bath: {price:b4}. 5 bed or more: quoted from photos. Carpets are {carpet}. Garages and patios are priced on your quote so nothing is a surprise.</p>',
     },
     faqs: [
-      { id: 'hb1', q: 'How much is a bond clean for a 3 or 4 bedroom house?', a: "A fixed price based on bedrooms, bathrooms and condition: {price:b3} for 3 bed, {price:b4} for 4 bed. Never hourly, so big houses don't creep up." },
+      { id: 'hb1', q: 'How much is a bond clean for a 3 or 4 bedroom house?', a: "A clear quote based on bedrooms, bathrooms and condition: {price:b3} for 3 bed, {price:b4} for 4 bed. Never hourly, so big houses don't creep up." },
       { id: 'hb2', q: 'Do you clean Queenslanders?', a: 'Yes. Timber floors, VJ walls, louvres, verandahs and high fans are normal for us.' },
-      { id: 'hb3', q: 'Is the garage included?', a: "Garages are an add-on. Include it when you book so it's in your fixed price." },
+      { id: 'hb3', q: 'Is the garage included?', a: "Garages are an add-on. Include it when you book so it's in your clear quote." },
       { id: 'hb4', q: 'Do you clean louvre windows?', a: 'Yes, each louvre blade and the tracks, inside and out where safely reachable.' },
       { id: 'hb5', q: 'How long does a house bond clean take?', a: 'A 3-bed house usually takes a team of two most of a day.' },
       ...pick('D23'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'A fixed price for the whole house.', p: 'Send photos of the kitchen, bathrooms and any outdoor areas, and we\'ll price the lot.' },
+    cta: { h2: 'A clear quote for the whole house.', p: 'Send photos of the kitchen, bathrooms and any outdoor areas, and we\'ll price the lot.' },
     areasIntro: 'From Queenslanders in the inner north to family homes in North Lakes, we clean houses in all 20 suburbs.',
   },
 
@@ -385,7 +385,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'Lift bookings, balconies and glass handled',
     icon: 'building',
     intro: `<p>Apartment bond cleans live or die on details: balcony glass, sliding door tracks, the rangehood filter and the lift booking. We book the loading dock and service lift with your building manager, then clean to the agent's checklist.</p>
-<p>Our apartment end of lease cleaning in Brisbane covers studios, 1-beds and 2-beds in the CBD, Fortitude Valley, Newstead, Hamilton and Bowen Hills. Fixed prices start at {price:b1} for a studio, quoted within {replyTime}, and most units are finished in half a day.</p>`,
+<p>Our apartment end of lease cleaning in Brisbane covers studios, 1-beds and 2-beds in the CBD, Fortitude Valley, Newstead, Hamilton and Bowen Hills. Clear quotes start at {price:b1} for a studio, quoted within {replyTime}, and most units are finished in half a day.</p>`,
     heroPhoto: 'aptBathroom',
     photos: ['aptBathroom', 'aptShower', 'aptLaundry'],
     problem: {
@@ -424,7 +424,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
       {
         id: 'apartment-prices',
         eyebrow: 'Unit prices',
-        h2: 'Studio, 1-bed and 2-bed fixed prices',
+        h2: 'Studio, 1-bed and 2-bed clear quotes',
         html: '<p>Our studio bond clean in Brisbane and 1 and 2-bed unit prices are fixed. Balconies are included as a sweep and glass clean; large wraparound balconies are priced on your quote.</p>',
         component: 'apartmentTable',
         bg: 'bg',

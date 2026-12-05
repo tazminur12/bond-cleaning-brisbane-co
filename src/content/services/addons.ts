@@ -11,7 +11,7 @@ export const addons: ServiceContent[] = [
     short: 'Bond clean, carpets and flea treatment in one',
     icon: 'paw',
     intro: `<p>Had a dog or cat in the rental? Your lease may require a professional carpet clean and flea treatment at the end. We bundle the bond clean, carpet steam clean and pet hair removal, and arrange flea treatment through {pestPartner}, so you get one booking and every receipt the agent asks for.</p>
-<p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. The full bundle is a fixed price from {price:packagePet} for a 2-bed, quoted within {replyTime}.</p>`,
+<p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. The full bundle is a clear quote from {price:packagePet} for a 2-bed, quoted within {replyTime}.</p>`,
     heroPhoto: 'bedroomCarpet',
     heroAlt: 'Pet owner bond cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['bedroomCarpet', 'carpetStain'],
@@ -128,7 +128,7 @@ export const addons: ServiceContent[] = [
       ...pick('F10'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'The first thing they open, done right.', p: 'Send a photo of the oven for a fixed price.' },
+    cta: { h2: 'The first thing they open, done right.', p: 'Send a photo of the oven for a clear quote.' },
     areasIntro: 'Oven and rangehood cleaning in all 20 suburbs, on its own or with your bond clean.',
   },
 
@@ -190,7 +190,7 @@ export const addons: ServiceContent[] = [
       ...pick('F7'),
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
-    cta: { h2: 'Tracks, sills and glass: off the list.', p: 'Get a fixed price for your bond clean, windows included.' },
+    cta: { h2: 'Tracks, sills and glass: off the list.', p: 'Get a clear quote for your bond clean, windows included.' },
     areasIntro: 'Window and track cleaning in every suburb we clean.',
   },
 

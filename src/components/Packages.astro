@@ -4,7 +4,7 @@ import { flags } from '../config/site';
 import { t, hasPrices, price } from '../lib/tpl';
 const priced = hasPrices();
 const pk = [
-  { h: 'Bond clean', from: priced ? price('b2') : 'Free quote', who: 'Units and houses without pets.', items: ['Every room to the agent\'s checklist', 'Oven, rangehood, tracks, fans, skirting', 'Room-by-room photo report and tax invoice', 'Bond Back Guarantee'] },
+  { h: 'Bond clean', from: priced ? price('b2') : 'Free quote', who: 'Units and houses without pets.', items: ['Every room to the agent\'s checklist', 'Oven, rangehood, tracks, fans, skirting', 'Room-by-room photo report and tax invoice', 'Free re-clean if your agent flags anything'] },
   { h: 'Bond + carpet', from: priced ? price('packageCarpet') : 'Free quote', who: 'Carpets cleaned at move-in, or a clause in your lease.', feature: true, items: ['Everything in the bond clean', flags.freeCarpet ? t('Carpet steam clean {carpet}') : 'Carpet steam clean, hot water extraction', 'Spot stain treatment', 'Carpet receipt for your agent'] },
   { h: 'Bond + carpet + flea', from: priced ? price('packagePet') : 'Free quote', who: 'Dogs or cats in the lease.', items: ['Everything in bond + carpet', 'Pet hair from vents and skirting', 'Flea treatment by a licensed partner', 'Treatment certificate in your report'] },
 ];

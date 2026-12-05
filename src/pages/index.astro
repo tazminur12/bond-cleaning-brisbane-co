@@ -260,7 +260,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="quote-offer">
         <p class="section-label">Free quote</p>
         <h2 id="price-h2">Get your free bond cleaning quote</h2>
-        <p class="lead mb-0">Every property is different, so we price each clean on your home and what you need. Tell us a few details and we'll send you a fixed quote, with no hidden fees.</p>
+        <p class="lead mb-0" set:html={t('{pricing}')} />
         <p class="quote-offer__ask muted">What we'll ask: property type · bedrooms and bathrooms · suburb · moving-out date · any extras (blinds, walls, balcony, garage)</p>
         <p class="hero-offer hero-offer--inline" set:html={t('<span aria-hidden="true">✓</span> Complimentary carpet steam cleaning with every bond clean')} />
         <div class="btn-row btn-row--stack quote-offer__actions">

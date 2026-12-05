@@ -195,7 +195,7 @@ export const carpet: ServiceContent[] = [
       ...pick('A4'),
     ],
     related: ['pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'end-of-lease-cleaning-brisbane'],
-    cta: { h2: 'Get rid of the smell, not just the mark.', p: 'Send photos of the affected areas for a fixed price.' },
+    cta: { h2: 'Get rid of the smell, not just the mark.', p: 'Send photos of the affected areas for a clear quote.' },
     areasIntro: 'Pet odour treatment for rentals across all 20 suburbs.',
   },
 
@@ -320,7 +320,7 @@ export const carpet: ServiceContent[] = [
       { id: 'up5', q: 'Do you clean furnished rental furniture for the bond?', a: 'Yes, as part of a furnished property clean or on its own.' },
     ],
     related: ['furnished-property-bond-cleaning-brisbane', 'mattress-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
-    cta: { h2: 'Sofa clean before the move.', p: 'Send a photo and the care tag for a fixed price.' },
+    cta: { h2: 'Sofa clean before the move.', p: 'Send a photo and the care tag for a clear quote.' },
     areasIntro: 'On-site upholstery cleaning across these 20 suburbs.',
   },
 ];

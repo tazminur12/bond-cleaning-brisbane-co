@@ -279,7 +279,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
     const base = key ? guide.prices[key] : null;
     if (typeof base !== 'number') return;
     const hi = Math.round((base * (1 + guide.spread)) / 10) * 10;
-    guideText.textContent = `Bond cleans like yours usually cost $${base}–$${hi}. We'll confirm your fixed price in writing.`;
+    guideText.textContent = `Bond cleans like yours usually cost $${base}–$${hi}. We'll confirm your quote from the photos, and nothing is added without your OK.`;
   };
 
   const validateStep1 = () => {

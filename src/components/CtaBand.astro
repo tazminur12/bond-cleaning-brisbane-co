@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { business } from '../config/site';
 import { telHref, waHref, t } from '../lib/tpl';
 interface Props { h2?: string; p?: string; quoteHref?: string }
-const { h2 = 'Moving out? Get your bond back without the stress.', p = 'Fixed price from your photos, a room-by-room photo report the same day, and a free re-clean if your agent flags anything we cleaned.', quoteHref = '/contact/#quote' } = Astro.props;
+const { h2 = 'Moving out? Get your bond back without the stress.', p = '{pricing} Same-day photo report, and a free re-clean if your agent flags anything.', quoteHref = '/contact/#quote' } = Astro.props;
 ---
 <section class="cta-band on-navy" aria-labelledby="cta-h2">
   <div class="container">

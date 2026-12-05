@@ -13,9 +13,9 @@ import { contactPage } from '../lib/schema';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/' }];
 const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${business.phone}`;
 ---
-<BaseLayout title="Contact & Free Quote | Bond Cleaning Brisbane Co." description="Get a fixed-price bond cleaning quote in Brisbane. Four taps, then your details, and we text your price during business hours. Phone, WhatsApp or email." crumbs={crumbs} schema={[contactPage()]} bodyClass="page-core">
-  <PageHero eyebrow="Fixed price in writing" h1="Get a Fixed-Price Bond Cleaning Quote">
-    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text a fixed price within {replyTime} during business hours. Looking for a bond cleaner near you? If you\'re on the Northside or in the inner north, we\'re local.')} />
+<BaseLayout title="Contact & Free Quote | Bond Cleaning Brisbane Co." description="Get a bond cleaning quote in Brisbane from your photos. Four taps, then your details, and we text your price during business hours. Phone, WhatsApp or email." crumbs={crumbs} schema={[contactPage()]} bodyClass="page-core">
+  <PageHero eyebrow="Clear quote from your photos" h1="Get Your Free Bond Cleaning Quote">
+    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text your quote within {replyTime} during business hours. {pricing} Looking for a bond cleaner near you? If you\'re on the Northside or in the inner north, we\'re local.')} />
     <ul class="contact-channels">
       <li><Icon name="phone" /><a href={telHref()} data-track="call_click" data-track-location="contact">{business.phone}</a></li>
       <li><Icon name="whatsapp" /><a href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact">{waChannelLabel}</a></li>
@@ -44,7 +44,7 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
           </div>
           <ol class="walk">
             <li class="reveal" style="--i:0"><h3>Instant confirmation</h3><p>You see a confirmation page straight away, with our number in case it's urgent.</p></li>
-            <li class="reveal" style="--i:1"><h3 set:html={t('A fixed price within {replyTime}')} /><p>During business hours, by text or your chosen channel. If we need one more photo, we'll ask.</p></li>
+            <li class="reveal" style="--i:1"><h3 set:html={t('A clear quote within {replyTime}')} /><p>During business hours, by text or your chosen channel. If we need one more photo, we'll ask. Nothing is added without your OK.</p></li>
             <li class="reveal" style="--i:0"><h3>One named coordinator</h3><p>The same person books your date, answers questions and handles the re-clean if the agent sends a list.</p></li>
             <li class="reveal" style="--i:1"><h3>Written confirmation</h3><p>Your date, arrival window, price and what's included, in writing. Nothing to chase.</p></li>
           </ol>

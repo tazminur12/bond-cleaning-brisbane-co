@@ -8,6 +8,7 @@ import PromiseChips from '../components/PromiseChips.astro';
 import { serviceGroups } from '../config/site';
 import { servicesInGroup, kwAnchor } from '../lib/data';
 import { serviceContent } from '../content/services/index';
+import { t } from '../lib/tpl';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }];
 const groupH2: Record<string, string> = {
   core: 'Core bond cleaning services in Brisbane',
@@ -20,9 +21,9 @@ const groupP: Record<string, string> = {
   addon: 'The extras that turn up on exit condition reports: ovens, tracks, walls and outdoor areas.',
 };
 ---
-<BaseLayout title="Bond & End of Lease Cleaning Services | Bond Cleaning Brisbane Co." description="Every bond cleaning service we offer in Brisbane: end of lease, vacate and exit, move-out and move-in, houses, apartments, carpets, ovens, windows and add-ons. Fixed prices, photo reports." crumbs={crumbs} bodyClass="page-services">
+<BaseLayout title="Bond & End of Lease Cleaning Services | Bond Cleaning Brisbane Co." description="Every bond cleaning service we offer in Brisbane: end of lease, vacate and exit, move-out and move-in, houses, apartments, carpets, ovens, windows and add-ons. Clear quotes from photos, photo reports." crumbs={crumbs} bodyClass="page-services">
   <PageHero eyebrow="Bond cleans only" h1="Our Bond Cleaning Services">
-    <p class="lead">Our bond cleaning services in Brisbane cover one job done properly: getting your rental back to its entry condition so your bond comes back. A bond clean, end of lease clean, vacate clean and exit clean are all the same thing. Every service below comes with a fixed price, a photo report and the re-clean promise.</p>
+    <p class="lead" set:html={t('Our bond cleaning services in Brisbane cover one job done properly: getting your rental back to its entry condition so your bond comes back. A bond clean, end of lease clean, vacate clean and exit clean are all the same thing. Every service below comes with a clear quote from your photos, a photo report and the re-clean promise. {pricing}')} />
     <PromiseChips />
     <Fragment slot="aside"><img class="page-hero__seal" src="/images/brand/seal.svg" alt="Bond cleaning services Brisbane: the Inspection Ready seal from Bond Cleaning Brisbane Co." width="260" height="260" loading="lazy" decoding="async" /></Fragment>
   </PageHero>

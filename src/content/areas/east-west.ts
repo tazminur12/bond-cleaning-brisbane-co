@@ -6,7 +6,7 @@ export const eastWest: AreaContent[] = [
     slug: 'ascot',
     tier: 2,
     persona: 'Executive and family renters in character homes and boutique apartments',
-    intro: `<p>Bond cleaning in Ascot is priced from photos and fixed in writing, because the homes here vary so much. We clean character homes, executive rentals and boutique apartments across Ascot 4007 to the agent's exit checklist, from {price:b3} for a 3-bed house. You get the quote within {replyTime}, a room-by-room photo report on the day, and a free return {reclean} for anything we cleaned that the agent flags.</p>`,
+    intro: `<p>Bond cleaning in Ascot is priced from photos and quoted from your photos, because the homes here vary so much. We clean character homes, executive rentals and boutique apartments across Ascot 4007 to the agent's exit checklist, from {price:b3} for a 3-bed house. You get the quote within {replyTime}, a room-by-room photo report on the day, and a free return {reclean} for anything we cleaned that the agent flags.</p>`,
     local: {
       h2: 'Ascot rentals: high value, inspected closely',
       paras: [
@@ -25,7 +25,7 @@ export const eastWest: AreaContent[] = [
     },
     extra: {
       h2: 'Premium finishes, careful products',
-      html: '<p>Stone gets stone-safe cleaner, stainless steel is wiped with the grain, and integrated appliances are cleaned inside and around their panels. Timber joinery and fretwork are dusted by hand. Outdoor and pool areas are add-ons, priced on your quote so you know exactly what\'s booked. Our bond cleaners in Ascot spend the extra time these homes need, and the fixed price means that time never costs you more on the day.</p>',
+      html: '<p>Stone gets stone-safe cleaner, stainless steel is wiped with the grain, and integrated appliances are cleaned inside and around their panels. Timber joinery and fretwork are dusted by hand. Outdoor and pool areas are add-ons, priced on your quote so you know exactly what\'s booked. Our bond cleaners in Ascot spend the extra time these homes need, and the clear quote means that time never costs you more on the day.</p>',
     },
     photos: ['ensuite', 'bedroomCarpet'],
     photoIntro: 'Ovens and fans get the most attention in larger homes. Two results from our Brisbane jobs:',
@@ -46,14 +46,14 @@ export const eastWest: AreaContent[] = [
       { id: 'as5', q: 'The owner is attending the inspection. Should I be there for the clean?', a: "There's no need. Your photo report shows every room as we left it, which is useful if the owner has questions." },
     ],
     nearbyIntro: 'Near Ascot we also clean:',
-    cta: { h2: 'Leaving an Ascot rental?', p: 'Send photos of the house and outdoor areas for a fixed price.' },
+    cta: { h2: 'Leaving an Ascot rental?', p: 'Send photos of the house and outdoor areas for a clear quote.' },
     realJob: null,
   },
   {
     slug: 'hamilton',
     tier: 2,
     persona: 'Riverfront apartment renters at Northshore and Portside',
-    intro: `<p>Bond cleaning in Hamilton splits into two kinds of job: riverfront apartments at Northshore and Portside, and older homes up the hill. We clean both across Hamilton 4007 to the agent's exit checklist, with fixed prices from photos ({price:b2} for a 2-bed apartment), quotes within {replyTime}, and a photo report the same day. If anything we cleaned is flagged, we come back {reclean}.</p>`,
+    intro: `<p>Bond cleaning in Hamilton splits into two kinds of job: riverfront apartments at Northshore and Portside, and older homes up the hill. We clean both across Hamilton 4007 to the agent's exit checklist, with clear quotes from photos ({price:b2} for a 2-bed apartment), quotes within {replyTime}, and a photo report the same day. If anything we cleaned is flagged, we come back {reclean}.</p>`,
     local: {
       h2: 'Hamilton: river weather and big windows',
       paras: [
@@ -92,14 +92,14 @@ export const eastWest: AreaContent[] = [
       { id: 'hm5', q: 'Do you need someone home?', a: 'No. Concierge or the agent can let us in, and the photos come to you by email.' },
     ],
     nearbyIntro: 'Next to Hamilton:',
-    cta: { h2: 'Moving out of a Hamilton apartment?', p: 'Get a fixed price, lift booking included.' },
+    cta: { h2: 'Moving out of a Hamilton apartment?', p: 'Get a clear quote, lift booking included.' },
     realJob: null,
   },
   {
     slug: 'nundah',
     tier: 2,
     persona: 'Unit renters near the station and character-home renters',
-    intro: `<p>Bond cleaning in Nundah is a fixed price from your photos, whether you're in a walk-up near the station or a character home on a quieter street. We clean units and houses across Nundah 4012 to the agent's exit checklist, from {price:b1} for a 1-bed unit. Quotes come back within {replyTime}, the photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Nundah is a clear quote from your photos, whether you're in a walk-up near the station or a character home on a quieter street. We clean units and houses across Nundah 4012 to the agent's exit checklist, from {price:b1} for a 1-bed unit. Quotes come back within {replyTime}, the photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Nundah: walk-ups by the station, timber homes behind',
       paras: [
@@ -146,7 +146,7 @@ export const eastWest: AreaContent[] = [
     slug: 'wavell-heights',
     tier: 2,
     persona: 'Families in post-war highsets',
-    intro: `<p>Bond cleaning in Wavell Heights is mostly post-war highsets and family homes on bigger blocks. We clean them across Wavell Heights 4012 to the agent's exit checklist, upstairs and down, at a fixed price set from your photos: {price:b3} for a typical 3-bed. Expect the quote within {replyTime}, photos the same day, and a free return {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Wavell Heights is mostly post-war highsets and family homes on bigger blocks. We clean them across Wavell Heights 4012 to the agent's exit checklist, upstairs and down, at a clear quote set from your photos: {price:b3} for a typical 3-bed. Expect the quote within {replyTime}, photos the same day, and a free return {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Wavell Heights highsets: two levels to inspect',
       paras: [
@@ -185,14 +185,14 @@ export const eastWest: AreaContent[] = [
       { id: 'wh5', q: 'Do we need to be home during the clean?', a: "No. With kids and pets to move, most families leave us the keys. The photo report shows you everything." },
     ],
     nearbyIntro: 'Near Wavell Heights:',
-    cta: { h2: 'Moving out of a Wavell Heights highset?', p: "Tell us what's downstairs and get your fixed price." },
+    cta: { h2: 'Moving out of a Wavell Heights highset?', p: "Tell us what's downstairs and get your clear quote." },
     realJob: null,
   },
   {
     slug: 'stafford',
     tier: 2,
     persona: 'Townhouse renters in new developments',
-    intro: `<p>Bond cleaning in Stafford has changed as new townhouses go up beside the older lowsets. We clean both across Stafford 4053 to the agent's exit checklist, at a fixed price set from your photos: {price:b2b2} for a 2-bed, 2-bath townhouse. You hear back within {replyTime}, get the photo report the same day, and we return {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Stafford has changed as new townhouses go up beside the older lowsets. We clean both across Stafford 4053 to the agent's exit checklist, at a clear quote set from your photos: {price:b2b2} for a 2-bed, 2-bath townhouse. You hear back within {replyTime}, get the photo report the same day, and we return {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Stafford: new townhouses next to older lowsets',
       paras: [
@@ -231,7 +231,7 @@ export const eastWest: AreaContent[] = [
       { id: 'sf5', q: 'Do I need to be there?', a: 'No. Give us the gate code and key arrangement, and we email you when we lock up.' },
     ],
     nearbyIntro: 'Stafford neighbours we clean:',
-    cta: { h2: 'Moving out of a Stafford townhouse?', p: 'Send your gate code with your photos and get a fixed price.' },
+    cta: { h2: 'Moving out of a Stafford townhouse?', p: 'Send your gate code with your photos and get a clear quote.' },
     realJob: null,
   },
   {
@@ -257,7 +257,7 @@ export const eastWest: AreaContent[] = [
     },
     extra: {
       h2: 'Courtyards and garages are part of the clean',
-      html: '<p>We sweep and wash small courtyards, wipe outdoor taps and light fittings, and sweep garages with cobwebs down. These are outdoor add-ons, so tell us when you book and they\'re in your fixed price. For scuffed walls, spot cleaning is included; full <a href="/wall-washing-brisbane/">wall washing</a> is quoted separately from photos. Our bond cleaners in Everton Park quote all of it before the day.</p>',
+      html: '<p>We sweep and wash small courtyards, wipe outdoor taps and light fittings, and sweep garages with cobwebs down. These are outdoor add-ons, so tell us when you book and they\'re in your clear quote. For scuffed walls, spot cleaning is included; full <a href="/wall-washing-brisbane/">wall washing</a> is quoted separately from photos. Our bond cleaners in Everton Park quote all of it before the day.</p>',
     },
     photos: ['ensuite', 'carpetStain'],
     photoIntro: 'Laundries and carpets feature in most Everton Park townhouses. Results from our Brisbane jobs:',
@@ -278,14 +278,14 @@ export const eastWest: AreaContent[] = [
       { id: 'ep5', q: 'Can you collect the keys from the agent?', a: 'Yes, by arrangement with the agent. You do not need to be there.' },
     ],
     nearbyIntro: 'Near Everton Park:',
-    cta: { h2: 'Leaving an Everton Park townhouse?', p: 'Get a fixed price that includes the courtyard and garage.' },
+    cta: { h2: 'Leaving an Everton Park townhouse?', p: 'Get a clear quote that includes the courtyard and garage.' },
     realJob: null,
   },
   {
     slug: 'mitchelton',
     tier: 2,
     persona: 'Families in homes and renters in units near the station',
-    intro: `<p>Bond cleaning in Mitchelton covers older family homes and newer units near Brookside and the station. We clean them across Mitchelton 4053 to the agent's exit checklist, at a fixed price from your photos: {price:b1} for a 1-bed unit, {price:b3} for a 3-bed house. Quotes come back within {replyTime}, the photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Mitchelton covers older family homes and newer units near Brookside and the station. We clean them across Mitchelton 4053 to the agent's exit checklist, at a clear quote from your photos: {price:b1} for a 1-bed unit, {price:b3} for a 3-bed house. Quotes come back within {replyTime}, the photo report on the day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Mitchelton: Brookside, the station and family homes',
       paras: [
@@ -324,7 +324,7 @@ export const eastWest: AreaContent[] = [
       { id: 'mt5', q: 'Can you work with a lockbox?', a: 'Yes. Give us the code and we will email the photos and invoice once we have locked up.' },
     ],
     nearbyIntro: 'On the same north-west run:',
-    cta: { h2: 'Moving out of a Mitchelton home?', p: 'Get a fixed price for the whole house in under a minute.' },
+    cta: { h2: 'Moving out of a Mitchelton home?', p: 'Get a clear quote for the whole house in under a minute.' },
     realJob: null,
   },
 ];

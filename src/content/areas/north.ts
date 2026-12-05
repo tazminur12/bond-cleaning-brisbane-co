@@ -6,7 +6,7 @@ export const north: AreaContent[] = [
     slug: 'kedron',
     tier: 2,
     persona: 'Families and townhouse renters',
-    intro: `<p>Bond cleaning in Kedron costs a fixed price based on bedrooms, bathrooms and condition, quoted from your photos before we arrive. We clean post-war family homes and townhouses across Kedron 4031 to the agent's exit checklist, from {price:b2b2} for a 2-bed townhouse. The quote comes within {replyTime}, the room-by-room photo report the same day, and if your property manager flags anything we cleaned, we come back {reclean}.</p>`,
+    intro: `<p>Bond cleaning in Kedron costs a clear quote based on bedrooms, bathrooms and condition, quoted from your photos before we arrive. We clean post-war family homes and townhouses across Kedron 4031 to the agent's exit checklist, from {price:b2b2} for a 2-bed townhouse. The quote comes within {replyTime}, the room-by-room photo report the same day, and if your property manager flags anything we cleaned, we come back {reclean}.</p>`,
     local: {
       h2: 'Renting in Kedron: Gympie Road, the brook and the busway',
       paras: [
@@ -45,14 +45,14 @@ export const north: AreaContent[] = [
       { id: 'kd5', q: 'Do I need to be home?', a: 'No. Leave keys or a lockbox code; we send the photo report and invoice when we finish.' },
     ],
     nearbyIntro: 'Kedron neighbours we also clean:',
-    cta: { h2: 'Moving out of a Kedron rental? Get a fixed price in 60 seconds.', p: 'Photos of the kitchen, bathrooms and patio are all we need.' },
+    cta: { h2: 'Moving out of a Kedron rental? Get a clear quote in 60 seconds.', p: 'Photos of the kitchen, bathrooms and patio are all we need.' },
     realJob: null,
   },
   {
     slug: 'chermside',
     tier: 2,
     persona: 'Unit and townhouse renters, including Prince Charles Hospital staff',
-    intro: `<p>Bond cleaning in Chermside moves fast because the rental market does. We clean units, townhouses and lowset homes across Chermside 4032 to the agent's exit checklist at a fixed price from your photos, from {price:b1} for a 1-bed unit. You get the price within {replyTime}, a photo report on the day, and a free return visit {reclean} for anything we cleaned that the agent flags.</p>`,
+    intro: `<p>Bond cleaning in Chermside moves fast because the rental market does. We clean units, townhouses and lowset homes across Chermside 4032 to the agent's exit checklist at a clear quote from your photos, from {price:b1} for a 1-bed unit. You get the price within {replyTime}, a photo report on the day, and a free return visit {reclean} for anything we cleaned that the agent flags.</p>`,
     local: {
       h2: 'Chermside: Westfield, the hospital and quick turnovers',
       paras: [
@@ -91,14 +91,14 @@ export const north: AreaContent[] = [
       { id: 'ch5', q: 'Can the property manager let you in?', a: 'Yes. Many Chermside agents hold the keys after handover, and we arrange access directly.' },
     ],
     nearbyIntro: 'Around Chermside:',
-    cta: { h2: 'Leaving a Chermside unit or townhouse?', p: 'Lock in your end-of-month date with a fixed price today.' },
+    cta: { h2: 'Leaving a Chermside unit or townhouse?', p: 'Lock in your end-of-month date with a clear quote today.' },
     realJob: null,
   },
   {
     slug: 'aspley',
     tier: 2,
     persona: 'Families in brick lowsets and townhouses',
-    intro: `<p>Bond cleaning in Aspley is mostly 3 and 4-bed brick lowsets and family townhouses off Gympie Road. We clean them across Aspley 4034 to the agent's exit checklist at a fixed price from your photos: {price:b3} for a 3-bed house, {price:b4} for a 4-bed. Your quote arrives within {replyTime}, the photo report on the day, and if anything we cleaned is flagged, we return {reclean}.</p>`,
+    intro: `<p>Bond cleaning in Aspley is mostly 3 and 4-bed brick lowsets and family townhouses off Gympie Road. We clean them across Aspley 4034 to the agent's exit checklist at a clear quote from your photos: {price:b3} for a 3-bed house, {price:b4} for a 4-bed. Your quote arrives within {replyTime}, the photo report on the day, and if anything we cleaned is flagged, we return {reclean}.</p>`,
     local: {
       h2: 'Aspley homes: big kitchens, garages and patios',
       paras: [
@@ -145,7 +145,7 @@ export const north: AreaContent[] = [
     slug: 'carseldine',
     tier: 2,
     persona: 'Families in newer estate homes',
-    intro: `<p>Bond cleaning in Carseldine usually means a modern family home on one of the newer estates. We clean them across Carseldine 4034 to the agent's exit checklist, with a fixed price from your photos ({price:b4} for a 4-bed, 2-bath home), a quote within {replyTime}, and a photo report on the day. If the agent flags anything we cleaned, we come back {reclean}.</p>`,
+    intro: `<p>Bond cleaning in Carseldine usually means a modern family home on one of the newer estates. We clean them across Carseldine 4034 to the agent's exit checklist, with a clear quote from your photos ({price:b4} for a 4-bed, 2-bath home), a quote within {replyTime}, and a photo report on the day. If the agent flags anything we cleaned, we come back {reclean}.</p>`,
     local: {
       h2: 'Carseldine estates: modern homes, more bathrooms',
       paras: [
@@ -178,7 +178,7 @@ export const north: AreaContent[] = [
     ],
     faqs: [
       { id: 'cd1', q: 'Do you clean ducted air-con vents?', a: 'Yes, vents and returns are dusted and wiped.' },
-      { id: 'cd2', q: 'Is a 2-bathroom home priced higher?', a: "Yes, bathrooms are part of the fixed price. It's all quoted up front." },
+      { id: 'cd2', q: 'Is a 2-bathroom home priced higher?', a: "Yes, bathrooms are part of the clear quote. It's all quoted up front." },
       { id: 'cd3', q: 'How much is a 4-bed bond clean in Carseldine?', a: '{price:b4} for four bedrooms and two bathrooms; a third bathroom adds {price:extraBathroom}.' },
       { id: 'cd4', q: 'How far ahead should we book?', a: 'A week is usually plenty. End-of-month and school-holiday weeks fill first.' },
       { id: 'cd5', q: 'Can we leave before you start?', a: "Yes. Most Carseldine families hand us a lockbox code and we email the report." },
@@ -191,7 +191,7 @@ export const north: AreaContent[] = [
     slug: 'bracken-ridge',
     tier: 2,
     persona: 'Families and pet owners in 3 and 4-bed homes',
-    intro: `<p>Bond cleaning in Bracken Ridge is family-home work: big living areas, garages, patios and, often, a dog. We clean family homes and townhouses across Bracken Ridge 4017 to the agent's exit checklist at a fixed price from your photos, starting at {price:b3} for a 3-bed house. The quote comes within {replyTime}, the photo report on the day, and a free return {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in Bracken Ridge is family-home work: big living areas, garages, patios and, often, a dog. We clean family homes and townhouses across Bracken Ridge 4017 to the agent's exit checklist at a clear quote from your photos, starting at {price:b3} for a 3-bed house. The quote comes within {replyTime}, the photo report on the day, and a free return {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'Bracken Ridge: family homes off the Gateway',
       paras: [
@@ -230,14 +230,14 @@ export const north: AreaContent[] = [
       { id: 'br5', q: 'We are moving the pets out first. Do we need to be there?', a: 'No. Leave the keys and we will handle it, including letting the pest partner in.' },
     ],
     nearbyIntro: 'Near Bracken Ridge:',
-    cta: { h2: 'Moving out of a Bracken Ridge home?', p: 'Bond clean, carpets and fleas in one fixed price.' },
+    cta: { h2: 'Moving out of a Bracken Ridge home?', p: 'Bond clean, carpets and fleas in one clear quote.' },
     realJob: null,
   },
   {
     slug: 'north-lakes',
     tier: 2,
     persona: 'Families in newer investor-owned homes',
-    intro: `<p>Bond cleaning in North Lakes is mostly newer investor-owned homes and townhouses, cleaned to finishes that still look almost new. We clean them across North Lakes 4509 to the agent's exit checklist at a fixed price from your photos: {price:b4} for a 4-bed, 2-bath home. You get the quote within {replyTime}, a photo report the same day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
+    intro: `<p>Bond cleaning in North Lakes is mostly newer investor-owned homes and townhouses, cleaned to finishes that still look almost new. We clean them across North Lakes 4509 to the agent's exit checklist at a clear quote from your photos: {price:b4} for a 4-bed, 2-bath home. You get the quote within {replyTime}, a photo report the same day, and a free re-clean {reclean} if anything we cleaned is flagged.</p>`,
     local: {
       h2: 'North Lakes: one of the north\'s biggest rental markets',
       paras: [
@@ -276,7 +276,7 @@ export const north: AreaContent[] = [
       { id: 'nl5', q: 'Can I drop the keys at the agency instead of waiting?', a: 'Yes. We collect them by arrangement with the agent and email you the report.' },
     ],
     nearbyIntro: 'Near North Lakes:',
-    cta: { h2: 'Leaving a North Lakes rental?', p: 'Fixed price for the house, alfresco and garage in one quote.' },
+    cta: { h2: 'Leaving a North Lakes rental?', p: 'Clear quote for the house, alfresco and garage in one quote.' },
     realJob: null,
   },
 ];
