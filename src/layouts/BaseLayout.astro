@@ -13,6 +13,8 @@ interface Crumb { name: string; href: string }
 interface Props {
   title: string;
   description: string;
+  /** Open Graph / Twitter title when it should differ from the HTML title */
+  ogTitle?: string;
   /** Extra JSON-LD objects for this page (LocalBusiness and BreadcrumbList are added automatically) */
   schema?: object[];
   crumbs?: Crumb[];
@@ -25,7 +27,8 @@ interface Props {
   /** Optional body class for page-specific art direction (e.g. homepage flagship) */
   bodyClass?: string;
 }
-const { title, description, schema = [], crumbs, noindex = false, ogType = 'website', ogImageUrl, ogImageAlt, preload, bodyClass } = Astro.props;
+const { title, description, ogTitle, schema = [], crumbs, noindex = false, ogType = 'website', ogImageUrl, ogImageAlt, preload, bodyClass } = Astro.props;
+const socialTitle = ogTitle || title;
 
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex;
 const canonical = siteUrl(Astro.url.pathname);
@@ -60,7 +63,7 @@ const ga4 = business.ga4Id;
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:locale" content="en_AU" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -68,30 +71,20 @@ const ga4 = business.ga4Id;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     {gtm && (
-      <>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        </script>
-        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>
-      </>
+      <script is:inline set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`} />
     )}
     {!gtm && ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
     {!gtm && ga4 && <script is:inline define:vars={{ ga4 }}>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',ga4);</script>}
   </head>
   <body class:list={['page-site', bodyClass]}>
     {gtm && (
-      <noscript>
-        <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>
-      </noscript>
+      <Fragment set:html={`<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>`} />
     )}
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />

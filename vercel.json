@@ -9,6 +9,38 @@
       "memory": 256
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bondcleaningbrisbaneco.com" }],
+      "destination": "https://www.bondcleaningbrisbaneco.com.au/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.bondcleaningbrisbaneco.com" }],
+      "destination": "https://www.bondcleaningbrisbaneco.com.au/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bondcleaningco.com" }],
+      "destination": "https://www.bondcleaningbrisbaneco.com.au/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.bondcleaningco.com" }],
+      "destination": "https://www.bondcleaningbrisbaneco.com.au/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bondcleaningbrisbaneco.com.au" }],
+      "destination": "https://www.bondcleaningbrisbaneco.com.au/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

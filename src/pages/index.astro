@@ -32,8 +32,10 @@ import { homePhotos, type PhotoKey } from '../data/photos';
 import { t, telHref, waHref, flagOn } from '../lib/tpl';
 import { website, faqPage } from '../lib/schema';
 
-const title = 'Bond Cleaning in Brisbane | Bond Cleaning Brisbane Co. | End of Lease & Vacate Cleaning Northside';
-const description = "Fixed-price bond cleaning across Brisbane's Northside. Agent checklist, photo report on the day, free re-clean if anything's flagged. Call [PHONE].";
+const title = 'Bond Cleaning Brisbane | End of Lease Cleaning Northside';
+const description =
+  "Bond cleaning Brisbane Northside, done to your agent's checklist. Free carpet steam clean, same-day photo report and a free re-clean. Get a free quote.";
+const ogTitle = 'Bond Cleaning Brisbane | Bond Cleaning Brisbane Co.';
 const faqs = pick('A1', 'A2', 'B9', 'C16', 'F1', 'F2', 'F3', 'D22').filter((f) => !f.flag || flagOn(f.flag));
 const groupH2: Record<string, string> = {
   core: 'Bond and end of lease cleaning services',
@@ -48,22 +50,23 @@ const featuredServices: { slug: string; photo: PhotoKey }[] = [
 ];
 const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
 ---
-<BaseLayout title={title} description={description} schema={[website(), faqPage(faqs)]} bodyClass="page-home">
+<BaseLayout title={title} description={description} ogTitle={ogTitle} schema={[website(), faqPage(faqs)]} bodyClass="page-home">
   <!-- 1. Hero -->
   <section class="hero hero--flagship" aria-labelledby="h1">
     <div class="container container--wide">
       <div class="hero__board">
         <div class="hero__copy">
           <p class="eyebrow eyebrow--soft">Brisbane Northside &amp; inner north</p>
-          <h1 id="h1">Bond Cleaning in Brisbane</h1>
-          <p class="hero-offer" set:html={t('<span aria-hidden="true">✓</span> Complimentary carpet steam cleaning with every bond clean')} />
+          <h1 id="h1">Bond Cleaning Brisbane</h1>
+          <p class="hero__sub">End of lease cleaning across Brisbane's Northside, done to the checklist your property manager uses.</p>
+          <p class="hero-offer" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
           <div class="lead hero__lead">
-            <p set:html={t(`${business.identity} A bond clean done to your agent's checklist, with a room-by-room photo report the same day. If your property manager flags anything we cleaned, send their exit report: {bondBack}`)} />
-            <p class="mb-0">Serving the CBD, New Farm, the Valley and up to Chermside, Aspley and North Lakes.</p>
+            <p>Moving out is stressful enough. We handle the clean, the carpets and the photo proof, so you can hand back the keys knowing the place is ready for inspection. Bond Cleaning Brisbane Co. does nothing but bond cleaning on Brisbane's Northside, from New Farm and the Valley up to Chermside, Aspley and North Lakes.</p>
           </div>
           <div class="hero__actions btn-row btn-row--stack">
-            <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
-            <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="home-hero"><Icon name="phone" />Call {business.phone}</a>
+            <a class="btn btn--primary btn--lg" href="#quote">Get my free quote</a>
+            <a class="btn btn--secondary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-hero"><Icon name="whatsapp" />WhatsApp us photos</a>
+            <a class="hero__call" href={telHref()} data-track="call_click" data-track-location="home-hero">Call {business.phone}</a>
           </div>
           <PromiseChips />
           <ReviewQuote placement="home-hero" class="review-pull--hero" />

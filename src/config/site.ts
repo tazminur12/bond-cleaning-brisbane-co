@@ -18,7 +18,11 @@ export const business = {
    * Use everywhere the guarantee or re-clean period is mentioned.
    */
   bondBackGuarantee:
-    'Request within 5 days of cleaning with your exit report. Re-cleans are subject to team availability. Terms apply.',
+    "Free re-clean if your agent flags anything. Send us your exit report within 5 days of the clean and we'll come back and fix anything on the agent's list at no cost. Re-cleans are booked around crew availability.",
+  carpetPromise:
+    'Free carpet steam clean with every full bond clean. Carpets are hot-water extraction cleaned and returned to the standard they were at when your lease started.',
+  pricingPromise:
+    "A clear quote from your photos, and nothing added without your OK. If we find something on the day that wasn't in your photos, we ask before we do it.",
   /** Display format — must match Google Business Profile and other listings */
   phone: '0485 904 699',
   /** International format for tel: links (no spaces), e.g. "+61485904699" */
@@ -31,10 +35,10 @@ export const business = {
    * call buttons stay on `phone` / `phoneE164`; WhatsApp buttons use this.
    */
   whatsapp: '61485904699',
-  /** Primary public email (footer, schema, privacy) */
-  email: 'info@brisbanebondcleaningco.com.au',
-  /** Quotes and sales enquiries */
-  emailSales: 'sales@brisbanebondcleaningco.com.au',
+  /** Primary public email (footer, schema, privacy) — must match the live .com.au domain */
+  email: 'info@bondcleaningbrisbaneco.com.au',
+  /** Quotes and sales enquiries (SMTP mailbox) */
+  emailSales: 'sales@bondcleaningbrisbaneco.com.au',
   hours: '',
   hoursSchema: { opens: '07:00', closes: '19:00' },
   serviceArea: "Serving Brisbane's Northside and inner north",

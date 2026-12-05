@@ -267,7 +267,7 @@ export const coreB: ServiceContent[] = [
     tier: 3,
     short: 'The re-clean promise, in plain English',
     icon: 'shield',
-    intro: `<p><strong>Free re-clean if your agent flags anything:</strong> {bondBack}</p>
+    intro: `<p>{bondBack}</p>
 <p>If your agent flags anything we cleaned, send us their list with your exit report. The guarantee is written on your quote and invoice, with the conditions in plain English.</p>
 <p>This is our bond back guarantee cleaning promise for every bond clean in Brisbane: no extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
     heroPhoto: 'bathroom',
