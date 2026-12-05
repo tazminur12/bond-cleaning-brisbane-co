@@ -27,19 +27,19 @@ import CtaBand from '../components/CtaBand.astro';
 import { business, serviceGroups } from '../config/site';
 import { servicesInGroup, serviceBySlug } from '../lib/data';
 import { serviceShort } from '../content/services/index';
-import { pick } from '../data/faqs';
+import { homeFaqs } from '../data/home-faqs';
 import { homePhotos, type PhotoKey } from '../data/photos';
-import { t, telHref, waHref, flagOn } from '../lib/tpl';
+import { t, telHref, waHref } from '../lib/tpl';
 import { website, faqPage } from '../lib/schema';
 
 const title = 'Bond Cleaning Brisbane | End of Lease Cleaning Northside';
 const description =
   "Bond cleaning Brisbane Northside, done to your agent's checklist. Free carpet steam clean, same-day photo report and a free re-clean. Get a free quote.";
 const ogTitle = 'Bond Cleaning Brisbane | Bond Cleaning Brisbane Co.';
-const faqs = pick('A1', 'A2', 'B9', 'C16', 'F1', 'F2', 'F3', 'D22').filter((f) => !f.flag || flagOn(f.flag));
+const faqs = homeFaqs;
 const groupH2: Record<string, string> = {
-  core: 'Bond and end of lease cleaning services',
-  carpet: 'Carpet and upholstery cleaning for the bond',
+  core: 'Core bond and vacate cleans',
+  carpet: 'Carpet and upholstery for the bond',
   addon: 'Add-ons agents look for',
 };
 /** Featured services with real job photography from the photo pack. */
@@ -49,6 +49,18 @@ const featuredServices: { slug: string; photo: PhotoKey }[] = [
   { slug: 'carpet-steam-cleaning-brisbane', photo: 'bedroomCarpet' },
 ];
 const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
+const tenSpots = [
+  'Inside the oven, including the glass between the door panels',
+  'Rangehood filters',
+  'Window and sliding door tracks',
+  'Shower screens and grout',
+  'Exhaust fans',
+  'Ceiling fan blades',
+  'Skirting boards',
+  'Light switches and power points',
+  'Inside cupboards and drawers',
+  'The floor where the fridge and washing machine stood',
+];
 ---
 <BaseLayout title={title} description={description} ogTitle={ogTitle} schema={[website(), faqPage(faqs)]} bodyClass="page-home">
   <!-- 1. Hero -->
@@ -82,16 +94,26 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
     </div>
   </section>
 
+  <!-- Answer box: featured snippet target -->
+  <section class="section section--answer" aria-labelledby="answer-h2">
+    <div class="container">
+      <div class="answer-box">
+        <h2 id="answer-h2">What is a bond clean in Brisbane?</h2>
+        <p>A bond clean is the deep clean you do when you move out of a Queensland rental. The property must go back in the same condition it was in when you moved in, apart from fair wear and tear, and dirt, grease and grime don't count as fair wear and tear.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 2. Same job, four names -->
   <section class="section section--names surface-ivory" aria-labelledby="names-h2">
     <div class="container">
       <div class="names-band">
         <div class="names-band__intro">
           <p class="section-label">Same job, four names</p>
-          <h2 id="names-h2">Bond clean, end of lease clean, vacate clean, exit clean</h2>
+          <h2 id="names-h2">Bond cleaning, end of lease cleaning, vacate and exit cleans: one job, four names</h2>
         </div>
         <div class="names-band__copy">
-          <p>In Queensland, a bond clean, an <a href="/end-of-lease-cleaning-brisbane/">end of lease clean</a>, a <a href="/vacate-cleaning-brisbane/">vacate or exit clean</a> and a <a href="/move-out-cleaning-brisbane/">move-out clean</a> are all the same job: getting the property back to the condition on your entry report, less fair wear and tear, so your bond comes back in full. Whatever your agent's email calls it, this is the clean they mean, and it's the only thing we do.</p>
+          <p>In Queensland, bond cleaning Brisbane tenants book for move-out is the same job as <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> agents request, <a href="/vacate-cleaning-brisbane/">vacate cleaning</a> or an exit clean, and a <a href="/move-out-cleaning-brisbane/">move-out clean</a>: getting the property back to the condition on your entry report, less fair wear and tear, so your bond comes back in full. Whatever your agent's email calls it, this is the clean they mean, and it's the only thing we do.</p>
         </div>
       </div>
     </div>
@@ -103,7 +125,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="section-head section-head--split">
         <div class="section-head__main">
           <p class="section-label">Checklist ready</p>
-          <h2 id="inc-h2">What a bond clean in Brisbane includes</h2>
+          <h2 id="inc-h2">What our bond cleaning in Brisbane includes, room by room</h2>
         </div>
         <p class="section-head__aside">Every room, cleaned to the exit condition report (Form 14a) your property manager will walk through. These are the items agents flag most.</p>
       </div>
@@ -120,8 +142,8 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="section-head section-head--rail">
         <p class="section-kicker" aria-hidden="true">01</p>
         <div>
-          <p class="section-label">Why we exist</p>
-          <h2 id="wrong-h2">We built this company around what goes wrong with bond cleans</h2>
+          <p class="section-label">Why we only do bond cleaning</p>
+          <h2 id="wrong-h2">Why we only do bond cleaning (and what usually goes wrong)</h2>
           <p>We went through Brisbane renters' reviews and forum posts about bond cleaners. The same five complaints came up again and again. Here is what they said, and what we do instead.</p>
         </div>
       </div>
@@ -135,9 +157,9 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="section-head section-head--split">
         <div class="section-head__main">
           <p class="section-label">Real Northside jobs</p>
-          <h2 id="ba-h2">Bond Cleaning Brisbane: Before &amp; After Results</h2>
+          <h2 id="ba-h2">Bond cleaning Brisbane before and after: real Northside jobs</h2>
         </div>
-        <p class="section-head__aside">Real results from our bond and end of lease cleans across Brisbane's Northside. These are the spots property managers check first at the exit inspection.</p>
+        <p class="section-head__aside">Real results from our bond cleaning and end of lease cleaning Brisbane jobs across the Northside. These are the spots property managers check first at the exit inspection.</p>
       </div>
       <PhotoGrid keys={homePhotos} animate={false} eagerCount={4} />
       <div class="proof-foot">
@@ -147,7 +169,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
   </section>
 
   <!-- 6. How it works + day-of timeline -->
-  <Steps bg h2="How booking a bond clean works" intro="From the first photo to the agent's sign-off. No hourly rates, no deposits, no chasing.">
+  <Steps bg h2="How to book end of lease cleaning Brisbane" intro="From the first photo to the agent's sign-off. No hourly rates, no deposits, no chasing.">
     <h3>A typical move-out day</h3>
     <p class="muted">Removalists leave at 10. We arrive at 11. Photos in your inbox by 5. Inspection at 9 the next morning.</p>
     <DayTimeline />
@@ -159,7 +181,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="walk-intro">
         <div class="walk-intro__copy">
           <p class="eyebrow eyebrow--soft">The final inspection</p>
-          <h2 id="walk-h2">What your property manager checks, room by room</h2>
+          <h2 id="walk-h2">What Brisbane property managers check at the exit inspection</h2>
           <p class="lead">Picture the inspection. The agent arrives with the entry condition report on a tablet and walks the same route every time. Here's what they do, and what we've already done.</p>
         </div>
       </div>
@@ -181,7 +203,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="report-layout">
         <div class="report-copy">
           <p class="eyebrow">Proof, not promises</p>
-          <h2 id="report-h2">Your photo report, the same day</h2>
+          <h2 id="report-h2">Your photo report, the same day: proof for your agent</h2>
           <p class="lead">Before we lock up, we photograph every room. You get a dated report and the tax invoice by email, ready to forward to your agent.</p>
           <ul class="ticks report-copy__ticks">
             <li>Every room, every item on the Form 14a checklist</li>
@@ -203,9 +225,9 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
       <div class="section-head section-head--split">
         <div class="section-head__main">
           <p class="section-label">What we clean</p>
-          <h2 id="svc-h2">Everything a Brisbane bond clean needs, and nothing else</h2>
+          <h2 id="svc-h2">Bond and end of lease cleaning services in Brisbane</h2>
         </div>
-        <p class="section-head__aside">We only do bond cleans and the add-ons a bond clean needs. No offices, no weekly cleaning. Every crew does exit cleans every day.</p>
+        <p class="section-head__aside">We only do bond cleans, end of lease cleaning Brisbane jobs, vacate cleaning and the add-ons a bond clean needs. No offices, no weekly cleaning. Every crew does exit cleans every day.</p>
       </div>
 
       <div class="svc-feature">
@@ -254,17 +276,17 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
     </div>
   </section>
 
-  <!-- 10. Quote-based pricing (guide) + packages -->
+  <!-- 10. Quote + packages -->
   <section class="section section--price surface-ivory" aria-labelledby="price-h2">
     <div class="container">
       <div class="quote-offer">
         <p class="section-label">Free quote</p>
-        <h2 id="price-h2">Get your free bond cleaning quote</h2>
+        <h2 id="price-h2">Get your free bond cleaning quote in minutes</h2>
         <p class="lead mb-0" set:html={t('{pricing}')} />
         <p class="quote-offer__ask muted">What we'll ask: property type · bedrooms and bathrooms · suburb · moving-out date · any extras (blinds, walls, balcony, garage)</p>
-        <p class="hero-offer hero-offer--inline" set:html={t('<span aria-hidden="true">✓</span> Complimentary carpet steam cleaning with every bond clean')} />
+        <p class="hero-offer hero-offer--inline" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
         <div class="btn-row btn-row--stack quote-offer__actions">
-          <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
+          <a class="btn btn--primary btn--lg" href="#quote">Get my free quote</a>
           <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="home-pricing"><Icon name="phone" />Call {business.phone}</a>
         </div>
       </div>
@@ -293,7 +315,7 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
         <p class="section-kicker" aria-hidden="true">03</p>
         <div>
           <p class="eyebrow eyebrow--soft">Northside only</p>
-          <h2 id="areas-h2">Bond cleaning across Brisbane's Northside</h2>
+          <h2 id="areas-h2">Bond cleaning across Brisbane's Northside: 20 suburbs</h2>
           <p>We only work Brisbane's Northside and inner north, from the CBD and New Farm up Gympie Road and Sandgate Road to Chermside, Aspley and North Lakes. Staying local means we know the buildings, the lift bookings, the Queenslanders with VJ walls and the agencies that inspect the hardest. Bond cleaning north Brisbane, every week, in these 20 suburbs:</p>
         </div>
       </div>
@@ -332,7 +354,50 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
   </section>
 
   <!-- 15. Reviews -->
-  <Reviews h2="What our customers are saying" limit={7} />
+  <Reviews h2="Bond cleaning Brisbane reviews from real customers" limit={7} />
+
+  <!-- Block A: Why Northside renters choose us -->
+  <section class="section section--why-us surface-ivory" aria-labelledby="why-us-h2">
+    <div class="container prose-home">
+      <p class="section-label">Northside only</p>
+      <h2 id="why-us-h2">Why Northside renters choose us over the big Brisbane cleaners</h2>
+      <p>Most Brisbane bond cleaning companies cover the whole city from one phone line and send whichever subcontractor is free. We don't. We clean the Northside only, so our crews know the Chermside apartment lift rules, the Queenslanders in Kedron and the new estates in North Lakes. For end of lease cleaning Brisbane renters and vacate cleaning between tenants, that local knowledge matters.</p>
+      <p><strong>One quote, no surprises.</strong> You send photos, we quote from them. If something on the day wasn't in the photos, we ask before we touch it.</p>
+      <p><strong>One re-clean promise, written once.</strong> Send us your exit report within 5 days and we come back to fix anything on the agent's list, free.</p>
+      <p><strong>Carpets included.</strong> Every full bond clean includes a free carpet steam clean, where most companies charge for it separately.</p>
+      <p><strong>Proof, not promises.</strong> You get a room-by-room photo report the same day, so you can show your agent exactly what was done.</p>
+    </div>
+  </section>
+
+  <!-- Block B: Cost factors -->
+  <section class="section section--cost" aria-labelledby="cost-h2">
+    <div class="container prose-home">
+      <p class="section-label">Pricing</p>
+      <h2 id="cost-h2">What affects the cost of a bond clean in Brisbane</h2>
+      <p>Every bond clean in Brisbane is priced on five things:</p>
+      <ol class="home-ol">
+        <li><strong>Bedrooms and bathrooms.</strong> A 1-bedroom unit and a 4-bedroom house are very different jobs.</li>
+        <li><strong>Condition.</strong> A greasy oven or mouldy shower takes longer than one cleaned weekly.</li>
+        <li><strong>Carpets.</strong> Ours are included free with a full bond clean.</li>
+        <li><strong>Extras</strong> such as walls, blinds, balconies, garages and fly screens.</li>
+        <li><strong>Access,</strong> such as lift bookings and parking in Valley and Newstead apartment towers.</li>
+      </ol>
+      <p>Send us a few photos or answer four quick questions and we'll quote from them. That way the price you see is the price you pay, unless you approve something extra.</p>
+      <p><a class="btn btn--primary" href="#quote">Get my free quote</a></p>
+    </div>
+  </section>
+
+  <!-- Block C: 10 spots -->
+  <section class="section section--ten-spots surface-sand" aria-labelledby="ten-h2">
+    <div class="container prose-home">
+      <p class="section-label">Exit inspection</p>
+      <h2 id="ten-h2">The 10 spots Brisbane agents check first</h2>
+      <ol class="home-ol home-ol--spots">
+        {tenSpots.map((item) => <li>{item}</li>)}
+      </ol>
+      <p>Our crews finish every job by walking through these ten before they leave. They're also the ten photos at the top of your report.</p>
+    </div>
+  </section>
 
   <!-- 16. FAQs -->
   <section class="section section--faq surface-ivory" aria-labelledby="faq-h2">
@@ -342,7 +407,19 @@ const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
         <h2 id="faq-h2">Bond cleaning Brisbane FAQs</h2>
       </div>
       <FaqList items={faqs} columns={2} />
-      <p class="faq-foot">See all <a href="/faq/">55 bond cleaning questions, answered</a>, or the <a href="/blog/bond-cleaning-checklist-qld/">QLD bond cleaning checklist</a>.</p>
+      <p class="faq-foot">See all questions on our <a href="/faq/">bond cleaning FAQ</a> page, or the <a href="/blog/bond-cleaning-checklist-qld/">QLD bond cleaning checklist</a>.</p>
+    </div>
+  </section>
+
+  <!-- Block D: Moving out this week -->
+  <section class="section section--urgent-cta" aria-labelledby="urgent-h2">
+    <div class="container prose-home">
+      <h2 id="urgent-h2">Moving out this week?</h2>
+      <p>If your lease ends in the next few days, send us photos on WhatsApp now. We'll reply with a quote and the first slot we have on the Northside. Already handed back the keys or moved interstate? You don't need to be there: we can work with your agent on key pickup and send the photo report straight to you.</p>
+      <div class="btn-row btn-row--stack">
+        <a class="btn btn--primary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-urgent"><Icon name="whatsapp" />WhatsApp us photos</a>
+        <a class="btn btn--secondary btn--lg" href="#quote">Get my free quote</a>
+      </div>
     </div>
   </section>
 
