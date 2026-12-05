@@ -39,7 +39,10 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
   >
     <input type="hidden" name="form-name" value="quote" />
     <input type="hidden" name="subject" value="New bond clean quote request" />
-    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+    <div class="visually-hidden" aria-hidden="true">
+      <label for={`${id}-bot`}>Company</label>
+      <input id={`${id}-bot`} name="bot-field" tabindex="-1" autocomplete="off" />
+    </div>
     <input type="hidden" name="page_url" value="" data-page-url />
     <input type="hidden" name="form_location" value={location} />
     <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
@@ -96,7 +99,7 @@ const addons = ['Oven deep clean', 'Balcony', 'Garage', 'Wall washing', 'Mattres
     <div class="form-step" data-step="2">
       <div class="price-guide" data-guide-out role="status">
         <Icon name="clock" />
-        <span data-guide-text>We'll text your free quote within {business.replyTime} during business hours.</span>
+        <span data-guide-text>We'll text your free quote during {business.replyTime}.</span>
       </div>
       <div class="form-step2">
         <div class="form-grid form-grid--2 form-step2__details">

@@ -15,7 +15,8 @@ const isList = variant === 'list';
           return (
             <li>
               <a href={areaUrl(slug)} aria-current={current === slug ? 'page' : undefined}>
-                {isList ? <span>Bond cleaning {a.name}</span> : <>Bond cleaning {a.name}</>}{postcodes && <small>{a.pc}</small>}
+                {isList ? <span>Bond cleaning {a.name}</span> : <>Bond cleaning {a.name}</>}
+                {postcodes && <small> {a.pc}</small>}
               </a>
             </li>
           );

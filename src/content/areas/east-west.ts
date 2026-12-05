@@ -129,8 +129,8 @@ export const eastWest: AreaContent[] = [
       h2: `Old grout, mould and walk-up access in Nundah`,
       html: `<p>Grout that has turned grey is not always stained for good. We scrub grout by hand with a grout brush, treat surface mould on tiles, silicone and the ceiling, and rinse thoroughly so the bathroom dries well afterwards. Mould returns fast in a humid Brisbane bathroom, so we clean bathrooms late in the visit where we can. If the silicone is perished or the grout is cracked, that is a maintenance matter rather than a cleaning one, and we note it in your photo report so you are not blamed for it.</p>
 <p>Aluminium tracks in older Nundah blocks are deep and narrow, so a quick wipe does not reach the grime. We vacuum the track, work a detail brush along its length and wipe the frames, sills and glass. Kitchen cupboards in older units are another quiet problem, because crumbs and old spills sit in corners nobody looked at during the tenancy. We clean inside every cupboard and drawer and degrease the oven and rangehood.</p>
-<p>Timber floors in the character homes toward Wavell Heights get a damp mop with a cleaner suited to the finish, worked with the grain and without soaking the boards. Where a unit has carpeted bedrooms, {carpet}</p>
-<p>If your agent flags anything after the clean: {bondBack} Our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> page covers the houses toward Wavell Heights, and the checklist is the same on every job.</p>`,
+<p>Timber floors in the character homes toward Wavell Heights get a damp mop with a cleaner suited to the finish, worked with the grain and without soaking the boards. Where a unit has carpeted bedrooms, carpet steam cleaning is included with the bond clean.</p>
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. Our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> page covers the houses toward Wavell Heights, and the checklist is the same on every job.</p>`,
     },
     photos: ['shower', 'timberFloor'],
     photoIntro: `Shower grout and a timber floor, two details agents check in older Nundah homes. Results from our Brisbane jobs:`,
@@ -146,7 +146,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'nu1', q: `Do you clean older walk-up units in Nundah?`, a: `Yes. Tell us the floor level when you book so we plan for the stairs, and send the building manager's details if there is a lift to book.` },
       { id: 'nu2', q: `Can you get mould and dark grout clean in an old bathroom?`, a: `Surface mould on tiles, grout and silicone, yes, scrubbed by hand. Mould caused by a leak or poor ventilation is a maintenance issue, and we note it in your photo report.` },
-      { id: 'nu3', q: `How is a Nundah unit bond clean priced?`, a: `{pricing} Send photos of the bathroom, kitchen and window tracks, and we reply within {replyTime}.` },
+      { id: 'nu3', q: `How is a Nundah unit bond clean priced?`, a: `Send photos of the bathroom, kitchen and window tracks, and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving from Nundah to a nearby suburb? We also clean these:`,
     cta: { h2: `Leaving a Nundah unit or older house?`, p: `Tell us the floor level and send a few photos for a clear quote.` },
@@ -232,10 +232,10 @@ export const eastWest: AreaContent[] = [
     extra: {
       h2: `Compact kitchens, courtyards and carpeted stairs in Stafford townhouses`,
       html: `<p>In a compact townhouse kitchen there is nowhere for dirt to hide, so we work through it in a set order: cupboards and drawers inside, then the oven and cooktop, then the rangehood and filter, then benchtops, splashback and sink. Ovens are cleaned inside and out, including door glass and racks. A finished kitchen photographed at the end of the job gives you a clear record if your agent disagrees later.</p>
-<p>Carpet is part of almost every Stafford townhouse clean, and stairs are the part tenants forget. Grit gathers at the nose of each step and shows under good light. {carpet} We vacuum every tread before steaming, so the stairs are done edge to edge along with the bedrooms.</p>
+<p>Carpet is part of almost every Stafford townhouse clean, and stairs are the part tenants forget. Grit gathers at the nose of each step and shows under good light. Carpet steam cleaning is included with the bond clean. We vacuum every tread before steaming, so the stairs are done edge to edge along with the bedrooms.</p>
 <p>Courtyards are small, but agents still check them. We sweep and wash the paving, wipe outdoor taps and light fittings, clean the sliding door and its track and clear cobwebs from the garage. Courtyard and garage work is listed as add-on lines on your quote, so tell us when you book if they are in your lease.</p>
 <p>Bathrooms and ensuites in townhouses are small but busy. The shower screen, the grout, the vanity and the exhaust fan all get checked, and the mirror and taps need to be streak-free. Upstairs bathrooms next to carpeted landings need care so water does not run onto the floor. We work from the top floor down, so the stairs and living areas are cleaned last and left the way the agent will see them.</p>
-<p>If your agent flags anything after the clean: {bondBack} For the full list of what a unit or townhouse clean covers, see our <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> page.</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. For the full list of what a unit or townhouse clean covers, see our <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> page.</p>`,
     },
     photos: ['bedroomCarpet', 'ovenDoor'],
     photoIntro: `Bedroom carpet and oven door glass, two staples of Stafford townhouse cleans. Results from our Brisbane jobs:`,
@@ -250,7 +250,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'sf1', q: `Do you clean carpeted stairs in Stafford townhouses?`, a: `Yes. Each tread is vacuumed and steam cleaned along with the bedrooms, and the steam clean is included with every full bond clean.` },
       { id: 'sf2', q: `What do you need to access a Stafford complex?`, a: `Your unit number, the gate code if there is one, and where visitors can park. Tell us about any body corporate rules for trades when you book.` },
-      { id: 'sf3', q: `How is a Stafford townhouse bond clean quoted?`, a: `{pricing} Send photos of the kitchen, bathrooms, stairs and any courtyard or garage, and we reply within {replyTime}.` },
+      { id: 'sf3', q: `How is a Stafford townhouse bond clean quoted?`, a: `Send photos of the kitchen, bathrooms, stairs and any courtyard or garage, and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving a short way from Stafford City or Stafford Road? We also clean these nearby suburbs:`,
     cta: { h2: `Moving out of a Stafford unit or townhouse?`, p: `Send your gate code and a few photos and get a clear quote.` },
@@ -291,9 +291,9 @@ export const eastWest: AreaContent[] = [
       h2: `Family kitchens, laundries and garages in Everton Park`,
       html: `<p>A family kitchen in Everton Park usually has a full-size oven, a rangehood with a filter, a pantry and a lot of cupboard space. We clean inside every cupboard and drawer, degrease the oven inside and out, wash the rangehood filter and wipe the benchtops and splashback. The pantry shelves are a regular surprise for tenants who have not emptied them in years, so clear them before we arrive.</p>
 <p>Laundries and garages are the next two stops. In the laundry we clean the tub and taps, cupboards, benchtop and floor, and the wall and floor behind the machine once it has gone. In the garage we sweep the floor, clear cobwebs and wipe shelving and walls, which is listed as a separate line on your quote if the garage is part of your lease.</p>
-<p>Pets are part of many Everton Park leases. {carpet} If your lease also asks for pet-related work, our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets, pet hair and flea treatment through {pestPartner} in the same booking. Scuffed walls in hallways and bedrooms get spot cleaning as part of the clean, and full <a href="/wall-washing-brisbane/">wall washing</a> is quoted from photos if you need it.</p>
+<p>Pets are part of many Everton Park leases. Carpet steam cleaning is included with the bond clean. If your lease also asks for pet-related work, our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets, pet hair and flea treatment through {pestPartner} in the same booking. Scuffed walls in hallways and bedrooms get spot cleaning as part of the clean, and full <a href="/wall-washing-brisbane/">wall washing</a> is quoted from photos if you need it.</p>
 <p>Hallways and bedrooms need attention too. Kids' rooms collect scuffs, sticker marks and fingerprints around light switches and door frames, and a house with pets has hair along the skirting boards and in the vents. We wipe skirting boards, door frames and switches, vacuum vents and cupboard tracks, and photograph each bedroom when we finish so you can see the result.</p>
-<p>If your agent flags anything after the clean: {bondBack}</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote.</p>`,
     },
     photos: ['cupboard', 'laundry'],
     photoIntro: `A kitchen cupboard and a laundry, two areas agents check in Everton Park family homes. Results from our Brisbane jobs:`,
@@ -309,7 +309,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'ep1', q: `Do you clean family kitchens, laundries and garages in Everton Park?`, a: `Yes. Kitchens and laundries are part of every bond clean, and the garage is an add-on listed as a separate line on your quote.` },
       { id: 'ep2', q: `Can you handle pet hair and scuffed walls?`, a: `Yes. Pet hair is cleaned from carpets, skirting and vents, and scuffed walls are spot cleaned. Full wall washing and the pet owner bond clean are quoted from your photos.` },
-      { id: 'ep3', q: `How much notice do you need for an Everton Park house?`, a: `A few days to a week is usually enough outside the end of the month, when most leases finish. Tell us your handover date and we will say whether we can fit it. {pricing}` },
+      { id: 'ep3', q: `How much notice do you need for an Everton Park house?`, a: `A few days to a week is usually enough outside the end of the month, when most leases finish. Tell us your handover date and we will say whether we can fit it. The price is fixed from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a short way from South Pine Road or Everton Plaza? We also clean these nearby suburbs:`,
     cta: { h2: `Leaving an Everton Park house or townhouse?`, p: `Get a clear quote that covers the kitchen, laundry, garage and courtyard.` },
@@ -354,7 +354,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'mt1', q: 'Do you service Mitchelton every week?', a: "Yes, it's part of our north-west run." },
       { id: 'mt2', q: 'Do you clean blinds?', a: 'Yes, dusted as standard, with detailed washing available.' },
-      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: '{price:b3} for three bedrooms and two bathrooms, fixed from your photos. {carpet}' },
+      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: '{price:b3} for three bedrooms and two bathrooms, fixed from your photos, including carpet steam cleaning where needed.' },
       { id: 'mt4', q: 'Can you fit us in before the end of the month?', a: "Usually, if you book a week or so ahead. Tell us your date and we'll confirm straight away." },
       { id: 'mt5', q: 'Can you work with a lockbox?', a: 'Yes. Give us the code and we will email the photos and invoice once we have locked up.' },
     ],

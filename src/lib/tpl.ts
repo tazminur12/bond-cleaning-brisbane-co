@@ -135,5 +135,5 @@ export const waHref = (msg = "Hi, I'd like a bond clean quote for a [x] bed in [
 export const hasGbpReview = (): boolean =>
   !!business.gbpReviewLink && !business.gbpReviewLink.includes('[');
 
-export const mailHref = (to: 'info' | 'sales' = 'info') =>
+export const mailHref = (to: 'info' | 'sales' = 'sales') =>
   `mailto:${to === 'sales' ? business.emailSales : business.email}`;

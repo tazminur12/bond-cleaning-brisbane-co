@@ -35,7 +35,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
     </PageHero>
   ) : (
     <PageHero eyebrow="Request received" h1="Thanks — your free quote is on its way.">
-      <p class="lead" set:html={t("We'll reply within {replyTime} during business hours, the way you chose on the form. Keep your phone handy.")} />
+      <p class="lead" set:html={t("We'll reply during {replyTime}, the way you chose on the form. Keep your phone handy.")} />
       <div class="btn-row">
         <a class="btn btn--mint btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you"><Icon name="whatsapp" />Send photos on WhatsApp</a>
         <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you"><Icon name="phone" />Urgent? Call {business.phone}</a>
@@ -68,7 +68,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
         <ol class="walk thank-next__walk">
           <li class="reveal" style="--i:0">
             <h3>Your quote</h3>
-            <p set:html={t('By text, WhatsApp, call or email — within {replyTime} in business hours.')} />
+            <p set:html={t('By text, WhatsApp, call or email — during {replyTime}.')} />
           </li>
           <li class="reveal" style="--i:1">
             <h3>Written confirmation</h3>
@@ -104,7 +104,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
         ) : (
           <article class="thank-card thank-card--navy reveal" style="--i:1">
             <h2>Need us sooner?</h2>
-            <p set:html={t('Call {phone} or WhatsApp a suburb, beds and move-out date — we reply in {replyTime} during business hours.')} />
+            <p set:html={t('Call {phone} or WhatsApp a suburb, beds and move-out date — we reply during {replyTime}.')} />
             <div class="btn-row">
               <a class="btn btn--mint" href={telHref()} data-track="call_click" data-track-location="thank-you-more"><Icon name="phone" />Call now</a>
               <a class="btn btn--outline-light" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you-more"><Icon name="whatsapp" />{waLabel}</a>

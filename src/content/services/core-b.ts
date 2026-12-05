@@ -226,7 +226,7 @@ export const coreB: ServiceContent[] = [
         id: 'photos-now',
         eyebrow: 'Fastest route',
         h2: 'Send photos now, price in {replyTime}',
-        html: `<ol><li><strong>WhatsApp us 4 to 6 photos:</strong> oven, bathroom, kitchen, carpets and anything you're worried about.</li><li><strong>Tell us the inspection time</strong> and suburb.</li><li><strong>Get a clear quote and arrival window</strong> by text, usually within {replyTime} during business hours.</li><li><strong>Reply yes</strong> and the crew is booked.</li></ol>`,
+        html: `<ol><li><strong>WhatsApp us 4 to 6 photos:</strong> oven, bathroom, kitchen, carpets and anything you're worried about.</li><li><strong>Tell us the inspection time</strong> and suburb.</li><li><strong>Get a clear quote and arrival window</strong> by text, usually during {replyTime}.</li><li><strong>Reply yes</strong> and the crew is booked.</li></ol>`,
         bg: 'bg',
       },
       {

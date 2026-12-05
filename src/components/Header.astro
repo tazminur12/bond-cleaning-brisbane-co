@@ -70,7 +70,7 @@ const isCurrent = (href: string) => (path === href ? 'page' : undefined);
             <ul>
               {g.slugs.map((slug) => {
                 const a = areaBySlug(slug);
-                return <li><a href={areaUrl(slug)}>{a.name}<span>{a.pc}</span></a></li>;
+                return <li><a href={areaUrl(slug)}>{a.name} <span>{a.pc}</span></a></li>;
               })}
             </ul>
           </div>

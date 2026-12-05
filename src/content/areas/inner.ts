@@ -82,9 +82,9 @@ export const inner: AreaContent[] = [
       h2: `Glass, stone and compact kitchens in Valley apartments`,
       html: `<p>Glass is everywhere in a Valley apartment: the balustrade, the sliding doors, the shower screen and often a mirrored wardrobe. Glass shows every smear, especially in the late afternoon light when many inspections happen. We clean glass on both faces where we can reach it safely from the balcony and finish it dry so no film is left behind.</p>
 <p>Stone benchtops and polished concrete need the right product. A stone-safe cleaner on the benchtops and a pH-neutral cleaner on concrete protect the finish, while a supermarket spray can dull both. In a galley kitchen the oven, cooktop and rangehood are within arm's reach of the inspector, so we degrease and wipe all three and photograph the finished kitchen for your report.</p>
-<p>Balconies are the third inspection point. We wipe rails and posts, clean tracks with a detail brush, sweep and wash the floor and clear the drain, using little water so nothing runs onto the balcony below. If your apartment has carpeted bedrooms, {carpet}</p>
+<p>Balconies are the third inspection point. We wipe rails and posts, clean tracks with a detail brush, sweep and wash the floor and clear the drain, using little water so nothing runs onto the balcony below. If your apartment has carpeted bedrooms, carpet steam cleaning is included with the bond clean.</p>
 <p>Bathrooms in Valley apartments are small, modern and unforgiving. Frameless shower screens show water marks, niches collect soap residue, and the exhaust fan and mirror are checked closely. Wardrobes with mirrored doors and tracks need attention as well. We clean each of these by hand, wipe the vanity and taps, and photograph the finished bathroom for your report.</p>
-<p>If your agent flags anything after the clean: {bondBack} {pricing} See our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> page for what a unit clean covers.</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. See our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> page for what a unit clean covers.</p>`,
     },
     photos: ['aptShower', 'kitchenSink'],
     photoIntro: `An apartment shower and a kitchen sink, two areas agents check in Valley apartments. Results from our Brisbane jobs:`,
@@ -100,7 +100,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'fv1', q: `Do you book the lift and loading dock for Fortitude Valley apartments?`, a: `Yes. Send us the building manager's details and we arrange the lift and dock, and plan around the building's move-out hours.` },
       { id: 'fv2', q: `Can you clean glass balustrades and polished concrete?`, a: `Yes. Glass is cleaned on both faces where we can reach it safely, and concrete and stone get products that will not dull the finish.` },
-      { id: 'fv3', q: `How is a Fortitude Valley apartment bond clean priced?`, a: `{pricing} Send photos of the kitchen, bathroom and balcony and we reply within {replyTime}.` },
+      { id: 'fv3', q: `How is a Fortitude Valley apartment bond clean priced?`, a: `Send photos of the kitchen, bathroom and balcony and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving a few blocks from James Street or Brunswick Street? We also clean these neighbouring suburbs:`,
     cta: { h2: `Moving out of a Valley apartment? Get your clear quote.`, p: `Photos of the kitchen, bathroom and balcony are all we need.` },
@@ -141,9 +141,9 @@ export const inner: AreaContent[] = [
       h2: `Queenslanders, deco flats and riverside apartments in New Farm`,
       html: `<p>For Queenslanders and older flats we treat timber and painted surfaces gently. Timber floors get a damp mop with a cleaner suited to the finish, worked with the grain, and VJ walls are wiped from the top down so dust does not fall onto cleaned floors. Louvres are cleaned one blade at a time, inside and out where it is safe, and ceiling fans and high light fittings are dusted with the right equipment.</p>
 <p>Older bathrooms are a New Farm speciality. Original tiles with narrow grout lines pick up mould and soap film, and a harsh scrub can damage them. We scrub grout by hand, treat surface mould carefully and wipe the shower screen and taps. If the mould comes from a leak or poor ventilation, we note that in your photo report, since that is a maintenance issue for the owner.</p>
-<p>In apartments the focus shifts to balcony glass, tracks and kitchens. We wipe glass balustrades and sliding doors, clean the tracks with a detail brush, clean the oven and rangehood and wash the balcony floor without sending water onto the neighbours below. Many flats and Queenslanders have carpeted bedrooms: {carpet}</p>
+<p>In apartments the focus shifts to balcony glass, tracks and kitchens. We wipe glass balustrades and sliding doors, clean the tracks with a detail brush, clean the oven and rangehood and wash the balcony floor without sending water onto the neighbours below. Many flats and Queenslanders have carpeted bedrooms: Carpet steam cleaning is included with the bond clean.</p>
 <p>Kitchens in older New Farm flats often have freestanding ovens, original cupboards and a window over the sink. We clean inside every cupboard, right into the corners where old residue collects, degrease the oven and cooktop, wipe the splashback and clean the window track and sill. If your flat has a small verandah or balcony, we sweep it and wipe the rails, and list it on your quote so nothing is a surprise on the day.</p>
-<p>If your agent flags anything after the clean: {bondBack} For houses and Queenslanders, see our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> page.</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. For houses and Queenslanders, see our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> page.</p>`,
     },
     photos: ['bathroom', 'ovenDoor'],
     photoIntro: `An older-style bathroom and an oven door, two classic New Farm checks. Results from our Brisbane jobs:`,
@@ -159,7 +159,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'nf1', q: `Do you clean timber floors, VJ walls and louvres in New Farm homes?`, a: `Yes. Timber is damp mopped with a cleaner suited to the finish, VJ walls are wiped with care and louvres are cleaned blade by blade.` },
       { id: 'nf2', q: `Can you work with a New Farm body corporate or a walk-up block?`, a: `Yes. Send the building manager's details and we will work within the rules, and tell us the floor level for walk-ups so we bring the right gear.` },
-      { id: 'nf3', q: `How is a New Farm bond clean priced?`, a: `{pricing} Tell us whether it is a flat, an apartment or a Queenslander and send photos, and we reply within {replyTime}. Verandahs and other areas in your lease are listed on the quote.` },
+      { id: 'nf3', q: `How is a New Farm bond clean priced?`, a: `The price is fixed from your photos, with nothing added without your OK. Tell us whether it is a flat, an apartment or a Queenslander and send photos, and we reply within {replyTime}. Verandahs and other areas in your lease are listed on the quote.` },
     ],
     nearbyIntro: `Moving a short way from New Farm Park or the river? We also clean these neighbouring suburbs:`,
     cta: { h2: `Leaving a New Farm flat, apartment or Queenslander?`, p: `Tell us whether it is a walk-up, a modern building or a house and send a few photos.` },
@@ -250,7 +250,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'bh1', q: 'Can you clean during the Ekka?', a: 'Yes, but traffic and parking are tight, so book early in August.' },
       { id: 'bh2', q: "Do you work around shift workers' schedules?", a: 'Yes, early or late starts can be arranged when we have crews free.' },
-      { id: 'bh3', q: 'How much is a 1-bed bond clean in Bowen Hills?', a: "{price:b1}, fixed, for a 1-bed with one bathroom. Add carpets if your bedroom has them: {carpet}." },
+      { id: 'bh3', q: 'How much is a 1-bed bond clean in Bowen Hills?', a: "{price:b1}, fixed, for a 1-bed with one bathroom. Add carpets if your bedroom has them: Carpet steam cleaning is included with the bond clean.." },
       { id: 'bh4', q: 'What notice do you need?', a: "A few days is usually enough outside Ekka week and the end of the month. Tell us your lease end date and we'll suggest a slot." },
       { id: 'bh5', q: "I'm on shift on the day. Is that OK?", a: "Yes. Leave the keys with the agent or in a lockbox and we'll email the report when we're done." },
     ],

@@ -24,7 +24,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { day: 'numer
         {posts.map((p, i) => (
           <li>
             <article class="blog-card reveal" style={`--i:${i % 2}`}>
-              <p class="blog-card__meta">{fmt(p.published)} · {p.readMins} min read</p>
+              <p class="blog-card__meta">By Abdul Basit · {fmt(p.published)} · {p.readMins} min read</p>
               <h3 class="blog-card__title"><a href={`/blog/${p.slug}/`}>{p.title}</a></h3>
               <p class="blog-card__excerpt">{p.excerpt}</p>
               <span class="blog-card__more" aria-hidden="true">Read the guide <Icon name="arrowRight" /></span>

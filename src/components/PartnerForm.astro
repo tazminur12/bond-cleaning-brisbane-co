@@ -9,7 +9,10 @@ const f = (n: string) => `${id}-${n}`;
     <input type="hidden" name="form-name" value="partner" />
     <input type="hidden" name="subject" value="New partner agency enquiry" />
 
-    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="partner-bot">Company</label>
+      <input id="partner-bot" name="bot-field" tabindex="-1" autocomplete="off" />
+    </div>
     <p class="quote-card__title">Become a partner agency</p>
     <p class="quote-card__sub">Priority slots, one coordinator, a photo report on every job.</p>
     <div class="form-grid">

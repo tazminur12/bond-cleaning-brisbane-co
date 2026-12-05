@@ -36,8 +36,8 @@ export const north: AreaContent[] = [
       h2: `Timber floors, high ceilings and older ovens in Kedron homes`,
       html: `<p>Timber floors are the first thing most agents check in a Kedron Queenslander, and they are easy to get wrong. We sweep or vacuum first, then damp mop with a cleaner suited to the finish, working with the grain and avoiding soaking the boards. Water marks and streaks are what agents notice, so the aim is a dry, even finish rather than a wet one. Scuffs and heavy marks that will not lift with cleaning are noted in the photo report.</p>
 <p>High ceilings mean more to reach. Ceiling fans collect dust on the top of every blade, and old fittings catch cobwebs in the corners of rooms and under the eaves of a verandah. We clean fans and fittings with the right equipment, wipe the tops of door frames and picture rails, and dust VJ walls from the top down so nothing falls on a floor we have already done.</p>
-<p>Older ovens need a proper degrease. Years of baked-on residue collect on the roof and floor of the oven and on the racks, and the cooktop and range area behind it often hides more. We clean the oven inside and out and photograph it. Where a house has carpet in the bedrooms, {carpet}</p>
-<p>Leaving with a dog? The <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets and pet hair in the same visit. And if your agent flags anything after the clean: {bondBack}</p>`,
+<p>Older ovens need a proper degrease. Years of baked-on residue collect on the roof and floor of the oven and on the racks, and the cooktop and range area behind it often hides more. We clean the oven inside and out and photograph it. Where a house has carpet in the bedrooms, carpet steam cleaning is included with the bond clean.</p>
+<p>Leaving with a dog? The <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets and pet hair in the same visit. And if your agent flags anything after the clean, book the free re-clean from your quote.</p>`,
     },
     photos: ['timberFloor', 'oven'],
     photoIntro: `A timber floor and an oven, two of the details agents check in older Kedron homes. Results from our Brisbane jobs:`,
@@ -53,7 +53,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'kd1', q: `Do you clean timber floors in Kedron Queenslanders?`, a: `Yes. We damp mop timber with a cleaner suited to the finish, work with the grain and avoid soaking the boards, so the floor dries streak-free.` },
       { id: 'kd2', q: `Do you clean ceiling fans and VJ walls?`, a: `Yes. Every fan blade, light fitting and VJ wall is dusted and wiped as part of the bond clean. Stairs and verandahs are cleaned too, and listed on your quote if they are part of your lease.` },
-      { id: 'kd3', q: `How is a Kedron bond clean priced?`, a: `{pricing} Send photos of the kitchen, bathrooms and any verandah or laundry downstairs, and we reply within {replyTime}.` },
+      { id: 'kd3', q: `How is a Kedron bond clean priced?`, a: `Send photos of the kitchen, bathrooms and any verandah or laundry downstairs, and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving a short way along Gympie Road or Lutwyche Road? We also clean these neighbouring suburbs:`,
     cta: { h2: `Moving out of a Kedron rental? Get a clear quote from your photos.`, p: `Photos of the kitchen, bathrooms, floors and any verandah are all we need.` },
@@ -94,8 +94,8 @@ export const north: AreaContent[] = [
       h2: `Apartment ovens, balcony glass and carpet in Chermside units`,
       html: `<p>Apartment kitchens in Chermside are compact, so the oven and rangehood carry most of the inspection. We clean the oven inside and out, including the door glass, racks and trays, wash the rangehood and its filter, degrease the cooktop and wipe the splashback, then photograph the finished kitchen. A greasy rangehood filter is one of the quickest ways to lose points on an exit report, and it is also one of the easiest to fix properly.</p>
 <p>Balconies come next. We wipe glass balustrade panels and frames, clean sliding door tracks with a detail brush, and sweep and wash the balcony floor without letting water run onto the neighbour below. If your lease includes a large balcony, mention it when you book so it is on your quote.</p>
-<p>Most Chermside units, and plenty of the houses off Gympie Road, have carpet in the bedrooms. {carpet} Houses off Gympie Road often add a garage, a patio and a second living area, so we list those on the quote as separate lines.</p>
-<p>If your agent comes back with a list after the clean, here is how the promise works: {bondBack} {pricing} Read more on our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> page.</p>`,
+<p>Most Chermside units, and plenty of the houses off Gympie Road, have carpet in the bedrooms. Carpet steam cleaning is included with the bond clean. Houses off Gympie Road often add a garage, a patio and a second living area, so we list those on the quote as separate lines.</p>
+<p>If your agent comes back with a list after the clean, book the free re-clean from your quote. Read more on our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> page.</p>`,
     },
     photos: ['bathroom', 'carpet'],
     photoIntro: `A bathroom and a carpet, two areas agents check in Chermside units. Results from our Brisbane jobs:`,
@@ -109,8 +109,8 @@ export const north: AreaContent[] = [
     ],
     faqs: [
       { id: 'ch1', q: `Do you clean apartments near Westfield Chermside?`, a: `Yes. We clean units and apartments across Chermside 4032 and arrange the lift and loading dock with your building manager. Send the manager's details with your photos when you book.` },
-      { id: 'ch2', q: `Do the bedrooms in my Chermside unit need a carpet clean?`, a: `If they are carpeted, yes, and the carpet steam clean is included with every full bond clean. {carpet}` },
-      { id: 'ch3', q: `How is a Chermside bond clean priced?`, a: `{pricing} Send photos of the kitchen, bathroom and balcony and we reply within {replyTime}.` },
+      { id: 'ch2', q: `Do the bedrooms in my Chermside unit need a carpet clean?`, a: `If they are carpeted, yes — the carpet steam clean is included with every full bond clean.` },
+      { id: 'ch3', q: `How is a Chermside bond clean priced?`, a: `Send photos of the kitchen, bathroom and balcony and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving a short way from Westfield Chermside or Gympie Road? We also clean these nearby suburbs:`,
     cta: { h2: `Leaving a Chermside unit, apartment or house?`, p: `Send photos of the kitchen, bathroom and balcony and get a clear quote.` },
@@ -151,9 +151,9 @@ export const north: AreaContent[] = [
       h2: `Tiles, tracks and garages in Aspley houses`,
       html: `<p>Tiled floors look simple until you get close. Grout lines in a hallway or kitchen collect dirt that a quick mop leaves behind, and agents notice a dull, patchy floor under good light. We vacuum or sweep, then mop tiled areas with the right product and scrub heavily marked grout by hand, so the floor looks even from room to room.</p>
 <p>Sliding door tracks are the other Aspley favourite. A lowset with a patio usually has at least one big sliding door, and the track fills with sand, leaves and insects over a long tenancy. We vacuum the track, scrub it with a detail brush and wipe the frame and glass. If the garage is part of your lease, we sweep the floor, clear cobwebs and wipe the walls and shelving, and list it as a separate line on your quote.</p>
-<p>Bedrooms in these houses are usually carpeted, and with three or four of them the carpet work adds up. {carpet} Families with a dog or cat can combine the clean with our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a>, which also covers pet hair and arranges flea treatment through {pestPartner}.</p>
+<p>Bedrooms in these houses are usually carpeted, and with three or four of them the carpet work adds up. Carpet steam cleaning is included with the bond clean. Families with a dog or cat can combine the clean with our <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a>, which also covers pet hair and arranges flea treatment through {pestPartner}.</p>
 <p>Bathrooms multiply in a bigger house. An ensuite, a main bathroom and a separate toilet each need the shower screen, grout, taps, mirror and exhaust fan cleaned, and each is priced into your quote from your photos. Kitchens are usually generous, with a full-size oven, a pantry and plenty of cupboards, so we clean inside every cupboard and degrease the rangehood and oven.</p>
-<p>If your agent flags something after the clean, here is the promise: {bondBack}</p>`,
+<p>If your agent flags something after the clean, we come back under the free re-clean on your quote.</p>`,
     },
     photos: ['stairCarpet', 'kitchenSink'],
     photoIntro: `Carpet and a kitchen sink, two areas agents check in Aspley homes. Results from our Brisbane jobs:`,
@@ -169,7 +169,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'asp1', q: `Do you clean garages and patios in Aspley houses?`, a: `Yes, as add-ons. Garages and covered patios are listed as separate lines on your quote, so you know what is included before we arrive.` },
       { id: 'asp2', q: `Can you clean large tiled floors and sliding door tracks?`, a: `Yes. Tiled floors are mopped and marked grout is scrubbed, and every sliding door track is vacuumed, scrubbed and wiped.` },
-      { id: 'asp3', q: `How long does a four-bedroom Aspley house take?`, a: `A team of two usually needs most of the day for a four-bedroom house with multiple bathrooms and a garage. {pricing}` },
+      { id: 'asp3', q: `How long does a four-bedroom Aspley house take?`, a: `A team of two usually needs most of the day for a four-bedroom house with multiple bathrooms and a garage. The price is fixed from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a few streets from Gympie Road? We also clean these nearby suburbs:`,
     cta: { h2: `Moving out of an Aspley house or townhouse?`, p: `One booking for the clean, the carpets and the garage, with a clear quote from your photos.` },
@@ -255,10 +255,10 @@ export const north: AreaContent[] = [
     extra: {
       h2: `Big houses, pets and outdoor areas in Bracken Ridge`,
       html: `<p>A bigger house does not need a different approach, only more time and a better plan. We start with the rooms furthest from the door, work through bedrooms and bathrooms, then finish with the kitchen and living areas so nothing is walked over after it is cleaned. Skirting boards, door frames, light switches and ceiling fans are all part of the job, and they matter more in a large house because there are so many of them.</p>
-<p>Pets are the Bracken Ridge detail. Dogs and cats leave hair in the carpet, in the track of the back door and in the vents, and the smell can linger in a bedroom carpet long after the animal has gone. {carpet} The <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> adds pet hair removal and arranges flea treatment through {pestPartner}, with every receipt together in one report.</p>
+<p>Pets are the Bracken Ridge detail. Dogs and cats leave hair in the carpet, in the track of the back door and in the vents, and the smell can linger in a bedroom carpet long after the animal has gone. Carpet steam cleaning is included with the bond clean. The <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> adds pet hair removal and arranges flea treatment through {pestPartner}, with every receipt together in one report.</p>
 <p>Outdoor areas finish the list. We sweep and wash patios, clean sliding door tracks and wipe outdoor light fittings, and sweep garages and carports with cobwebs down. These are listed as separate lines on your quote, so tell us what your lease includes.</p>
 <p>Kitchens and laundries in a family house take a beating. A full-size oven, a rangehood filter, a pantry and a long run of cupboards all need to be cleaned inside, and the laundry tub, cupboards and the floor behind the machine are checked just as closely. Walls near the kitchen and in kids' rooms collect marks, so we spot clean scuffs as we go and note anything that needs full wall washing.</p>
-<p>If your agent flags anything after the clean: {bondBack} {pricing}</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote.</p>`,
     },
     photos: ['carpetStain', 'fan'],
     photoIntro: `Carpet marks and a ceiling fan, two details agents check in family homes. Results from our Brisbane jobs:`,
@@ -273,7 +273,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'br1', q: `Do you do pet owner bond cleans in Bracken Ridge?`, a: `Yes. We steam clean carpets, remove pet hair from carpets, skirting and vents, and arrange flea treatment through {pestPartner} when your lease asks for it.` },
       { id: 'br2', q: `Do you clean garages, carports and patios?`, a: `Yes, as add-ons listed as separate lines on your quote, so tell us what your lease covers when you book.` },
-      { id: 'br3', q: `How long does a large Bracken Ridge house take?`, a: `Most of a day for a team of two, with the order of rooms planned around your inspection time. {pricing}` },
+      { id: 'br3', q: `How long does a large Bracken Ridge house take?`, a: `Most of a day for a team of two, with the order of rooms planned around your inspection time. The price is fixed from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a short way along Telegraph Road? We also clean these nearby suburbs:`,
     cta: { h2: `Moving out of a Bracken Ridge house or townhouse?`, p: `Bond clean, carpets and outdoor areas in one clear quote from your photos.` },
@@ -313,10 +313,10 @@ export const north: AreaContent[] = [
     extra: {
       h2: `Ducted vents, carpet and alfresco areas in North Lakes homes`,
       html: `<p>Ducted air-conditioning is the detail that gives away a quick clean in North Lakes. Every room has a vent and the hallway has a large return grille, and dust collects on both. An agent looking up will see it straight away. We dust and wipe every vent and the return grille and photograph them in your report, along with the split-system filters if the house has them.</p>
-<p>The carpet is the second big item. A four-bedroom house with a media room can have five or six carpeted rooms and a staircase. {carpet} We vacuum first, then steam clean each room, so the whole house is done in the same visit rather than as a second booking.</p>
+<p>The carpet is the second big item. A four-bedroom house with a media room can have five or six carpeted rooms and a staircase. Carpet steam cleaning is included with the bond clean. We vacuum first, then steam clean each room, so the whole house is done in the same visit rather than as a second booking.</p>
 <p>Alfresco areas, patios and garages complete the list. We sweep and wash the alfresco floor, wipe the fan and lights and clean the sliding doors and tracks. Any outdoor kitchen, large garage or balcony is listed as a separate line on your quote, so tell us what is in your lease. Inside, we use gentle products on new paint and stone so finishes are not dulled.</p>
 <p>Bathrooms are the other place a near-new house is judged. Ensuites and main bathrooms have glass shower screens, stone or tiled surrounds and modern tapware, all of which show water marks and soap film. We clean screens, tracks, grout and taps and wipe mirrors and exhaust fans, and we use products that will not dull the finish. Because the homes are larger, we plan a full day and start with the bathrooms.</p>
-<p>If your agent flags anything after the clean: {bondBack} If you are also leaving with pets, the <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets and pest treatment in one booking.</p>`,
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. If you are also leaving with pets, the <a href="/pet-owner-bond-cleaning-brisbane/">pet owner bond clean</a> covers carpets and pest treatment in one booking.</p>`,
     },
     photos: ['carpet', 'showerScreen'],
     photoIntro: `Carpet and a glass shower screen, two details agents check in newer North Lakes homes. Results from our Brisbane jobs:`,
@@ -331,7 +331,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'nl1', q: `Is North Lakes within your service area?`, a: `Yes, North Lakes is one of our regular areas. We schedule crews there in blocks, so we offer the nearest day we are up that way.` },
       { id: 'nl2', q: `Do you clean ducted air-con vents and return grilles?`, a: `Yes. Every vent and the return grille are dusted and wiped, and photographed in your report.` },
-      { id: 'nl3', q: `How is a four-bedroom North Lakes bond clean priced?`, a: `{pricing} Extra bathrooms, alfresco areas and the garage are listed as lines on the same quote. Send photos and we reply within {replyTime}.` },
+      { id: 'nl3', q: `How is a four-bedroom North Lakes bond clean priced?`, a: `Extra bathrooms, alfresco areas and the garage are listed as lines on the same quote. Send photos and we reply within {replyTime}.` },
     ],
     nearbyIntro: `Moving from North Lakes to somewhere nearby? We also clean these suburbs:`,
     cta: { h2: `Leaving a North Lakes house or townhouse?`, p: `Every bathroom, vent, carpet and the garage, priced from your photos before we arrive.` },

@@ -15,12 +15,11 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
 ---
 <BaseLayout title="Contact & Free Quote | Bond Cleaning Brisbane Co." description="Get a bond cleaning quote in Brisbane from your photos. Four taps, then your details, and we text your price during business hours. Phone, WhatsApp or email." crumbs={crumbs} schema={[contactPage()]} bodyClass="page-core">
   <PageHero eyebrow="Clear quote from your photos" h1="Get Your Free Bond Cleaning Quote">
-    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text your quote within {replyTime} during business hours. {pricing} Looking for a bond cleaner near you? If you\'re on the Northside or in the inner north, we\'re local.')} />
+    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text your quote during {replyTime}. {pricing} Looking for a bond cleaner near you? If you\'re on the Northside or in the inner north, we\'re local.')} />
     <ul class="contact-channels">
       <li><Icon name="phone" /><a href={telHref()} data-track="call_click" data-track-location="contact">{business.phone}</a></li>
       <li><Icon name="whatsapp" /><a href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact">{waChannelLabel}</a></li>
-      <li><Icon name="mail" /><a href={mailHref('sales')}>{business.emailSales}</a></li>
-      <li><Icon name="mail" /><a href={mailHref()}>{business.email}</a></li>
+      <li><Icon name="mail" /><a href={mailHref('sales')}>{business.email}</a></li>
       <li><Icon name="clock" /><span>{business.hours}</span></li>
       <li><Icon name="pin" /><span>{business.serviceArea}</span></li>
     </ul>

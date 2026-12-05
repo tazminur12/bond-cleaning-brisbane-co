@@ -35,28 +35,28 @@ export const business = {
    * call buttons stay on `phone` / `phoneE164`; WhatsApp buttons use this.
    */
   whatsapp: '61485904699',
-  /** Primary public email (footer, schema, privacy) — must match the live .com.au domain */
-  email: 'info@bondcleaningbrisbaneco.com.au',
+  /** Public contact email — sales@ until info@ mailbox is active */
+  email: 'sales@bondcleaningbrisbaneco.com.au',
   /** Quotes and sales enquiries (SMTP mailbox) */
   emailSales: 'sales@bondcleaningbrisbaneco.com.au',
-  hours: '',
-  hoursSchema: { opens: '07:00', closes: '19:00' },
+  hours: 'Monday to Sunday, 5:00 AM – 10:00 PM (Brisbane time)',
+  hoursSchema: { opens: '05:00', closes: '22:00' },
   serviceArea: "Serving Brisbane's Northside and inner north",
-  /** How fast we reply with a quote during business hours */
+  /** How fast we reply with a quote during opening hours */
   replyTime: 'business hours',
   /** Same/next-day call cut-off. Empty until confirmed. */
   cutOff: '',
   pestPartner: 'a licensed pest partner',
-  gbpReviewLink: '[GBP_REVIEW_LINK]',
+  gbpReviewLink: 'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA',
   /**
    * Social + GBP URLs for LocalBusiness sameAs and footer icons.
-   * Add the Google Business Profile URL here once it exists.
    */
   sameAs: [
     'https://www.facebook.com/profile.php?id=61596610421039',
     'https://www.instagram.com/bondcleanbrisbaneco/',
     'https://x.com/BondCleaningco',
     'https://au.pinterest.com/brisbanebcc/',
+    'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA',
   ] as string[],
   /** Analytics: GA4 measurement ID (G-XXXXXXXX). Leave empty when GTM loads GA4. */
   ga4Id: '',
@@ -103,7 +103,7 @@ export const confirmed: Record<string, boolean> = {
   cancellation: false,
   monthlyInvoicing: false,
   noUrgentSurcharge: false,
-  hours: false,
+  hours: true,
   turnaround: false,
   dryTimes: false,
 };
