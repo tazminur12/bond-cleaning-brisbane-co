@@ -115,8 +115,8 @@ export const faqs: Record<string, Faq> = {
   },
   C17: {
     id: 'C17',
-    q: 'Is your bond back guarantee real?',
-    a: "Yes. It's written on your quote and invoice. {bondBack} It covers a free re-clean of anything we cleaned that the agent flags. It can't cover damage, repairs or things outside the cleaning scope.",
+    q: 'Is your free re-clean real?',
+    a: "Yes. It's written on your quote and invoice. {bondBack} It covers a free re-clean of anything we cleaned that the agent flags. It can't cover damage, repairs or things outside the cleaning scope, and it is not a promise of a full bond refund.",
   },
   C18: {
     id: 'C18',
@@ -212,8 +212,8 @@ export const faqs: Record<string, Faq> = {
   },
   F2: {
     id: 'F2',
-    q: 'Do I have to pay extra for the bond back guarantee?',
-    a: 'No. It comes with every bond clean. We never use the guarantee to sell add-ons.',
+    q: 'Do I have to pay extra for the free re-clean?',
+    a: 'No. It comes with every bond clean. We never use the free re-clean to sell add-ons.',
   },
   F3: {
     id: 'F3',

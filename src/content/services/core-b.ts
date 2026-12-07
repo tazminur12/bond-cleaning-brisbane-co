@@ -261,7 +261,7 @@ export const coreB: ServiceContent[] = [
   },
 
   // ---------------------------------------------------------------------------
-  // Tier 3 (evaluating) · Bond back guarantee
+  // Tier 3 (evaluating) · Free re-clean guarantee (/bond-back-guarantee/ URL kept)
   {
     slug: 'bond-back-guarantee',
     tier: 3,
@@ -269,7 +269,7 @@ export const coreB: ServiceContent[] = [
     icon: 'shield',
     intro: `<p>{bondBack}</p>
 <p>{carpet}</p>
-<p>The guarantee is written on your quote and invoice, with the conditions in plain English. No extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
+<p>The free re-clean is written on your quote and invoice, with the conditions in plain English. No extra fee, no add-on to unlock it. Get a free quote within {replyTime}.</p>`,
     heroPhoto: 'bathroom',
     heroAlt: 'Free re-clean guarantee result: shower tiles and grout before and after end of lease cleaning in Brisbane',
     photos: ['bathroom', 'shower'],
@@ -277,8 +277,8 @@ export const coreB: ServiceContent[] = [
       h2: 'Guarantees that disappear when you need them',
       quotes: ['"No guarantee unless I paid extra for the walls."', '"Their guarantee was three days. The inspection was day five."', '"They said they\'d come back. They never did."'],
       paras: [
-        "A lot of \"bond back guarantees\" have a catch. Some only apply if you buy the carpet package. Some expire before the agent has even inspected. Some depend on the cleaner answering the phone after they've been paid.",
-        "Ours is simple because it has to be. It comes with every bond clean, lasts until the agent's inspection, and is written down where you can see it.",
+        'A lot of cleaning "guarantees" have a catch. Some only apply if you buy the carpet package. Some expire before the agent has even inspected. Some depend on the cleaner answering the phone after they\'ve been paid.',
+        "Ours is simple because it has to be: a free re-clean if your agent flags anything we cleaned. It comes with every bond clean, runs for {guaranteeDays} from the clean with your exit report, and is written down where you can see it.",
       ],
     },
     included: {
@@ -295,8 +295,8 @@ export const coreB: ServiceContent[] = [
       {
         id: 'how-long',
         eyebrow: 'How long it lasts',
-        h2: 'Until the agent signs off',
-        html: '<p>{bondBack} If the agent sends a list within {guaranteeDays} of the clean, we return and fix anything we cleaned. If they flag something again after our re-clean, we come back again, subject to team availability.</p>',
+        h2: 'Within {guaranteeDays} of the clean',
+        html: '<p>{bondBack} Send us the agent\'s list with your exit report within {guaranteeDays} of the clean and we return to fix anything we cleaned. If they flag something again after our re-clean, we come back again, subject to team availability.</p>',
         component: 'seal',
         bg: 'sand',
       },
@@ -304,44 +304,44 @@ export const coreB: ServiceContent[] = [
         id: 'claim',
         eyebrow: 'How to claim',
         h2: 'Send us the list. That\'s it.',
-        html: `<ol><li><strong>Forward the agent's email or list and exit report</strong> by text, WhatsApp or email, within {guaranteeDays} of the clean.</li><li><strong>We confirm a return time</strong> (subject to team availability) and arrange access with you or the agent.</li><li><strong>We fix every item we cleaned</strong> and photograph each one.</li><li><strong>You send the new photos to the agent.</strong> We repeat until they sign off.</li></ol>`,
+        html: `<ol><li><strong>Forward the agent's email or list and exit report</strong> by text, WhatsApp or email, within {guaranteeDays} of the clean.</li><li><strong>We confirm a return time</strong> (subject to team availability) and arrange access with you or the agent.</li><li><strong>We fix every item we cleaned</strong> and photograph each one.</li><li><strong>You send the new photos to the agent.</strong></li></ol>`,
       },
       {
         id: 'not-covered',
         eyebrow: 'What is not covered',
         h2: 'The honest exclusions',
-        html: `${ticks(['Damage, repairs and anything that needs a tradesperson', 'Fair wear and tear: faded paint, worn carpet, old scratches', 'Marks that won\'t come off without repainting', 'Areas you didn\'t book, like a garage that wasn\'t on your quote', 'Mould from leaks or building faults, which is the owner\'s maintenance issue', 'Anything changed after we left, like items moved back in'])}<p>Can any cleaner guarantee your full bond back? No honest one can, because your bond also covers rent, damage and things outside cleaning. We guarantee what we control: the clean, the photos and the re-clean.</p>`,
+        html: `${ticks(['Damage, repairs and anything that needs a tradesperson', 'Fair wear and tear: faded paint, worn carpet, old scratches', 'Marks that won\'t come off without repainting', 'Areas you didn\'t book, like a garage that wasn\'t on your quote', 'Mould from leaks or building faults, which is the owner\'s maintenance issue', 'Anything changed after we left, like items moved back in'])}<p>We do not promise your full bond refund. Your bond also covers rent, damage and things outside cleaning. What we promise is what we control: the clean, the photos and a free re-clean if the agent flags anything we cleaned.</p>`,
         bg: 'bg',
       },
       {
         id: 'no-upsell',
         eyebrow: 'No strings',
-        h2: 'Bond back cleaning with nothing to unlock',
-        html: '<p>You never have to buy an add-on to "activate" the guarantee. You never have to leave a review for it. You never have to pay a deposit to keep it. It\'s one guarantee, the same on every bond clean, worded the same on every page of this site and on your invoice.</p>',
+        h2: 'Free re-clean with nothing to unlock',
+        html: '<p>You never have to buy an add-on to "activate" the free re-clean. You never have to leave a review for it. You never have to pay a deposit to keep it. It\'s the same promise on every bond clean, worded the same on every page of this site and on your invoice.</p>',
       },
       {
         id: 'acl',
         eyebrow: 'Your consumer rights',
         h2: 'Australian Consumer Law comes first',
-        html: '<p>Our re-clean guarantee is in addition to your rights under the Australian Consumer Law, not instead of them. Services must be provided with due care and skill. If we fall short, you\'re entitled to have it fixed, whatever our own terms say. Read the full <a href="/terms/">guarantee terms and conditions</a>.</p>',
+        html: '<p>Our free re-clean promise is in addition to your rights under the Australian Consumer Law, not instead of them. Services must be provided with due care and skill. If we fall short, you\'re entitled to have it fixed, whatever our own terms say. Read the full <a href="/terms/">terms and conditions</a>.</p>',
         bg: 'sand',
       },
     ],
     price: {
-      h2: 'What bond back guarantee cleaning costs you',
-      html: '<p>Nothing. It\'s part of every bond clean. Get a free quote for your property. Compare that with "from $45" adverts that charge separately for the guarantee, the oven or the walls.</p>',
+      h2: 'What the free re-clean costs you',
+      html: '<p>Nothing. It\'s part of every bond clean. Get a free quote for your property. Compare that with "from $45" adverts that charge separately for a guarantee, the oven or the walls.</p>',
     },
     faqs: [
-      { id: 'bg1', q: 'Do I have to pay extra for the guarantee?', a: 'No. It comes with every bond clean. We never make the guarantee depend on buying add-ons.' },
-      { id: 'bg2', q: 'How long does the guarantee last?', a: '{bondBack}' },
-      { id: 'bg3', q: 'What happens if the agent finds something?', a: 'Send us their list with your exit report. {bondBack}' },
+      { id: 'bg1', q: 'Do I have to pay extra for the free re-clean?', a: 'No. It comes with every bond clean. We never make it depend on buying add-ons.' },
+      { id: 'bg2', q: 'How long does the free re-clean last?', a: '{bondBack}' },
+      { id: 'bg3', q: 'What happens if the agent finds something?', a: 'Send us their list with your exit report within {guaranteeDays} of the clean. {bondBack}' },
       { id: 'bg4', q: "What isn't covered?", a: "Damage, fair wear and tear, marks that won't come off without repainting, and areas you didn't book." },
-      { id: 'bg5', q: "Can you guarantee I'll get my full bond back?", a: 'No honest cleaner can, because the bond also covers rent and damage. We guarantee the clean, the photos and the re-clean.' },
+      { id: 'bg5', q: 'Do you promise I will get my full bond refund?', a: 'No. We do not promise a full bond refund, because the bond also covers rent and damage. We promise a free re-clean of anything we cleaned that the agent flags, within {guaranteeDays} of the clean with your exit report.' },
       ...pick('F13', 'F2'),
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'failed-inspection-reclean-brisbane'],
-    cta: { h2: 'A guarantee worth having.', p: 'Get a free quote with a free re-clean if your agent flags anything, written on it.' },
-    areasIntro: 'The same guarantee applies in every suburb we clean.',
+    cta: { h2: 'A free re-clean worth having.', p: 'Get a free quote with a free re-clean if your agent flags anything, written on it.' },
+    areasIntro: 'The same free re-clean applies in every suburb we clean.',
   },
 
   // ---------------------------------------------------------------------------

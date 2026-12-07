@@ -30,7 +30,7 @@ export const freeGuides = [
     href: 'https://pushy-van-a7c.notion.site/42d2cae14edc80f2b5eadbdf12cd5897',
   },
   {
-    label: 'Bond Cleaning Brisbane Guide 2',
+    label: 'Bond Back Guarantee Brisbane | Free Re-Clean If Flagged',
     href: 'https://pushy-van-a7c.notion.site/42e2cae14edc80f9b79cc74b370cec16',
   },
   {
