@@ -7,6 +7,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import ReviewQuote from '../components/ReviewQuote.astro';
 import AreasGrid from '../components/AreasGrid.astro';
 import AskBox from '../components/AskBox.astro';
+import FindUsOnline from '../components/FindUsOnline.astro';
 import { business } from '../config/site';
 import { telHref, waHref, waDisplay, waIsSeparate, mailHref, t } from '../lib/tpl';
 import { contactPage } from '../lib/schema';
@@ -52,6 +53,8 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
       </div>
     </div>
   </section>
+
+  <FindUsOnline />
 
   <section class="section section--areas" aria-labelledby="areas-h2">
     <div class="container">

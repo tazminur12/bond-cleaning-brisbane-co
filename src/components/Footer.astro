@@ -1,14 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { business } from '../config/site';
+import { business, platforms, freeGuides } from '../config/site';
 import { telHref, mailHref } from '../lib/tpl';
 const year = new Date().getFullYear();
-const social = [
-  { href: 'https://www.facebook.com/profile.php?id=61596610421039', label: 'Facebook', icon: 'facebook' },
-  { href: 'https://www.instagram.com/bondcleanbrisbaneco/', label: 'Instagram', icon: 'instagram' },
-  { href: 'https://x.com/BondCleaningco', label: 'X (Twitter)', icon: 'twitter' },
-  { href: 'https://au.pinterest.com/brisbanebcc/', label: 'Pinterest', icon: 'pinterest' },
-].filter((s) => business.sameAs.includes(s.href));
 ---
 <footer class="site-footer on-navy">
   <div class="container">
@@ -22,17 +16,16 @@ const social = [
           <li><Icon name="pin" /><span>{business.serviceArea}</span></li>
           {business.hours && !business.hours.includes('[') && <li><Icon name="clock" /><span>{business.hours}</span></li>}
         </ul>
-        {social.length > 0 && (
-          <ul class="footer-social" aria-label="Social profiles">
-            {social.map((s) => (
-              <li>
-                <a href={s.href} target="_blank" rel="noopener me" aria-label={s.label}>
-                  <Icon name={s.icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <p class="footer-follow-label">Follow us</p>
+        <ul class="footer-social" aria-label="Follow us">
+          {platforms.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <div class="footer-col">
@@ -54,6 +47,16 @@ const social = [
             <li><a href="/blog/">Tips and guides</a></li>
             <li><a href="/terms/">Terms</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Free guides</h2>
+          <ul class="links">
+            {freeGuides.map((g) => (
+              <li>
+                <a href={g.href} target="_blank" rel="noopener">{g.label}</a>
+              </li>
+            ))}
           </ul>
         </div>
       </nav>

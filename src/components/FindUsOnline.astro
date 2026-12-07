@@ -1,0 +1,43 @@
+---
+/** Shared "Find us online" block for Contact and About. */
+import Icon from './Icon.astro';
+import { platforms, freeGuides } from '../config/site';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+const {
+  heading = 'Find us online',
+  intro = 'Follow Bond Cleaning Brisbane Co. on the platforms below, or open a free guide before you book.',
+} = Astro.props;
+---
+<section class="section section--find-online surface-sand" aria-labelledby="find-online-h2">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Online</p>
+      <h2 id="find-online-h2">{heading}</h2>
+      <p>{intro}</p>
+    </div>
+    <ul class="find-online-platforms" aria-label="Platform profiles">
+      {platforms.map((p) => (
+        <li>
+          <a href={p.href} target="_blank" rel="noopener">
+            <span class="find-online-platforms__icon" aria-hidden="true"><Icon name={p.icon} /></span>
+            <span>{p.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="find-online-guides">
+      <h3 class="find-online-guides__h">Free guides</h3>
+      <ul class="find-online-guides__list">
+        {freeGuides.map((g) => (
+          <li>
+            <a href={g.href} target="_blank" rel="noopener">{g.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

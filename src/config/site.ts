@@ -8,6 +8,37 @@
  * from that promise's wording once the owner has signed it off.
  */
 
+/** Platform profiles for footer icons, Find us online, and LocalBusiness sameAs. */
+export const platforms = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596610421039', icon: 'facebook' },
+  { label: 'Instagram', href: 'https://www.instagram.com/bondcleanbrisbaneco', icon: 'instagram' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@BondCleaningBrisbaneCo', icon: 'youtube' },
+  { label: 'Google Maps', href: 'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA', icon: 'maps' },
+  { label: 'X', href: 'https://x.com/BondCleaningco', icon: 'twitter' },
+  { label: 'Pinterest', href: 'https://au.pinterest.com/brisbanebcc', icon: 'pinterest' },
+  { label: 'Reddit', href: 'https://www.reddit.com/user/Bondcleanbrisbaneco/', icon: 'reddit' },
+  { label: 'Quora', href: 'https://www.quora.com/profile/Bond-Cleaning-Brisbane-Co', icon: 'quora' },
+  { label: 'Medium', href: 'https://medium.com/@brisbanebcc', icon: 'medium' },
+  { label: 'Substack', href: 'https://substack.com/@bondcleaningbrisbaneco', icon: 'substack' },
+  { label: 'Houzz', href: 'https://www.houzz.com.au/user/bondcleaning-brisbaneco', icon: 'houzz' },
+] as const;
+
+/** External free guides (footer column + sameAs). */
+export const freeGuides = [
+  {
+    label: 'Northside Bond Cleaning Guide',
+    href: 'https://pushy-van-a7c.notion.site/42d2cae14edc80f2b5eadbdf12cd5897',
+  },
+  {
+    label: 'Bond Cleaning Brisbane Guide 2',
+    href: 'https://pushy-van-a7c.notion.site/42e2cae14edc80f9b79cc74b370cec16',
+  },
+  {
+    label: 'QLD Bond Cleaning Checklist',
+    href: 'https://sites.google.com/view/bondcleaningbrisbane-co/home',
+  },
+] as const;
+
 export const business = {
   name: 'Bond Cleaning Brisbane Co.',
   identity:
@@ -48,16 +79,10 @@ export const business = {
   cutOff: '',
   pestPartner: 'a licensed pest partner',
   gbpReviewLink: 'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA',
-  /**
-   * Social + GBP URLs for LocalBusiness sameAs and footer icons.
-   */
-  sameAs: [
-    'https://www.facebook.com/profile.php?id=61596610421039',
-    'https://www.instagram.com/bondcleanbrisbaneco/',
-    'https://x.com/BondCleaningco',
-    'https://au.pinterest.com/brisbanebcc/',
-    'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA',
-  ] as string[],
+  platforms,
+  freeGuides,
+  /** LocalBusiness sameAs: every public platform + free-guide URL. */
+  sameAs: [...platforms.map((p) => p.href), ...freeGuides.map((g) => g.href)] as string[],
   /** Analytics: GA4 measurement ID (G-XXXXXXXX). Leave empty when GTM loads GA4. */
   ga4Id: '',
   /** Google Tag Manager container — loaded on every page via BaseLayout. */
