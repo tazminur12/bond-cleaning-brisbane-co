@@ -365,7 +365,7 @@ export const posts: Post[] = [
 
 <h2>What happens after the inspection</h2>
 <p>If everything matches, the agent signs off and you can lodge your bond refund with the RTA. If they find problems, they'll usually send a list and a deadline to fix them. Ask for the list in writing with photos. A vague "the unit wasn't up to standard" isn't something you can fix; a list of specific items is. For bonds lodged after 30 September 2024, an agent who claims against the bond must provide supporting evidence within 14 days (see the ${rta(RTA_END, "RTA's ending a tenancy guide")}).</p>
-<p>If you booked a clean with us and the agent flags something we cleaned, here is our promise: ${business.bondBackGuarantee} The details are on our <a href="/bond-back-guarantee/">free re-clean guarantee</a> page.</p>
+<p>If you booked a clean with us and the agent flags something we cleaned, here is our promise: ${business.bondBackGuarantee} The details are on our <a href="/bond-back-guarantee/">bond back guarantee</a> page.</p>
 
 <h2>How to walk through it yourself first</h2>
 <p>The day before your inspection, do the agent's route: open the oven, look up at every fan, slide every window, open every cupboard. Photograph each room in daylight. If you've booked an <a href="/end-of-lease-cleaning-brisbane/">end of lease clean</a>, your dated photo report does this for you and becomes your evidence if there's ever a dispute.</p>
@@ -464,7 +464,7 @@ export const posts: Post[] = [
 
 <h2>How cleaning fits into your bond timeline</h2>
 <p>Cleaning issues are the most common reason an agent holds a bond signature. A proper <a href="/">bond cleaning Brisbane</a> job done to the agent's checklist, with a photo report, takes most of that risk away. Our <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> service works to the same list that property managers use.</p>
-<p>If the agent does flag something we cleaned, here is our promise: ${business.bondBackGuarantee} See the <a href="/bond-back-guarantee/">free re-clean guarantee</a> for how it works. We also make it easy to compare options: get a clear quote on the <a href="/pricing/">bond cleaning prices</a> page, with nothing added without your OK.</p>
+<p>If the agent does flag something we cleaned, here is our promise: ${business.bondBackGuarantee} See the <a href="/bond-back-guarantee/">bond back guarantee</a> for how it works. We also make it easy to compare options: get a clear quote on the <a href="/pricing/">bond cleaning prices</a> page, with nothing added without your OK.</p>
 
 <p><em>This guide is general information based on RTA guidance, not legal advice. Timeframes and forms can change, so check the RTA website for your situation.</em></p>
 <p><strong>Sources:</strong> ${rta(RTA_END, 'RTA: Ending a tenancy')} · ${rta('https://www.rta.qld.gov.au/ending-a-tenancy/bond-refunds', 'RTA: Bond refunds')} · ${rta(RTA_CLEAN, 'RTA: Cleaning when vacating')}</p>`,
@@ -630,7 +630,7 @@ export const posts: Post[] = [
 <li><strong>Proof</strong>: a dated, room-by-room photo report and an invoice for the agent.</li>
 <li><strong>Accountability</strong>: one business, one contact, insured, with a clear process if something goes wrong.</li>
 </ol>
-<p>That's how our <a href="/bond-back-guarantee/">free re-clean if your agent flags anything</a> works. It's also the checklist we'd suggest using to compare any bond cleaner, us included.</p>
+<p>That's how our <a href="/bond-back-guarantee/">bond back guarantee</a> works. It's also the checklist we'd suggest using to compare any bond cleaner, us included.</p>
 
 <h2>A middle option</h2>
 <p>Some renters do most of the clean themselves and book just the hardest parts: the oven, the carpets or the windows and tracks. It's a sensible compromise for a well-kept place. Others do the whole clean and keep a professional's number handy in case the agent sends a list; our failed inspection rescue exists for that.</p>

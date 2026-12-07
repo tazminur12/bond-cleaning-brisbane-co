@@ -111,6 +111,11 @@ export const flags = {
   freeCancellationHours: null as number | null,
   monthlyInvoicing: false,
   noUrgentSurcharge: false,
+  /**
+   * When false, /bond-back-guarantee/ keeps the current live ServicePage.
+   * Flip to true after Sid’s figures fill the placeholders — then Rich Results + publish.
+   */
+  publishBondBackGuaranteeRebuild: false,
 };
 
 /** Set an entry to true once the owner confirms it; the [brackets] disappear from that wording. */

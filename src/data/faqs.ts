@@ -118,6 +118,11 @@ export const faqs: Record<string, Faq> = {
     q: 'Is your free re-clean real?',
     a: "Yes. It's written on your quote and invoice. {bondBack} It covers a free re-clean of anything we cleaned that the agent flags. It can't cover damage, repairs or things outside the cleaning scope, and it is not a promise of a full bond refund.",
   },
+  C22: {
+    id: 'C22',
+    q: 'Do you offer a bond back guarantee?',
+    a: 'Yes. Our <a href="/bond-back-guarantee/">bond back guarantee</a> is a free re-clean if your agent flags any cleaning item. Send the exit report within 5 days of the clean. It covers cleaning only, not damage, wear and tear or other deductions.',
+  },
   C18: {
     id: 'C18',
     q: "What if you don't show up?",

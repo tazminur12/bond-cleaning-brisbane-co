@@ -1,0 +1,333 @@
+---
+/**
+ * Full rebuild of /bond-back-guarantee/ (Website Takeover brief).
+ * Bracketed placeholders stay visible until Sid’s real figures arrive.
+ * Do not invent turnaround, stats, reviews, photos or YouTube embeds.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import FaqList from '../FaqList.astro';
+import { business } from '../../config/site';
+import { areaUrl } from '../../lib/data';
+import { telHref, waHref } from '../../lib/tpl';
+import { breadcrumb, faqPage, serviceSchema, businessId, siteUrl } from '../../lib/schema';
+import type { Faq } from '../../data/faqs';
+
+const pageUrl = '/bond-back-guarantee/';
+const title = 'Bond Back Guarantee Brisbane | Free Re-Clean If Flagged';
+const description =
+  "If your agent flags any cleaning item, send us the exit report within 5 days and we'll re-clean it free. Brisbane Northside bond cleaning. 0485 904 699.";
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Bond Back Guarantee', href: pageUrl },
+];
+
+const faqs: Faq[] = [
+  {
+    id: 'bbg1',
+    q: "Does the bond back guarantee mean I'll get my full bond back?",
+    a: 'It guarantees the cleaning. If any cleaning item is flagged, we re-clean it free. Damage, wear and tear and other deductions are decided by your property manager.',
+  },
+  {
+    id: 'bbg2',
+    q: 'How do I request a re-clean?',
+    a: 'WhatsApp the exit report and photos to 0485 904 699 within 5 days of the clean.',
+  },
+  {
+    id: 'bbg3',
+    q: 'How fast do you come back?',
+    a: 'Usually within [turnaround time – from Sid], depending on agent access.',
+  },
+  {
+    id: 'bbg4',
+    q: "What if I've already handed back the keys?",
+    a: 'We arrange access directly with your property manager.',
+  },
+  {
+    id: 'bbg5',
+    q: 'Is there any cost for the re-clean?',
+    a: 'No. Re-cleaning flagged cleaning items is free.',
+  },
+  {
+    id: 'bbg6',
+    q: 'Does the guarantee cover carpets?',
+    a: 'Yes, if we steam cleaned them as part of your full bond clean.',
+  },
+];
+
+const suburbs = [
+  { name: 'Chermside', slug: 'chermside' },
+  { name: 'North Lakes', slug: 'north-lakes' },
+  { name: 'Aspley', slug: 'aspley' },
+  { name: 'Kedron', slug: 'kedron' },
+  { name: 'Nundah', slug: 'nundah' },
+  { name: 'Stafford', slug: 'stafford' },
+  { name: 'New Farm', slug: 'new-farm' },
+  { name: 'Fortitude Valley', slug: 'fortitude-valley' },
+];
+
+const waQuote = waHref("Hi, I'd like a bond clean quote from photos for a [x] bed in [suburb]");
+const waReclean = waHref('Hi, I need a free re-clean. Exit report attached.');
+
+const schema = [
+  breadcrumb(crumbs),
+  faqPage(faqs),
+  serviceSchema({
+    name: 'Bond back guarantee – free re-clean',
+    serviceType: 'Bond cleaning re-clean guarantee',
+    url: pageUrl,
+    description,
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': siteUrl(`${pageUrl}#webpage`),
+    url: siteUrl(pageUrl),
+    name: title,
+    description,
+    isPartOf: { '@id': siteUrl('/#website') },
+    about: { '@id': businessId() },
+    author: { '@type': 'Organization', '@id': businessId(), name: business.name.replace(/\.$/, '') },
+    // VideoObject added when the YouTube Short URL is supplied.
+  },
+];
+---
+<BaseLayout title={title} description={description} crumbs={crumbs} schema={schema} bodyClass="page-core page-bbg">
+  <article class="bbg">
+    <header class="page-hero page-hero--article">
+      <div class="container">
+        <div class="article-head">
+          <p class="section-label">Free re-clean promise</p>
+          <h1>Bond Back Guarantee Brisbane: Free Re-Clean If Your Agent Flags Anything</h1>
+          <p class="article-meta bbg-byline">
+            <img class="bbg-byline__logo" src="/images/brand/app-icon-512.png" alt="" width="28" height="28" loading="eager" decoding="async" />
+            <span>By the Bond Cleaning Brisbane Co team · Updated [date]</span>
+          </p>
+          <p class="bbg-intro">
+            Our bond back guarantee covers the cleaning. If your property manager flags any cleaning item at the exit inspection, send us the exit report within 5 days and we'll come back and re-clean it free. It doesn't cover damage, fair wear and tear or non-cleaning deductions.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section section--bbg-takeaways" aria-labelledby="takeaways-h2">
+      <div class="container">
+        <div class="bbg-takeaways">
+          <h2 id="takeaways-h2" class="bbg-takeaways__h">Key takeaways</h2>
+          <ul>
+            <li>Free re-clean of any cleaning item your agent flags</li>
+            <li>Send the exit report within 5 days of the clean</li>
+            <li>We return within <span class="bbg-ph">[turnaround time – from Sid]</span></li>
+            <li>Every full bond clean includes a free carpet steam clean + same-day photo report</li>
+            <li>Covers cleaning only, not damage or wear and tear</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href={waQuote} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="bbg-cta1">Get a quote from photos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-h2">
+      <div class="container prose bbg-prose">
+        <h2 id="how-h2">How our bond back guarantee works</h2>
+        <ol class="bbg-steps">
+          <li>We clean the property using our room-by-room <a href="/bond-cleaning-checklist/">bond cleaning checklist</a>.</li>
+          <li>We send you a same-day photo report of every room for your agent.</li>
+          <li>If your agent flags a cleaning item, send us the exit report within 5 days.</li>
+          <li>We come back and re-clean the flagged items free, usually within <span class="bbg-ph">[turnaround time – from Sid]</span>.</li>
+          <li>We send updated photos so you can show your agent.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="covers-h2">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="covers-h2">What our bond back guarantee covers (and what it doesn't)</h2>
+        </div>
+        <div class="bbg-table-wrap" role="region" aria-label="Covered versus not covered" tabindex="0">
+          <table class="bbg-table">
+            <thead>
+              <tr>
+                <th scope="col">Covered ✔</th>
+                <th scope="col">Not covered ✘</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Any cleaning item on the exit report that was part of our clean</td>
+                <td>Damage: holes, chips, burns, broken fittings</td>
+              </tr>
+              <tr>
+                <td>Oven, rangehood, bathrooms, tracks, cupboards, windows we cleaned</td>
+                <td>Fair wear and tear: worn carpet, faded paint</td>
+              </tr>
+              <tr>
+                <td>Carpets we steam cleaned in the full bond clean</td>
+                <td>Marks or stains that cleaning can't remove</td>
+              </tr>
+              <tr>
+                <td>Re-clean requested within 5 days with the exit report</td>
+                <td>Items not in the clean you booked</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Rent, bills or other non-cleaning deductions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="means-h2">
+      <div class="container prose bbg-prose">
+        <h2 id="means-h2">What a bond back guarantee really means in Brisbane</h2>
+        <p>Most bond cleaners in Brisbane advertise a "bond back guarantee". In practice, no cleaner can guarantee your full bond, because your property manager decides what's returned and can deduct for things cleaning can't fix. What a real bond back guarantee should promise is that the cleaning will pass, and that anything flagged gets fixed free. That's exactly what ours does, in writing.</p>
+      </div>
+    </section>
+
+    <section class="section section--bg" aria-labelledby="compare-h2">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="compare-h2">Bond back guarantee vs &ldquo;100% bond back&rdquo; – how to compare</h2>
+          <p>Ask every cleaner these questions before you book. We never claim “100% bond back”, “money back” or “guaranteed bond return” for ourselves.</p>
+        </div>
+        <div class="bbg-table-wrap" role="region" aria-label="Guarantee comparison" tabindex="0">
+          <table class="bbg-table bbg-table--3">
+            <thead>
+              <tr>
+                <th scope="col">Question to ask</th>
+                <th scope="col">Vague guarantee</th>
+                <th scope="col">Our guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>What's covered?</td>
+                <td>Not stated</td>
+                <td>Every cleaning item we cleaned</td>
+              </tr>
+              <tr>
+                <td>How long do I have?</td>
+                <td>Often 48–72 hours</td>
+                <td>5 days with the exit report</td>
+              </tr>
+              <tr>
+                <td>Is the re-clean free?</td>
+                <td>Sometimes conditions</td>
+                <td>Always free for flagged cleaning items</td>
+              </tr>
+              <tr>
+                <td>Do I get proof?</td>
+                <td>Rarely</td>
+                <td>Same-day photo report + re-clean photos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row" style="margin-top:1.25rem">
+          <a class="btn btn--primary btn--lg" href="/contact/#quote" data-track="quote_click" data-track-location="bbg-cta2">Book your bond clean</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="stats-h2">
+      <div class="container prose bbg-prose">
+        <h2 id="stats-h2">From our recent Brisbane bond cleans</h2>
+        <p class="bbg-ph-note">Real figures coming from Sid — placeholders only:</p>
+        <ul>
+          <li><span class="bbg-ph">[number]</span> bond cleans completed on Brisbane's Northside since <span class="bbg-ph">[month]</span></li>
+          <li>Re-cleans needed: <span class="bbg-ph">[number]</span> of <span class="bbg-ph">[number]</span> jobs</li>
+          <li>Most common item agents flagged: <span class="bbg-ph">[item]</span></li>
+          <li>Average time to return for a re-clean: <span class="bbg-ph">[hours]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="suburbs-h2">
+      <div class="container prose bbg-prose">
+        <h2 id="suburbs-h2">Bond back guarantee in every Northside suburb</h2>
+        <p>
+          Our guarantee applies in all 20 suburbs we service, including{' '}
+          {suburbs.map((s, i) => (
+            <>
+              <a href={areaUrl(s.slug)}>{s.name}</a>
+              {i < suburbs.length - 2 ? ', ' : i === suburbs.length - 2 ? ' and ' : ''}
+            </>
+          ))}
+          .
+        </p>
+        <p class="mb-0"><a href="/areas/">See all 20 areas we clean</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="proof-h2">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="proof-h2">Before and after + reviews</h2>
+          <p>Real photos and Google reviews will go here once Sid confirms them. Filenames reserved:</p>
+        </div>
+        <div class="bbg-proof-grid">
+          <figure class="bbg-ph-block">
+            <div class="bbg-ph-block__media" role="img" aria-label="bond-back-guarantee-brisbane-oven-before-after.jpg">
+              [before/after photo: bond-back-guarantee-brisbane-oven-before-after.jpg]
+            </div>
+            <figcaption>bond-back-guarantee-brisbane-oven-before-after.jpg</figcaption>
+          </figure>
+          <figure class="bbg-ph-block">
+            <div class="bbg-ph-block__media" role="img" aria-label="bond-back-guarantee-brisbane-bathroom.jpg">
+              [before/after photo: bond-back-guarantee-brisbane-bathroom.jpg]
+            </div>
+            <figcaption>bond-back-guarantee-brisbane-bathroom.jpg</figcaption>
+          </figure>
+        </div>
+        <div class="bbg-ph-block bbg-ph-block--reviews">
+          <p class="mb-0">[1–2 real Google reviews mentioning "passed inspection", "bond back" or the suburb, with first name + link to our Google profile – leave space]</p>
+          <p class="mb-0"><a href={business.gbpReviewLink} target="_blank" rel="noopener">Our Google Business Profile</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-h2">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="video-h2">Bond Back Guarantee Brisbane: What It Actually Covers</h2>
+          <p>YouTube Short embed space — link coming.</p>
+        </div>
+        <div class="bbg-ph-block bbg-ph-block--video" role="region" aria-label="YouTube video placeholder">
+          [Embed space for the Short "Bond Back Guarantee Brisbane: What It Actually Covers" – link coming]
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bg" aria-labelledby="includes-h2">
+      <div class="container prose bbg-prose">
+        <h2 id="includes-h2">Every full bond clean also includes</h2>
+        <ul>
+          <li>Free carpet steam clean</li>
+          <li>Same-day, room-by-room photo report for your agent</li>
+          <li>A clear <a href="/pricing/">quote from your photos</a>, with nothing added without your OK</li>
+        </ul>
+        <p class="mb-0">Read customer proof on our <a href="/reviews/">reviews</a> page.</p>
+      </div>
+    </section>
+
+    <section class="section section--faq surface-ivory" aria-labelledby="faq-h2">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-h2">Bond back guarantee FAQs</h2>
+        </div>
+        <FaqList items={faqs} columns={2} />
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn btn--primary btn--lg" href={waReclean} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="bbg-cta3">
+            <Icon name="whatsapp" /> WhatsApp {business.phone}
+          </a>
+          <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="bbg-cta3">Call {business.phone}</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

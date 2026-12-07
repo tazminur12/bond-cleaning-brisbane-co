@@ -1,0 +1,13 @@
+---
+/**
+ * Owns /bond-back-guarantee/.
+ * Draft rebuild stays unpublished until flags.publishBondBackGuaranteeRebuild = true.
+ */
+import ServicePage from '../components/templates/ServicePage.astro';
+import BondBackGuaranteePage from '../components/templates/BondBackGuaranteePage.astro';
+import { flags } from '../config/site';
+import { serviceBySlug } from '../lib/data';
+
+const svc = serviceBySlug('bond-back-guarantee');
+---
+{flags.publishBondBackGuaranteeRebuild ? <BondBackGuaranteePage /> : <ServicePage svc={svc} />}
