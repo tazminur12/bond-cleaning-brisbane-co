@@ -86,7 +86,7 @@ export const business = {
   /** Analytics: GA4 measurement ID (G-XXXXXXXX). Leave empty when GTM loads GA4. */
   ga4Id: '',
   /** Google Tag Manager container — loaded on every page via BaseLayout. */
-  gtmId: 'GTM-T3RGDJD9',
+  gtmId: 'GTM-KMJQNCV9',
   /** Bing IndexNow key (file hosted at /{key}.txt). */
   indexNowKey: 'bcbc-indexnow-7f3a9c2e',
   foundingYear: 2026,
