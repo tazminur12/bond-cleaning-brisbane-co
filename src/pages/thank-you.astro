@@ -23,7 +23,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
       <p class="lead">The form didn't reach us. Try again from the homepage, or message us on WhatsApp / call — we'll price it from there.</p>
       <div class="btn-row">
         <a class="btn btn--mint btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you-error"><Icon name="whatsapp" />{waLabel}</a>
-        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you-error"><Icon name="phone" />Call {business.phone}</a>
+        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="phone_click" data-track-location="thank-you-error"><Icon name="phone" />Call {business.phone}</a>
         <a class="btn btn--secondary btn--lg" href="/#quote">Try the form again</a>
       </div>
       <Fragment slot="aside">
@@ -38,7 +38,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
       <p class="lead" set:html={t("We'll reply during {replyTime}, the way you chose on the form. Keep your phone handy.")} />
       <div class="btn-row">
         <a class="btn btn--mint btn--lg" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you"><Icon name="whatsapp" />Send photos on WhatsApp</a>
-        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="thank-you"><Icon name="phone" />Urgent? Call {business.phone}</a>
+        <a class="btn btn--secondary btn--lg" href={telHref()} data-track="phone_click" data-track-location="thank-you"><Icon name="phone" />Urgent? Call {business.phone}</a>
       </div>
       {waIsSeparate() && (
         <p class="thank-wa-note">Calls: {business.phone}. WhatsApp: {waDisplay()}.</p>
@@ -106,7 +106,7 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
             <h2>Need us sooner?</h2>
             <p set:html={t('Call {phone} or WhatsApp a suburb, beds and move-out date — we reply during {replyTime}.')} />
             <div class="btn-row">
-              <a class="btn btn--mint" href={telHref()} data-track="call_click" data-track-location="thank-you-more"><Icon name="phone" />Call now</a>
+              <a class="btn btn--mint" href={telHref()} data-track="phone_click" data-track-location="thank-you-more"><Icon name="phone" />Call now</a>
               <a class="btn btn--outline-light" href={waHref(waMsg)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="thank-you-more"><Icon name="whatsapp" />{waLabel}</a>
             </div>
           </article>
@@ -121,7 +121,21 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
   const w = window as unknown as { dataLayer: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
   if (params.get('lead') === '1' && params.get('error') !== '1') {
-    w.dataLayer.push({ event: 'form_lead', page_path: location.pathname, form_name: 'website' });
+    let lead: Record<string, string> = {};
+    try {
+      lead = JSON.parse(sessionStorage.getItem('bcbc_lead') || '{}');
+      sessionStorage.removeItem('bcbc_lead');
+    } catch { /* ignore */ }
+    w.dataLayer.push({
+      event: 'form_lead',
+      page_path: location.pathname,
+      page_location: location.href,
+      form_name: lead.form_name || 'website',
+      form_location: lead.form_location || '',
+      lead_page_url: lead.page_url || '',
+      landing_page: lead.landing_page || '',
+      traffic_source: lead.traffic_source || '',
+    });
     params.delete('lead');
     const next = `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`;
     history.replaceState({}, '', next);

@@ -2,27 +2,45 @@
 type DL = Record<string, unknown>;
 const w = window as unknown as { dataLayer: DL[] };
 w.dataLayer = w.dataLayer || [];
-const track = (event: string, data: DL = {}) => w.dataLayer.push({ event, page_path: location.pathname, ...data });
+const track = (event: string, data: DL = {}) =>
+  w.dataLayer.push({
+    event,
+    page_path: location.pathname,
+    page_location: location.href,
+    page_title: document.title,
+    ...data,
+  });
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 
-/* ---------- GA4 events: phone_click, whatsapp_click, quote_click ---------- */
+const isQuoteCta = (el: Element | null) => {
+  if (!el || !(el instanceof HTMLAnchorElement)) return false;
+  if (el.matches('[data-quote-link], [data-track="quote_click"]')) return true;
+  const href = el.getAttribute('href') || '';
+  if (/#quote\b/i.test(href) || /\/contact\/?#?$/i.test(href) || /\/pricing\/?#?$/i.test(href)) {
+    const label = `${el.getAttribute('aria-label') || ''} ${el.textContent || ''}`.toLowerCase();
+    if (/quote|book your bond|get quote|free quote/.test(label)) return true;
+  }
+  return /#quote\b/i.test(href);
+};
+
+/* ---------- GA4 events via dataLayer (GTM Custom Event → GA4): phone_click, whatsapp_click, quote_click ---------- */
 document.addEventListener('click', (e) => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a');
-  const href = link?.getAttribute('href') || '';
-  const locationName = link?.dataset.trackLocation || '';
-  if (link && href.startsWith('tel:')) {
-    track('phone_click', { link_url: href, location: locationName });
+  if (!link) return;
+  const href = link.getAttribute('href') || '';
+  const locationName = link.dataset.trackLocation || link.dataset.quoteLink || '';
+  if (href.startsWith('tel:')) {
+    track('phone_click', { link_url: href, location: locationName || 'tel_link' });
     return;
   }
-  if (link && /wa\.me|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
-    track('whatsapp_click', { link_url: href, location: locationName });
+  if (/wa\.me\/61485904699|wa\.me\/\+?61485904699|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
+    track('whatsapp_click', { link_url: href, location: locationName || 'whatsapp_link' });
     return;
   }
-  const quote = (e.target as Element).closest<HTMLAnchorElement>('a[data-quote-link], a[href*="#quote"]');
-  if (quote) {
-    track('quote_click', { link_url: quote.getAttribute('href') || '', location: quote.dataset.trackLocation || '' });
+  if (isQuoteCta(link)) {
+    track('quote_click', { link_url: href, location: locationName || 'quote_cta' });
   }
 });
 
@@ -114,17 +132,52 @@ if (bar && cards.length && 'IntersectionObserver' in window) {
   cards.forEach((c) => io.observe(c));
 }
 
-/* ---------- UTM capture (first landing in this session) ---------- */
+/* ---------- UTM + landing capture (first touch in this session) ---------- */
 const params = new URLSearchParams(location.search);
 const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign'];
 let utm: Record<string, string> = {};
+let landingPage = location.href;
+let trafficSource = 'direct';
 try {
   utm = JSON.parse(sessionStorage.getItem('bcbc_utm') || '{}');
   if (utmKeys.some((k) => params.get(k))) {
     utm = Object.fromEntries(utmKeys.map((k) => [k, params.get(k) || '']));
     sessionStorage.setItem('bcbc_utm', JSON.stringify(utm));
   }
-} catch { utmKeys.forEach((k) => (utm[k] = params.get(k) || '')); }
+  landingPage = sessionStorage.getItem('bcbc_landing') || location.href;
+  if (!sessionStorage.getItem('bcbc_landing')) {
+    sessionStorage.setItem('bcbc_landing', location.href);
+    landingPage = location.href;
+  }
+  const ref = document.referrer || '';
+  if (utm.utm_source) trafficSource = utm.utm_source;
+  else if (ref && !ref.includes(location.host)) {
+    try {
+      trafficSource = new URL(ref).hostname.replace(/^www\./, '');
+    } catch {
+      trafficSource = 'referral';
+    }
+  }
+  if (!sessionStorage.getItem('bcbc_traffic_source')) {
+    sessionStorage.setItem('bcbc_traffic_source', trafficSource);
+  } else {
+    trafficSource = sessionStorage.getItem('bcbc_traffic_source') || trafficSource;
+  }
+} catch {
+  utmKeys.forEach((k) => (utm[k] = params.get(k) || ''));
+}
+
+const fillAttribution = (form: HTMLFormElement) => {
+  const pageUrl = $<HTMLInputElement>('[data-page-url]', form);
+  if (pageUrl) pageUrl.value = location.href;
+  const landing = $<HTMLInputElement>('[data-landing-page]', form);
+  if (landing) landing.value = landingPage;
+  const referrer = $<HTMLInputElement>('[data-referrer]', form);
+  if (referrer) referrer.value = document.referrer || '';
+  const source = $<HTMLInputElement>('[data-traffic-source]', form);
+  if (source) source.value = trafficSource;
+  $$<HTMLInputElement>('[data-utm]', form).forEach((i) => (i.value = utm[i.dataset.utm!] || ''));
+};
 
 /* ---------- Quote photo helpers (preview + compress under Vercel 4.5 MB limit) ---------- */
 const PHOTO_MAX_EDGE = 1600;
@@ -237,8 +290,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
   const guideText = $('[data-guide-text]', form)!;
   const guide = form.dataset.guide ? JSON.parse(form.dataset.guide) : null;
 
-  $<HTMLInputElement>('[data-page-url]', form)!.value = location.href;
-  $$<HTMLInputElement>('[data-utm]', form).forEach((i) => (i.value = utm[i.dataset.utm!] || ''));
+  fillAttribution(form);
   bindPhotoTiles(form);
 
   const val = (name: string) => (form.elements.namedItem(name) as RadioNodeList | HTMLInputElement | null)?.value || '';
@@ -330,6 +382,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    fillAttribution(form);
     if (!$<HTMLSelectElement>('select[name="suburb"]', form)!.value) {
       showStep(1);
       validateStep1();
@@ -407,13 +460,26 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
           status.className = 'form-status form-status--ok';
           status.textContent = 'Sent — taking you to the next step…';
         }
+        try {
+          sessionStorage.setItem(
+            'bcbc_lead',
+            JSON.stringify({
+              form_name: 'quote',
+              form_location: form.dataset.location || '',
+              page_url: location.href,
+              landing_page: landingPage,
+              traffic_source: trafficSource,
+            })
+          );
+        } catch { /* ignore */ }
+        // form_lead also fires on /thank-you/?lead=1 so GTM/GA4 catch the conversion page.
         location.href = '/thank-you/?lead=1';
       })
       .catch((err: Error & { status?: number }) => {
         setBusy(false);
         showStep(3);
         const wa = $<HTMLAnchorElement>('[data-track="whatsapp_click"]');
-        const call = $<HTMLAnchorElement>('[data-track="call_click"]');
+        const call = $<HTMLAnchorElement>('[data-track="phone_click"], a[href^="tel:"]');
         if (err?.message === 'photos_too_large') {
           if (status) status.hidden = true;
           return;
@@ -436,8 +502,10 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
 
 /* ---------- Partner form → /api/lead ---------- */
 $$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
+  fillAttribution(form);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    fillAttribution(form);
     const subject = $<HTMLInputElement>('input[name="subject"]', form);
     if (subject) {
       const agency = ($<HTMLInputElement>('input[name="agency"]', form)?.value || '').trim();
@@ -470,12 +538,24 @@ $$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
           status.className = 'form-status form-status--ok';
           status.textContent = 'Sent — taking you to the next step…';
         }
+        try {
+          sessionStorage.setItem(
+            'bcbc_lead',
+            JSON.stringify({
+              form_name: 'partner',
+              form_location: 'partner',
+              page_url: location.href,
+              landing_page: landingPage,
+              traffic_source: trafficSource,
+            })
+          );
+        } catch { /* ignore */ }
         location.href = '/thank-you/?lead=1';
       })
       .catch(() => {
         setBusy(false);
         const wa = $<HTMLAnchorElement>('[data-track="whatsapp_click"]');
-        const call = $<HTMLAnchorElement>('[data-track="call_click"]');
+        const call = $<HTMLAnchorElement>('[data-track="phone_click"], a[href^="tel:"]');
         if (status) {
           status.hidden = false;
           status.className = 'form-status form-status--error';

@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
         <img class="logo-rev" src="/images/brand/logo-horizontal-reversed.svg" alt="Bond Cleaning Brisbane Co." width="180" height="38" loading="lazy" />
         <p>{business.identity}</p>
         <ul class="footer-nap">
-          <li><Icon name="phone" /><span><strong>{business.name}</strong><br /><a href={telHref()} data-track="call_click" data-track-location="footer">{business.phone}</a></span></li>
+          <li><Icon name="phone" /><span><strong>{business.name}</strong><br /><a href={telHref()} data-track="phone_click" data-track-location="footer">{business.phone}</a></span></li>
           <li><Icon name="mail" /><a href={mailHref()}>{business.email}</a></li>
           <li><Icon name="pin" /><span>{business.serviceArea}</span></li>
           {business.hours && !business.hours.includes('[') && <li><Icon name="clock" /><span>{business.hours}</span></li>}
@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
             <li><a href="/">Bond cleaning Brisbane</a></li>
             <li><a href="/services/">Services</a></li>
             <li><a href="/areas/">Areas</a></li>
-            <li><a href="/pricing/">Get a quote</a></li>
+            <li><a href="/pricing/#quote" data-quote-link data-track="quote_click" data-track-location="footer">Get a quote</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>

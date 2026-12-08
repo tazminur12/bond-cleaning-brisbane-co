@@ -31,7 +31,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
     <PromiseChips />
     <div class="btn-row btn-row--stack">
       <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
-      <a class="btn btn--secondary btn--lg" href={`tel:${business.phoneE164}`} data-track="call_click" data-track-location="pricing-hero">Call {business.phone}</a>
+      <a class="btn btn--secondary btn--lg" href={`tel:${business.phoneE164}`} data-track="phone_click" data-track-location="pricing-hero">Call {business.phone}</a>
     </div>
     <Fragment slot="aside"><QuoteForm id="qt" anchor location="pricing-top" title="Get a Free Quote" /></Fragment>
   </PageHero>

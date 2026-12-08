@@ -8,6 +8,14 @@ const f = (n: string) => `${id}-${n}`;
   <form name="partner" method="POST" action="/api/lead" enctype="multipart/form-data" data-partner-form>
     <input type="hidden" name="form-name" value="partner" />
     <input type="hidden" name="subject" value="New partner agency enquiry" />
+    <input type="hidden" name="page_url" value="" data-page-url />
+    <input type="hidden" name="landing_page" value="" data-landing-page />
+    <input type="hidden" name="referrer" value="" data-referrer />
+    <input type="hidden" name="traffic_source" value="" data-traffic-source />
+    <input type="hidden" name="form_location" value="partner" />
+    <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
+    <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
+    <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
 
     <div class="visually-hidden" aria-hidden="true">
       <label for="partner-bot">Company</label>

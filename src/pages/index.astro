@@ -76,9 +76,9 @@ const tenSpots = [
             <p>Moving out is stressful enough. We handle the clean, the carpets and the photo proof, so you can hand back the keys knowing the place is ready for inspection. Bond Cleaning Brisbane Co. does nothing but bond cleaning on Brisbane's Northside, from New Farm and the Valley up to Chermside, Aspley and North Lakes.</p>
           </div>
           <div class="hero__actions btn-row btn-row--stack">
-            <a class="btn btn--primary btn--lg" href="#quote">Get my free quote</a>
+            <a class="btn btn--primary btn--lg" href="#quote" data-quote-link data-track="quote_click" data-track-location="home-hero">Get my free quote</a>
             <a class="btn btn--secondary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-hero"><Icon name="whatsapp" />WhatsApp us photos</a>
-            <a class="hero__call" href={telHref()} data-track="call_click" data-track-location="home-hero">Call {business.phone}</a>
+            <a class="hero__call" href={telHref()} data-track="phone_click" data-track-location="home-hero">Call {business.phone}</a>
           </div>
           <PromiseChips />
           <ReviewQuote placement="home-hero" class="review-pull--hero" />
@@ -287,7 +287,7 @@ const tenSpots = [
         <p class="hero-offer hero-offer--inline" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
         <div class="btn-row btn-row--stack quote-offer__actions">
           <a class="btn btn--primary btn--lg" href="#quote">Get my free quote</a>
-          <a class="btn btn--secondary btn--lg" href={telHref()} data-track="call_click" data-track-location="home-pricing"><Icon name="phone" />Call {business.phone}</a>
+          <a class="btn btn--secondary btn--lg" href={telHref()} data-track="phone_click" data-track-location="home-pricing"><Icon name="phone" />Call {business.phone}</a>
         </div>
       </div>
       <div class="price-packages">

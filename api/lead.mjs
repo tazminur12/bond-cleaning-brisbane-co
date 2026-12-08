@@ -49,7 +49,10 @@ const QUOTE_ORDER = [
   ['notes', 'Notes'],
   ['consent', 'Consent to contact'],
   ['form_location', 'Form location on site'],
-  ['page_url', 'Page URL'],
+  ['page_url', 'Page URL (form filled on)'],
+  ['landing_page', 'Landing page (first page this session)'],
+  ['referrer', 'HTTP referrer'],
+  ['traffic_source', 'Traffic source / channel'],
   ['utm_source', 'UTM source'],
   ['utm_medium', 'UTM medium'],
   ['utm_campaign', 'UTM campaign'],
@@ -63,6 +66,14 @@ const PARTNER_ORDER = [
   ['portfolio', 'Rentals managed'],
   ['turnovers', 'Turnovers a month'],
   ['notes', 'Notes / suburbs'],
+  ['form_location', 'Form location on site'],
+  ['page_url', 'Page URL (form filled on)'],
+  ['landing_page', 'Landing page (first page this session)'],
+  ['referrer', 'HTTP referrer'],
+  ['traffic_source', 'Traffic source / channel'],
+  ['utm_source', 'UTM source'],
+  ['utm_medium', 'UTM medium'],
+  ['utm_campaign', 'UTM campaign'],
 ];
 
 const SKIP = new Set(['bot-field', 'form-name', 'subject', 'photo_1', 'photo_2', 'photo_3']);
@@ -175,6 +186,12 @@ function buildMessage(data, formName, photoCount) {
   if (data.notes) bits.push(data.notes);
   if (photoCount) bits.push(`Photos attached on email: ${photoCount}`);
   if (data.form_location) bits.push(`Form: ${data.form_location}`);
+  if (data.page_url) bits.push(`Page: ${data.page_url}`);
+  if (data.landing_page) bits.push(`Landed on: ${data.landing_page}`);
+  if (data.traffic_source) bits.push(`Source: ${data.traffic_source}`);
+  if (data.utm_source || data.utm_medium || data.utm_campaign) {
+    bits.push(`UTM: ${[data.utm_source, data.utm_medium, data.utm_campaign].filter(Boolean).join(' / ')}`);
+  }
   return bits.join('\n') || undefined;
 }
 
@@ -183,7 +200,10 @@ function buildAttribution(data) {
   if (data.utm_source) attribution.utm_source = data.utm_source;
   if (data.utm_medium) attribution.utm_medium = data.utm_medium;
   if (data.utm_campaign) attribution.utm_campaign = data.utm_campaign;
-  if (data.page_url) attribution.landing_page = data.page_url;
+  if (data.landing_page || data.page_url) attribution.landing_page = data.landing_page || data.page_url;
+  if (data.page_url) attribution.form_page = data.page_url;
+  if (data.referrer) attribution.referrer = data.referrer;
+  if (data.traffic_source) attribution.traffic_source = data.traffic_source;
   return Object.keys(attribution).length ? attribution : undefined;
 }
 
@@ -448,10 +468,22 @@ export default async function handler(req, res) {
       order = QUOTE_ORDER;
       title = 'New bond clean quote request';
       const parts = [data.name || 'Lead', data.suburb || '', data.bedrooms ? `${data.bedrooms} bed` : '', data.mobile || ''].filter(Boolean);
-      subject = data.subject || `New quote: ${parts.join(' · ')}`;
+      const src = data.traffic_source || data.utm_source || '';
+      subject = data.subject || `New quote: ${parts.join(' · ')}${src ? ` · via ${src}` : ''}`;
     }
 
-    const lines = rows(order, data);
+    const attributionFirst = [
+      data.page_url ? { label: 'Page URL (form filled on)', val: data.page_url } : null,
+      data.landing_page ? { label: 'Landing page', val: data.landing_page } : null,
+      data.traffic_source ? { label: 'Traffic source / channel', val: data.traffic_source } : null,
+      data.referrer ? { label: 'HTTP referrer', val: data.referrer } : null,
+      data.form_location ? { label: 'Form location on site', val: data.form_location } : null,
+    ].filter(Boolean);
+    const attrLabels = new Set(attributionFirst.map((a) => a.label));
+    let lines = [
+      ...attributionFirst,
+      ...rows(order, data).filter((row) => !attrLabels.has(row.label)),
+    ];
     if (attachments.length) {
       lines.push({ label: 'Photos attached', val: `${attachments.length} file(s) in this email` });
     }
