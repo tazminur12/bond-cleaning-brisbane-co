@@ -13,7 +13,7 @@ export const platforms = [
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596610421039', icon: 'facebook' },
   { label: 'Instagram', href: 'https://www.instagram.com/bondcleanbrisbaneco', icon: 'instagram' },
   { label: 'YouTube', href: 'https://www.youtube.com/@BondCleaningBrisbaneCo', icon: 'youtube' },
-  { label: 'Google Maps', href: 'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA', icon: 'maps' },
+  { label: 'Google Maps', href: 'https://share.google/xAqrQzKz8pqCT05ZO', icon: 'maps' },
   { label: 'X', href: 'https://x.com/BondCleaningco', icon: 'twitter' },
   { label: 'Pinterest', href: 'https://au.pinterest.com/brisbanebcc', icon: 'pinterest' },
   { label: 'Reddit', href: 'https://www.reddit.com/user/Bondcleanbrisbaneco/', icon: 'reddit' },
@@ -78,7 +78,7 @@ export const business = {
   /** Same/next-day call cut-off. Empty until confirmed. */
   cutOff: '',
   pestPartner: 'a licensed pest partner',
-  gbpReviewLink: 'https://maps.app.goo.gl/QY2MqB27wJ9dwszSA',
+  gbpReviewLink: 'https://share.google/xAqrQzKz8pqCT05ZO',
   platforms,
   freeGuides,
   /** LocalBusiness sameAs: every public platform + free-guide URL. */
