@@ -38,7 +38,7 @@ export function localBusiness() {
     telephone: business.phoneE164,
     email: business.email,
     image: siteUrl('/images/before-after/bond-cleaning-brisbane-oven-door-before-after.jpg'),
-    logo: siteUrl('/images/brand/app-icon-512.png'),
+    logo: siteUrl('/logo.png'),
     description: schemaDescription,
     address: {
       '@type': 'PostalAddress',

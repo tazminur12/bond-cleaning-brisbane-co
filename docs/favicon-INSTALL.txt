@@ -1,0 +1,20 @@
+FAVICON – Bond Cleaning Brisbane Co
+
+1. Upload all files to the website ROOT (same folder as the homepage), e.g.
+   https://www.bondcleaningbrisbaneco.com.au/favicon.ico
+
+2. Add this to the <head> of EVERY page:
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+3. In the LocalBusiness / Organization schema add:
+"logo": "https://www.bondcleaningbrisbaneco.com.au/logo.png"
+
+4. Make sure robots.txt does not block /favicon.ico or the PNGs.
+
+5. Search Console -> URL Inspection -> homepage -> Request indexing.
+   Google usually shows the new icon within a few days to 2-3 weeks.
