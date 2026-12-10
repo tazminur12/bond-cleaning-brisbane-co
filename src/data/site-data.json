@@ -948,7 +948,9 @@
       "focus": "New-build finishes, ducted air-con, garages, and alfresco areas.",
       "near": [
         "bracken-ridge",
-        "carseldine"
+        "carseldine",
+        "kallangur",
+        "petrie"
       ],
       "url": "/bond-cleaning-north-lakes/",
       "title": "Bond Cleaning North Lakes 4509 | End of Lease Cleaning",
@@ -962,6 +964,58 @@
       ],
       "meta": "Bond cleaning in North Lakes 4509 for local rentals. Free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Get a free quote.",
       "title_short": "Bond Cleaning North Lakes 4509 | End of Lease Cleaning"
+    },
+    {
+      "name": "Kallangur",
+      "slug": "kallangur",
+      "pc": "4503",
+      "homes": "older brick homes and townhouse complexes",
+      "local": "Kallangur sits on Anzac Avenue and the Redcliffe Peninsula train line in Moreton Bay, with older lowset brick homes and newer townhouse complexes near the station.",
+      "access": "Driveway parking at most houses; townhouse complexes may have visitor-parking and bin rules.",
+      "focus": "Grout and tiles, window tracks, air-con covers, courtyards, garages, ovens and rangehoods.",
+      "near": [
+        "petrie",
+        "north-lakes",
+        "bracken-ridge"
+      ],
+      "url": "/bond-cleaning-kallangur/",
+      "title": "Bond Cleaning Kallangur | End of Lease Cleaning 4503",
+      "h1": "Bond Cleaning Kallangur (4503)",
+      "primary": "bond cleaning kallangur",
+      "secondary": [
+        "end of lease cleaning kallangur",
+        "bond cleaners kallangur",
+        "vacate cleaning kallangur",
+        "bond clean 4503"
+      ],
+      "meta": "Bond cleaning in Kallangur 4503: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Kallangur | End of Lease Cleaning 4503"
+    },
+    {
+      "name": "Petrie",
+      "slug": "petrie",
+      "pc": "4502",
+      "homes": "student share houses and family homes",
+      "local": "Petrie covers student share houses near the Moreton Bay university campus and station, plus family homes on bigger blocks toward the North Pine River.",
+      "access": "Street and driveway parking at most homes; share houses often need a lockbox or agent key pickup for a tight move-out date.",
+      "focus": "Every bedroom, heavy-use kitchens, carpets, wall marks, fridge space and pantry.",
+      "near": [
+        "kallangur",
+        "north-lakes",
+        "bracken-ridge"
+      ],
+      "url": "/bond-cleaning-petrie/",
+      "title": "Bond Cleaning Petrie | End of Lease Cleaning 4502",
+      "h1": "Bond Cleaning Petrie (4502)",
+      "primary": "bond cleaning petrie",
+      "secondary": [
+        "end of lease cleaning petrie",
+        "bond cleaners petrie",
+        "vacate cleaning petrie",
+        "bond clean 4502"
+      ],
+      "meta": "Bond cleaning in Petrie 4502: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Petrie | End of Lease Cleaning 4502"
     }
   ]
 }

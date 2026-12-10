@@ -42,8 +42,8 @@ export const freeGuides = [
 export const business = {
   name: 'Bond Cleaning Brisbane Co.',
   identity:
-    'Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across the Northside and inner north.',
-  positioning: "Brisbane Northside's bond cleaning specialists. Free quote, photo-proof, inspection ready.",
+    "Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across Brisbane's Northside, West, Ipswich and Moreton Bay.",
+  positioning: "Bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay. Free quote, photo-proof, inspection ready.",
   /**
    * Bond Back Guarantee — Cleaner On The Go terms (word for word).
    * Use everywhere the guarantee or re-clean period is mentioned.
@@ -72,7 +72,7 @@ export const business = {
   emailSales: 'sales@bondcleaningbrisbaneco.com.au',
   hours: 'Monday to Sunday, 5:00 AM – 10:00 PM (Brisbane time)',
   hoursSchema: { opens: '05:00', closes: '22:00' },
-  serviceArea: "Serving Brisbane's Northside and inner north",
+  serviceArea: "Serving Brisbane's Northside, West, Ipswich and Moreton Bay",
   /** How fast we reply with a quote during opening hours */
   replyTime: 'business hours',
   /** Same/next-day call cut-off. Empty until confirmed. */
@@ -196,6 +196,7 @@ export const areaGroups = [
   { key: 'northeast', name: 'North-east', slugs: ['ascot', 'hamilton', 'nundah', 'wavell-heights'] },
   { key: 'north', name: 'North', slugs: ['kedron', 'chermside', 'aspley', 'carseldine', 'bracken-ridge', 'north-lakes'] },
   { key: 'northwest', name: 'North-west', slugs: ['stafford', 'everton-park', 'mitchelton'] },
+  { key: 'moreton-bay', name: 'Moreton Bay', slugs: ['kallangur', 'petrie'] },
 ];
 
 export const serviceGroups = [

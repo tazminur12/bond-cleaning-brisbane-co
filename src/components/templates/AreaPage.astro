@@ -17,7 +17,7 @@ import CtaBand from '../CtaBand.astro';
 import RealJob from '../RealJob.astro';
 import NorthsideMap from '../NorthsideMap.astro';
 import { business } from '../../config/site';
-import { serviceBySlug, areaBySlug, areaUrl, groupOfArea } from '../../lib/data';
+import { serviceBySlug, areaBySlug, areaUrl, groupOfArea, areas } from '../../lib/data';
 import { areaContent } from '../../content/areas/index';
 import reviews from '../../data/reviews.json';
 import { t, telHref, waHref, flagOn } from '../../lib/tpl';
@@ -28,7 +28,9 @@ interface Props { area: AreaData }
 const { area } = Astro.props;
 const c = areaContent[area.slug];
 const group = groupOfArea(area.slug)!;
-const faqs = c.faqs.filter((f) => !f.flag || flagOn(f.flag)).slice(0, 3);
+const faqs = c.faqs.filter((f) => !f.flag || flagOn(f.flag)).slice(0, 4);
+const areaCount = areas.length;
+const otherCount = Math.max(areaCount - 1, 0);
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Areas', href: '/areas/' },
@@ -89,7 +91,7 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
         <aside class="area-local__map">
           <div class="map-card reveal" role="img" aria-label={`Bond cleaning ${area.name}: map of ${area.name} ${area.pc} and the nearby suburbs we clean`}>
             <NorthsideMap current={area.slug} links />
-            <p class="area-local__map-note">{area.name} {area.pc} and the 19 other suburbs on our Northside runs.</p>
+            <p class="area-local__map-note">{area.name} {area.pc} and the {otherCount} other suburbs on our Northside and Moreton Bay runs.</p>
           </div>
         </aside>
       </div>
@@ -193,7 +195,7 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
         <ul class="area-chips">
           {area.near.map((slug) => <li><a href={areaUrl(slug)}>Bond cleaning {areaBySlug(slug).name}</a></li>)}
         </ul>
-        <p class="area-near__foot shared">New to us? Start with how our <a href="/">bond cleaning Brisbane</a> service works, or see <a href="/areas/">all 20 areas we clean</a>.</p>
+        <p class="area-near__foot shared">New to us? Start with how our <a href="/">bond cleaning Brisbane</a> service works, or see <a href="/areas/">all {areaCount} areas we clean</a>.</p>
       </div>
     </div>
   </section>

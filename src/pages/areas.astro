@@ -5,21 +5,23 @@ import PageHero from '../components/PageHero.astro';
 import NorthsideMap from '../components/NorthsideMap.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { areaGroups, business } from '../config/site';
-import { areaBySlug, areaUrl } from '../lib/data';
+import { areaBySlug, areaUrl, areas } from '../lib/data';
 import { telHref } from '../lib/tpl';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Areas', href: '/areas/' }];
+const areaCount = areas.length;
 const blurb: Record<string, string> = {
   inner: 'Apartment towers, walk-ups and Queenslanders from Brisbane City, Fortitude Valley and New Farm through to Windsor and Albion. Lift bookings, loading docks and body-corporate rules are routine here.',
   northeast: 'Character homes and units around Ascot, Hamilton, Nundah and Wavell Heights, from Racecourse Road to Sandgate Road.',
   north: 'Family homes and townhouses up Gympie Road and beyond: Kedron, Chermside, Aspley, Carseldine, Bracken Ridge and North Lakes.',
   northwest: 'Townhouse complexes and family homes along South Pine Road around Stafford, Everton Park and Mitchelton.',
+  'moreton-bay': 'Moreton Bay rentals around Anzac Avenue and the Redcliffe Peninsula line: Kallangur brick homes and townhouses, plus Petrie share houses near campus and family homes toward the North Pine River.',
 };
 ---
-<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description="Bond cleaning across Brisbane's Northside and inner north: 20 suburbs from Brisbane City and New Farm to Chermside, Aspley and North Lakes, each with local access notes." crumbs={crumbs} bodyClass="page-areas">
-  <PageHero eyebrow="Northside and inner north only" h1="Bond Cleaning Across Brisbane's Northside">
-    <p class="lead">We do bond cleaning in North Brisbane and the inner north only: 20 suburbs, from the CBD and New Farm up Gympie Road and Sandgate Road to Chermside, Aspley and North Lakes. Our bond cleaners in North Brisbane work these streets every week, so we know which towers need a lift booking, which Queenslanders have a downstairs laundry and which agencies inspect hardest.</p>
+<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Northside, inner north and Moreton Bay: ${areaCount} suburbs from Brisbane City and New Farm to Chermside, North Lakes, Kallangur and Petrie, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
+  <PageHero eyebrow="Northside, inner north and Moreton Bay" h1="Bond Cleaning Across Brisbane's Northside and Moreton Bay">
+    <p class="lead">We do bond cleaning across Brisbane's Northside, inner north and Moreton Bay: {areaCount} suburbs, from the CBD and New Farm up Gympie Road to Chermside, Aspley and North Lakes, plus Kallangur and Petrie. Our crews work these streets every week, so we know which towers need a lift booking, which Queenslanders have a downstairs laundry and which agencies inspect hardest.</p>
     <Fragment slot="aside">
-      <div class="map-card areas-hub-map" role="img" aria-label="Bond cleaning north Brisbane: map of the 20 Northside and inner north suburbs we clean">
+      <div class="map-card areas-hub-map" role="img" aria-label={`Bond cleaning Brisbane: map of the ${areaCount} Northside, inner north and Moreton Bay suburbs we clean`}>
         <NorthsideMap links />
       </div>
     </Fragment>
@@ -35,7 +37,7 @@ const blurb: Record<string, string> = {
         {areaGroups.map((g, i) => (
           <article class="areas-hub-card reveal" style={`--i:${i % 2}`}>
             <p class="section-label">{g.name}</p>
-            <h3>{g.name} Brisbane</h3>
+            <h3>{g.key === 'moreton-bay' ? g.name : `${g.name} Brisbane`}</h3>
             <p class="areas-hub-card__blurb">{blurb[g.key]}</p>
             <ul class="areas-hub-list">
               {g.slugs.map((s) => {

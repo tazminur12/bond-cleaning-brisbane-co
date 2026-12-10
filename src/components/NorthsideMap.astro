@@ -1,9 +1,9 @@
 ---
 /**
- * Static Northside map illustration: navy lines on bg, mint dots for the 20 suburbs.
- * Positions are projected from real coordinates; North Lakes sits above a scale break.
+ * Static Northside map illustration: navy lines on bg, mint dots for each suburb we clean.
+ * Positions are projected from real coordinates; North Lakes / Moreton Bay sit above a scale break.
  */
-import { areaBySlug, areaUrl } from '../lib/data';
+import { areaBySlug, areaUrl, areas } from '../lib/data';
 interface Props { compact?: boolean; current?: string; links?: boolean }
 const { compact = false, current, links = false } = Astro.props;
 
@@ -13,7 +13,7 @@ const coords: Record<string, [number, number]> = {
   ascot: [153.062, -27.43], hamilton: [153.07, -27.438], kedron: [153.03, -27.405], chermside: [153.031, -27.385],
   aspley: [153.019, -27.362], stafford: [153.01, -27.411], 'everton-park': [152.99, -27.401], mitchelton: [152.976, -27.416],
   nundah: [153.059, -27.401], 'wavell-heights': [153.047, -27.389], carseldine: [153.02, -27.346], 'bracken-ridge': [153.035, -27.317],
-  'north-lakes': [153.02, -27.24],
+  'north-lakes': [153.02, -27.24], kallangur: [152.996, -27.252], petrie: [152.978, -27.268],
 };
 const X = (lon: number) => 24 + ((lon - 152.955) / 0.13) * 352;
 const Y = (lat: number) => (lat > -27.3 ? 30 : 92 + ((-27.3 - lat) / 0.18) * 318);
@@ -29,7 +29,7 @@ const uid = `nm${Math.random().toString(36).slice(2, 8)}`;
 const font = 'General Sans, system-ui, sans-serif';
 ---
 <svg viewBox="0 0 400 440" role="img" aria-labelledby={`${uid}-title`} class:list={['northside-map', compact && 'northside-map--compact']}>
-  <title id={`${uid}-title`}>Map of the 20 Brisbane Northside and inner north suburbs we clean</title>
+  <title id={`${uid}-title`}>Map of the {areas.length} Brisbane Northside, inner north and Moreton Bay suburbs we clean</title>
   <defs>
     <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F9FBFD" />
@@ -64,8 +64,8 @@ const font = 'General Sans, system-ui, sans-serif';
   {slugs.map((slug) => {
     const a = areaBySlug(slug);
     const [lo, la] = coords[slug];
-    const cx = slug === 'north-lakes' ? 230 : X(lo);
-    const cy = Y(la);
+    const cx = slug === 'north-lakes' ? 230 : slug === 'kallangur' ? 188 : slug === 'petrie' ? 158 : X(lo);
+    const cy = slug === 'kallangur' ? 48 : slug === 'petrie' ? 68 : Y(la);
     const isCur = current === slug;
     const left = labelLeft.has(slug);
     const below = labelBelow.has(slug);
