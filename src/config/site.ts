@@ -139,15 +139,16 @@ export const confirmed: Record<string, boolean> = {
 };
 
 /**
- * Prices in AUD. All null = quote-based pricing (same as Cleaner On The Go).
- * No fixed $ figures on the site; quote form asks for details instead of a price guide.
+ * Guide prices in AUD (“from” figures for suburb pages + pricing cards).
+ * Exact jobs are still quoted from photos; null = hide that row’s dollar amount.
+ * Batch 1 brief (Dec 2026): Studio/1-bed $299 · 2-bed $369 · 3-bed $469 · 4-bed $569.
  */
 export const prices: Record<string, number | null> = {
-  b1: null, // Studio / 1 bed, 1 bath
-  b2: null, // 2 bed, 1 bath
-  b2b2: null, // 2 bed, 2 bath
-  b3: null, // 3 bed, 2 bath
-  b4: null, // 4 bed, 2 bath
+  b1: 299, // Studio / 1 bed
+  b2: 369, // 2 bed unit or townhouse
+  b2b2: null, // 2 bed, 2 bath (quote from photos)
+  b3: 469, // 3 bed house
+  b4: 569, // 4 bed house
   // 5 bed+ is always "Quote"
   carpetRoom: null,
   balcony: null,

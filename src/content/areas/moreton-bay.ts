@@ -51,7 +51,7 @@ export const moretonBay: AreaContent[] = [
       {
         id: 'kg1',
         q: `How much is a bond clean in Kallangur?`,
-        a: `Every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
       },
       {
         id: 'kg2',
@@ -124,7 +124,7 @@ export const moretonBay: AreaContent[] = [
       {
         id: 'pe1',
         q: `How much is a bond clean in Petrie?`,
-        a: `Every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
       },
       {
         id: 'pe2',
@@ -197,7 +197,7 @@ export const moretonBay: AreaContent[] = [
       {
         id: 'sp1',
         q: `How much is a bond clean in Strathpine?`,
-        a: `Every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
       },
       {
         id: 'sp2',
@@ -270,7 +270,7 @@ export const moretonBay: AreaContent[] = [
       {
         id: 'md1',
         q: `How much is a bond clean in Murrumba Downs?`,
-        a: `Every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
       },
       {
         id: 'md2',
@@ -344,7 +344,7 @@ export const moretonBay: AreaContent[] = [
       {
         id: 'ac1',
         q: `How much is a bond clean in Albany Creek?`,
-        a: `Every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
       },
       {
         id: 'ac2',
