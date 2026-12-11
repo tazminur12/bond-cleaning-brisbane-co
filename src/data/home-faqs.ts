@@ -95,7 +95,7 @@ export const homeFaqs: Faq[] = [
   {
     id: 'H19',
     q: 'Which suburbs do you cover?',
-    a: "Brisbane's Northside and inner north: Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge and North Lakes.",
+    a: "Brisbane's Northside, West, Ipswich and Moreton Bay — including Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge, North Lakes, Kallangur, Petrie, Strathpine, Murrumba Downs and Albany Creek. See our Areas page for the full list.",
   },
   {
     id: 'H20',

@@ -96,7 +96,7 @@ export const addons: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'pet-stain-odour-removal-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'One booking for the whole pet clause.', p: 'Bond clean, carpets and fleas, with every receipt in one report.' },
-    areasIntro: 'Pet owner bond cleans across all 20 suburbs, most often in the family-home suburbs of the north.',
+    areasIntro: 'Pet owner bond cleans across all of these suburbs, most often in the family-home suburbs of the north.',
   },
 
   // ---------------------------------------------------------------------------
@@ -171,7 +171,7 @@ export const addons: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'The first thing they open, done right.', p: 'Send a photo of the oven for a clear quote.' },
-    areasIntro: 'Oven and rangehood cleaning in all 20 suburbs, on its own or with your bond clean.',
+    areasIntro: 'Oven and rangehood cleaning in all of these suburbs, on its own or with your bond clean.',
   },
 
   // ---------------------------------------------------------------------------
@@ -292,7 +292,7 @@ export const addons: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Walls priced before we arrive.', p: 'Send a photo of the worst wall and we\'ll tell you what it needs.' },
-    areasIntro: 'Wall spot cleaning and washing across all 20 suburbs.',
+    areasIntro: 'Wall spot cleaning and washing across all of these suburbs.',
   },
 
   // ---------------------------------------------------------------------------
@@ -359,6 +359,6 @@ export const addons: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'house-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Make the outside match the inside.', p: 'Add outdoor areas to your bond clean quote.' },
-    areasIntro: 'Pressure washing for houses and townhouses across these 20 suburbs.',
+    areasIntro: 'Pressure washing for houses and townhouses across these suburbs.',
   },
 ];

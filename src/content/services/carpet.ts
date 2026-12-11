@@ -158,7 +158,7 @@ export const carpet: ServiceContent[] = [
     ],
     related: ['carpet-steam-cleaning-brisbane', 'pet-stain-odour-removal-brisbane', 'pet-owner-bond-cleaning-brisbane', 'end-of-lease-cleaning-brisbane'],
     cta: { h2: 'Send a photo of the stain.', p: "We'll tell you honestly whether it will lift, and what it costs." },
-    areasIntro: 'Stain removal across all 20 suburbs we clean.',
+    areasIntro: 'Stain removal across all of these suburbs we clean.',
   },
 
   // ---------------------------------------------------------------------------
@@ -219,7 +219,7 @@ export const carpet: ServiceContent[] = [
     ],
     related: ['pet-owner-bond-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'end-of-lease-cleaning-brisbane'],
     cta: { h2: 'Get rid of the smell, not just the mark.', p: 'Send photos of the affected areas for a clear quote.' },
-    areasIntro: 'Pet odour treatment for rentals across all 20 suburbs.',
+    areasIntro: 'Pet odour treatment for rentals across all of these suburbs.',
   },
 
   // ---------------------------------------------------------------------------
@@ -295,7 +295,7 @@ export const carpet: ServiceContent[] = [
       { id: 'ma3', q: 'Can you remove stains from a mattress?', a: 'Most organic stains improve a lot; some old stains may remain.' },
       { id: 'ma4', q: 'Is it safe for kids and pets?', a: 'Yes. We use low-toxicity products and hot water extraction.' },
       { id: 'ma5', q: 'Can you do it with the bond clean?', a: 'Yes, add it when you book.' },
-      { id: 'ma6', q: 'Do you clean mattresses in Bracken Ridge?', a: 'Yes. We clean mattresses across Bracken Ridge, Aspley, North Lakes and the rest of our 20 Northside and inner north suburbs, on their own or with a bond clean.' },
+      { id: 'ma6', q: 'Do you clean mattresses in Bracken Ridge?', a: 'Yes. We clean mattresses across Bracken Ridge, Aspley, North Lakes and the rest of our service area, on their own or with a bond clean.' },
     ],
     related: ['furnished-property-bond-cleaning-brisbane', 'upholstery-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
     cta: { h2: 'A fresh mattress, steam cleaned.', p: 'Add it to your bond clean or book it on its own.' },
@@ -365,6 +365,6 @@ export const carpet: ServiceContent[] = [
     ],
     related: ['furnished-property-bond-cleaning-brisbane', 'mattress-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
     cta: { h2: 'Sofa clean before the move.', p: 'Send a photo and the care tag for a clear quote.' },
-    areasIntro: 'On-site upholstery cleaning across these 20 suburbs.',
+    areasIntro: 'On-site upholstery cleaning across these suburbs.',
   },
 ];

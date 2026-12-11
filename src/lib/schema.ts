@@ -12,7 +12,7 @@ const isPlaceholder = (v: string) => !v || v.includes('[');
 
 /** Schema description from the Website Takeover Brief (section 08). */
 export const schemaDescription =
-  "Bond and end of lease cleaning on Brisbane's Northside, done to the agent's checklist, with a free carpet steam clean, same-day photo report and a free re-clean if the agent flags anything.";
+  "Bond and end of lease cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay, done to the agent's checklist, with a free carpet steam clean, same-day photo report and a free re-clean if the agent flags anything.";
 
 export const placeOf = (slug: string, withPc = true) => {
   const a = areaBySlug(slug);

@@ -11,7 +11,7 @@ export const coreA: ServiceContent[] = [
     short: 'The full clean to the exit condition report',
     icon: 'home',
     intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We clean to the exit condition report your agent will use, tick every item on it, and photograph every room before we leave.</p>
-<p>We do end of lease cleaning in Brisbane for renters across the Northside and inner north, from CBD studios to four-bed houses. {pricing} {bondBack} Your written quote arrives within {replyTime} of your photos, with a room-by-room photo report the same day as the clean.</p>
+<p>We do end of lease cleaning in Brisbane for renters across Brisbane's Northside, West, Ipswich and Moreton Bay, from CBD studios to four-bed houses. {pricing} {bondBack} Your written quote arrives within {replyTime} of your photos, with a room-by-room photo report the same day as the clean.</p>
 <p>Prefer to DIY first? Use our room-by-room <a href="/blog/bond-cleaning-checklist-qld/">bond cleaning checklist for QLD</a>, including Form 14a and bond refund steps, or <a href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf" download>download the PDF checklist</a>.</p>`,
     heroPhoto: 'bathroom',
     photos: ['bathroom', 'kitchenSink', 'oven', 'ovenDoor'],
@@ -131,7 +131,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Get your bond back without the stress.', p: "Send a few photos and we'll text back a clear quote for your end of lease clean within {replyTime}." },
-    areasIntro: 'We do end of lease cleans in every one of these 20 suburbs each week. Pick yours to see the local notes.',
+    areasIntro: 'We do end of lease cleans in every one of these suburbs each week. Pick yours to see the local notes.',
   },
 
   // ---------------------------------------------------------------------------
@@ -302,7 +302,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'One less thing in moving week.', p: 'Book the clean with your removalist and get a clear quote from your photos today.' },
-    areasIntro: 'Moving out of one of these suburbs? We clean all 20 every week.',
+    areasIntro: 'Moving out of one of these suburbs? We clean all of them every week.',
   },
 
   // ---------------------------------------------------------------------------
@@ -363,7 +363,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Start your new lease clean.', p: 'Tell us the key date and we\'ll lock in your move-in clean with a clear quote.' },
-    areasIntro: 'Moving into one of these suburbs? We do move-in cleans across all 20.',
+    areasIntro: 'Moving into one of these suburbs? We do move-in cleans across all of them.',
   },
 
   // ---------------------------------------------------------------------------
@@ -438,7 +438,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'A clear quote for the whole house.', p: 'Send photos of the kitchen, bathrooms and any outdoor areas, and we\'ll price the lot.' },
-    areasIntro: 'From Queenslanders in the inner north to family homes in North Lakes, we clean houses in all 20 suburbs.',
+    areasIntro: 'From Queenslanders in the inner north to family homes in North Lakes and Moreton Bay, we clean houses in all of these suburbs.',
   },
 
   // ---------------------------------------------------------------------------
@@ -508,6 +508,6 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Lift booked, balcony sparkling, bond back.', p: 'Send your building details with your photos and we\'ll handle the rest.' },
-    areasIntro: 'Apartment towers in the CBD, Valley, Newstead, Bowen Hills and Hamilton, and units across the rest of these 20 suburbs.',
+    areasIntro: 'Apartment towers in the CBD, Valley, Newstead, Bowen Hills and Hamilton, and units across the rest of these suburbs.',
   },
 ];

@@ -73,7 +73,7 @@ export const coreB: ServiceContent[] = [
     short: 'Turnovers for agencies and landlords',
     icon: 'handshake',
     intro: `<p>Property managers need turnovers done on time, to the checklist, with proof. We give agencies priority booking, one contact person, photo reports on every job{?monthlyInvoicing} and [monthly invoicing]{/monthlyInvoicing}.</p>
-<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across the Northside and inner north. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
+<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across Brisbane's Northside, West, Ipswich and Moreton Bay. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
     heroPhoto: 'aptShower',
     heroAlt: 'Real estate cleaning Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
     photos: ['aptShower', 'ensuite'],
@@ -130,7 +130,7 @@ export const coreB: ServiceContent[] = [
     ],
     related: ['vacate-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'failed-inspection-reclean-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Fewer vacancy days. No chasing.', p: 'Become a partner agency, or book a single turnover today.' },
-    areasIntro: 'We handle turnovers for rentals in all 20 of these suburbs.',
+    areasIntro: 'We handle turnovers for rentals in all of these suburbs.',
   },
 
   // ---------------------------------------------------------------------------
@@ -189,7 +189,7 @@ export const coreB: ServiceContent[] = [
     ],
     related: ['window-cleaning-brisbane', 'pressure-washing-brisbane', 'carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane'],
     cta: { h2: 'Photo-ready in a day.', p: 'Tell us the photo date and we\'ll book the clean the day before.' },
-    areasIntro: 'Selling on the Northside? We do pre-sale cleans in all 20 suburbs.',
+    areasIntro: 'Selling in our service area? We do pre-sale cleans in all of these suburbs.',
   },
 
   // ---------------------------------------------------------------------------
@@ -257,7 +257,7 @@ export const coreB: ServiceContent[] = [
     ],
     related: ['failed-inspection-reclean-brisbane', 'end-of-lease-cleaning-brisbane', 'oven-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Inspection soon? Call now.', p: 'We answer {hours}. Send photos on WhatsApp for the fastest clear quote.' },
-    areasIntro: 'Urgent crews work across all 20 Northside suburbs. Closer suburbs are easier to fit in at short notice.',
+    areasIntro: 'Urgent crews work across all of these suburbs. Closer suburbs are easier to fit in at short notice.',
   },
 
   // ---------------------------------------------------------------------------
@@ -414,6 +414,6 @@ export const coreB: ServiceContent[] = [
     ],
     related: ['bond-back-guarantee', 'urgent-bond-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane'],
     cta: { h2: 'Send us the list now.', p: 'WhatsApp the agent\'s list and photos for a clear quote within {replyTime}.' },
-    areasIntro: 'Rescue cleans across all 20 Northside and inner north suburbs.',
+    areasIntro: 'Rescue cleans across all of these suburbs.',
   },
 ];

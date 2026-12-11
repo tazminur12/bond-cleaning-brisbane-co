@@ -174,7 +174,7 @@ export const posts: Post[] = [
 </ul>
 
 <h2>How Bond Cleaning Brisbane Co. helps</h2>
-<p>Our <a href="/">bond cleaning Brisbane</a> team cleans rentals across the Northside and inner north, from the CBD, New Farm and Fortitude Valley up to Chermside, Aspley and North Lakes. Every bond clean comes with a clear quote from your photos, a room-by-room photo report you can send to your agent, and a <strong>free carpet steam clean</strong>. <a href="/contact/">Get your free quote</a>.</p>
+<p>Our <a href="/">bond cleaning Brisbane</a> team cleans rentals across Brisbane's Northside, West, Ipswich and Moreton Bay, from the CBD, New Farm and Fortitude Valley up to Chermside, Aspley, North Lakes, Kallangur and Petrie. Every bond clean comes with a clear quote from your photos, a room-by-room photo report you can send to your agent, and a <strong>free carpet steam clean</strong>. <a href="/contact/">Get your free quote</a>.</p>
 
 <p><em>This guide is general information based on RTA guidance, not legal advice. Check your own lease and the RTA website for your situation.</em></p>
 <p><strong>Sources:</strong> <a href="https://rta.qld.gov.au/ending-a-tenancy/vacating-a-property/cleaning">RTA: Cleaning when vacating</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds/carpet-cleaning-and-pest-control">RTA: Carpet cleaning and pest control</a> · <a href="https://www.rta.qld.gov.au/Renting/Ending-a-tenancy/Exit-condition-report.html">RTA: Exit condition report</a> · <a href="https://www.rta.qld.gov.au/renting/ending-a-tenancy/bond-refunds">RTA: Bond refunds</a></p>`,
@@ -572,7 +572,7 @@ export const posts: Post[] = [
 <p>Take two 2-bed units in the same building. One has been cleaned regularly, has a clean oven and one bathroom with fresh silicone. The other has two bathrooms, grease on the rangehood and mould along the shower grout. They share a floor plan, but they aren't the same job. This is why a fair cleaner asks for photos first and why a flat "per bedroom" price from an advert rarely matches the final invoice.</p>
 
 <h2>Where to get a quote</h2>
-<p>Our <a href="/">bond cleaning Brisbane</a> team quotes from your photos and cleans to the agent's checklist across the Northside and inner north. The same job is called <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> when your lease is ending. For a family home in <a href="/bond-cleaning-kedron/">Kedron</a>, for example, the quote lists the patio and garage as add-ons and books the day after the removalists. <a href="/pricing/">Get your free quote</a>.</p>
+<p>Our <a href="/">bond cleaning Brisbane</a> team quotes from your photos and cleans to the agent's checklist across Brisbane's Northside, West, Ipswich and Moreton Bay. The same job is called <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning Brisbane</a> when your lease is ending. For a family home in <a href="/bond-cleaning-kedron/">Kedron</a>, for example, the quote lists the patio and garage as add-ons and books the day after the removalists. <a href="/pricing/">Get your free quote</a>.</p>
 
 <p><em>Prices depend on your property and are confirmed in a written quote before you book.</em></p>`,
     faqs: [
