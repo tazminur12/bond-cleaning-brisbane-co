@@ -975,8 +975,9 @@
       "focus": "Grout and tiles, window tracks, air-con covers, courtyards, garages, ovens and rangehoods.",
       "near": [
         "petrie",
-        "north-lakes",
-        "bracken-ridge"
+        "strathpine",
+        "murrumba-downs",
+        "north-lakes"
       ],
       "url": "/bond-cleaning-kallangur/",
       "title": "Bond Cleaning Kallangur | End of Lease Cleaning 4503",
@@ -1001,8 +1002,9 @@
       "focus": "Every bedroom, heavy-use kitchens, carpets, wall marks, fridge space and pantry.",
       "near": [
         "kallangur",
-        "north-lakes",
-        "bracken-ridge"
+        "strathpine",
+        "murrumba-downs",
+        "north-lakes"
       ],
       "url": "/bond-cleaning-petrie/",
       "title": "Bond Cleaning Petrie | End of Lease Cleaning 4502",
@@ -1016,6 +1018,87 @@
       ],
       "meta": "Bond cleaning in Petrie 4502: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
       "title_short": "Bond Cleaning Petrie | End of Lease Cleaning 4502"
+    },
+    {
+      "name": "Strathpine",
+      "slug": "strathpine",
+      "pc": "4500",
+      "homes": "units near the station and family homes around them",
+      "local": "Strathpine is a busy Moreton Bay centre around the shopping centre, train station and council offices, with rental units and townhouses close to the station and family homes in the quieter streets.",
+      "access": "Visitor parking and street parking near the centre; driveway parking at most houses further out.",
+      "focus": "Balcony glass and tracks, compact ovens, bathroom exhaust fans, built-in wardrobes, light switches and doors.",
+      "near": [
+        "petrie",
+        "kallangur",
+        "murrumba-downs",
+        "albany-creek"
+      ],
+      "url": "/bond-cleaning-strathpine/",
+      "title": "Bond Cleaning Strathpine | End of Lease Cleaning 4500",
+      "h1": "Bond Cleaning Strathpine (4500)",
+      "primary": "bond cleaning strathpine",
+      "secondary": [
+        "end of lease cleaning strathpine",
+        "bond cleaners strathpine",
+        "vacate cleaning strathpine",
+        "bond clean 4500"
+      ],
+      "meta": "Bond cleaning in Strathpine 4500: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Strathpine | End of Lease Cleaning 4500"
+    },
+    {
+      "name": "Murrumba Downs",
+      "slug": "murrumba-downs",
+      "pc": "4503",
+      "homes": "three and four bedroom family homes",
+      "local": "Murrumba Downs is mostly family homes in estates from the 1990s onwards, close to the Pine River and the Bruce Highway, often with two living areas, a double garage and an outdoor entertaining area.",
+      "access": "Wide estate streets and driveways; lockboxes and agent key pickup are common on investor-owned homes.",
+      "focus": "Ensuites and main bathrooms, carpets in every bedroom, windows and screens, alfresco and patio, garage floors.",
+      "near": [
+        "kallangur",
+        "petrie",
+        "north-lakes",
+        "strathpine"
+      ],
+      "url": "/bond-cleaning-murrumba-downs/",
+      "title": "Bond Cleaning Murrumba Downs | End of Lease Cleaning 4503",
+      "h1": "Bond Cleaning Murrumba Downs (4503)",
+      "primary": "bond cleaning murrumba downs",
+      "secondary": [
+        "end of lease cleaning murrumba downs",
+        "bond cleaners murrumba downs",
+        "vacate cleaning murrumba downs",
+        "bond clean 4503"
+      ],
+      "meta": "Bond cleaning in Murrumba Downs 4503: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Murrumba Downs | End of Lease Cleaning 4503"
+    },
+    {
+      "name": "Albany Creek",
+      "slug": "albany-creek",
+      "pc": "4035",
+      "homes": "leafy family homes and townhouses near the village shops",
+      "local": "Albany Creek sits in the hills between the Northside and Moreton Bay, with trees, larger blocks and well-kept family homes, plus townhouses close to the village shops.",
+      "access": "Driveway parking at most houses; tell us about steep driveways or lockbox access when you book.",
+      "focus": "Fly screens and tracks, cobwebs near trees, timber and tiled floors, ceiling fans and lights, kitchen degrease.",
+      "near": [
+        "strathpine",
+        "aspley",
+        "mitchelton",
+        "bracken-ridge"
+      ],
+      "url": "/bond-cleaning-albany-creek/",
+      "title": "Bond Cleaning Albany Creek | End of Lease Cleaning 4035",
+      "h1": "Bond Cleaning Albany Creek (4035)",
+      "primary": "bond cleaning albany creek",
+      "secondary": [
+        "end of lease cleaning albany creek",
+        "bond cleaners albany creek",
+        "vacate cleaning albany creek",
+        "bond clean 4035"
+      ],
+      "meta": "Bond cleaning in Albany Creek 4035: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Albany Creek | End of Lease Cleaning 4035"
     }
   ]
 }
