@@ -15,6 +15,7 @@ const coords: Record<string, [number, number]> = {
   nundah: [153.059, -27.401], 'wavell-heights': [153.047, -27.389], carseldine: [153.02, -27.346], 'bracken-ridge': [153.035, -27.317],
   'north-lakes': [153.02, -27.24], kallangur: [152.996, -27.252], petrie: [152.978, -27.268],
   strathpine: [152.99, -27.307], 'murrumba-downs': [153.01, -27.268], 'albany-creek': [152.968, -27.348],
+  'redbank-plains': [152.868, -27.65], goodna: [152.899, -27.609], 'springfield-lakes': [152.912, -27.667],
 };
 const X = (lon: number) => 24 + ((lon - 152.955) / 0.13) * 352;
 const Y = (lat: number) => (lat > -27.3 ? 30 : 92 + ((-27.3 - lat) / 0.18) * 318);
@@ -25,12 +26,12 @@ const gympie = pts([[153.03, -27.45], [153.03, -27.42], [153.028, -27.39], [153.
 const labels = !compact;
 const slugs = Object.keys(coords);
 const labelLeft = new Set(['chermside', 'windsor', 'bowen-hills', 'brisbane-city']);
-const labelBelow = new Set(['stafford']);
+const labelBelow = new Set(['stafford', 'redbank-plains', 'goodna', 'springfield-lakes']);
 const uid = `nm${Math.random().toString(36).slice(2, 8)}`;
 const font = 'General Sans, system-ui, sans-serif';
 ---
 <svg viewBox="0 0 400 440" role="img" aria-labelledby={`${uid}-title`} class:list={['northside-map', compact && 'northside-map--compact']}>
-  <title id={`${uid}-title`}>Map of the {areas.length} Brisbane Northside, inner north and Moreton Bay suburbs we clean</title>
+  <title id={`${uid}-title`}>Map of the {areas.length} Brisbane Northside, inner north, Moreton Bay and Ipswich suburbs we clean</title>
   <defs>
     <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F9FBFD" />
@@ -72,6 +73,9 @@ const font = 'General Sans, system-ui, sans-serif';
       : slug === 'strathpine' ? 175
       : slug === 'murrumba-downs' ? 205
       : slug === 'albany-creek' ? 130
+      : slug === 'redbank-plains' ? 78
+      : slug === 'goodna' ? 78
+      : slug === 'springfield-lakes' ? 78
       : X(lo);
     const cy =
       slug === 'kallangur' ? 48
@@ -79,6 +83,9 @@ const font = 'General Sans, system-ui, sans-serif';
       : slug === 'strathpine' ? 88
       : slug === 'murrumba-downs' ? 58
       : slug === 'albany-creek' ? 108
+      : slug === 'redbank-plains' ? 366
+      : slug === 'goodna' ? 332
+      : slug === 'springfield-lakes' ? 400
       : Y(la);
     const isCur = current === slug;
     const left = labelLeft.has(slug);
