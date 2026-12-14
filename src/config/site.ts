@@ -196,9 +196,9 @@ export const areaGroups = [
   { key: 'inner', name: 'Inner north', slugs: ['brisbane-city', 'fortitude-valley', 'new-farm', 'newstead', 'bowen-hills', 'windsor', 'albion'] },
   { key: 'northeast', name: 'North-east', slugs: ['ascot', 'hamilton', 'nundah', 'wavell-heights'] },
   { key: 'north', name: 'North', slugs: ['kedron', 'chermside', 'aspley', 'carseldine', 'bracken-ridge', 'north-lakes'] },
-  { key: 'northwest', name: 'North-west', slugs: ['stafford', 'everton-park', 'mitchelton'] },
+  { key: 'northwest', name: 'North-west', slugs: ['stafford', 'everton-park', 'mitchelton', 'arana-hills'] },
   { key: 'moreton-bay', name: 'Moreton Bay', slugs: ['kallangur', 'petrie', 'strathpine', 'murrumba-downs', 'albany-creek'] },
-  { key: 'ipswich', name: 'Ipswich & Springfield', slugs: ['redbank-plains', 'goodna', 'springfield-lakes'] },
+  { key: 'ipswich', name: 'Ipswich & Springfield', slugs: ['redbank-plains', 'goodna', 'springfield-lakes', 'ripley'] },
 ];
 
 export const serviceGroups = [

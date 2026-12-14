@@ -794,7 +794,8 @@
       "near": [
         "stafford",
         "mitchelton",
-        "kedron"
+        "kedron",
+        "arana-hills"
       ],
       "url": "/bond-cleaning-everton-park/",
       "title": "Bond Cleaning Everton Park 4053 | End of Lease Cleaning",
@@ -819,7 +820,8 @@
       "focus": "Family-home floors and windows, and carpeted bedrooms.",
       "near": [
         "everton-park",
-        "stafford"
+        "stafford",
+        "arana-hills"
       ],
       "url": "/bond-cleaning-mitchelton/",
       "title": "Bond Cleaning Mitchelton 4053 | End of Lease Cleaning",
@@ -923,7 +925,8 @@
       "near": [
         "carseldine",
         "aspley",
-        "north-lakes"
+        "north-lakes",
+        "albany-creek"
       ],
       "url": "/bond-cleaning-bracken-ridge/",
       "title": "Bond Cleaning Bracken Ridge 4017 | End of Lease Cleaning",
@@ -1085,7 +1088,8 @@
         "strathpine",
         "aspley",
         "mitchelton",
-        "bracken-ridge"
+        "bracken-ridge",
+        "arana-hills"
       ],
       "url": "/bond-cleaning-albany-creek/",
       "title": "Bond Cleaning Albany Creek | End of Lease Cleaning 4035",
@@ -1110,7 +1114,8 @@
       "focus": "Glass cooktops, fresh paint, large tiled floors, frameless shower screens, garage and driveway.",
       "near": [
         "goodna",
-        "springfield-lakes"
+        "springfield-lakes",
+        "ripley"
       ],
       "url": "/bond-cleaning-redbank-plains/",
       "title": "Bond Cleaning Redbank Plains | End of Lease Cleaning 4301",
@@ -1135,7 +1140,8 @@
       "focus": "Bathroom mould, older ovens, timber floors, window tracks and screens, stairs and entries.",
       "near": [
         "redbank-plains",
-        "springfield-lakes"
+        "springfield-lakes",
+        "ripley"
       ],
       "url": "/bond-cleaning-goodna/",
       "title": "Bond Cleaning Goodna | End of Lease Cleaning 4300",
@@ -1160,7 +1166,8 @@
       "focus": "Stone benchtops, frameless shower screens, alfresco sliding doors, air-con vents, bedroom carpets.",
       "near": [
         "redbank-plains",
-        "goodna"
+        "goodna",
+        "ripley"
       ],
       "url": "/bond-cleaning-springfield-lakes/",
       "title": "Bond Cleaning Springfield Lakes | End of Lease Cleaning 4300",
@@ -1174,6 +1181,58 @@
       ],
       "meta": "Bond cleaning in Springfield Lakes 4300: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
       "title_short": "Bond Cleaning Springfield Lakes | End of Lease Cleaning 4300"
+    },
+    {
+      "name": "Ripley",
+      "slug": "ripley",
+      "pc": "4306",
+      "homes": "brand-new estate homes",
+      "local": "Ripley Valley is a fast-growing estate area south of Ipswich, with new homes often rented to first or second tenants.",
+      "access": "Estate driveways and garages; new streets can still have construction traffic.",
+      "focus": "Construction dust, window tracks and sills, near-new appliances, fresh paint, garage floors.",
+      "near": [
+        "redbank-plains",
+        "springfield-lakes",
+        "goodna"
+      ],
+      "url": "/bond-cleaning-ripley/",
+      "title": "Bond Cleaning Ripley | End of Lease Cleaning 4306",
+      "h1": "Bond Cleaning Ripley (4306)",
+      "primary": "bond cleaning ripley",
+      "secondary": [
+        "end of lease cleaning ripley",
+        "bond cleaners ripley",
+        "vacate cleaning ripley",
+        "bond clean 4306"
+      ],
+      "meta": "Bond cleaning in Ripley 4306: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Ripley | End of Lease Cleaning 4306"
+    },
+    {
+      "name": "Arana Hills",
+      "slug": "arana-hills",
+      "pc": "4054",
+      "homes": "established brick homes and townhouses",
+      "local": "Arana Hills is in the Hills District near Ferny Grove and Mitchelton, with 1970s brick homes plus townhouses and units near the shops.",
+      "access": "Driveway parking at most houses; townhouses near the shops may have visitor-parking rules.",
+      "focus": "Rangehood and cupboards, grout, screens and tracks, cobwebs, bedroom carpets.",
+      "near": [
+        "mitchelton",
+        "everton-park",
+        "albany-creek"
+      ],
+      "url": "/bond-cleaning-arana-hills/",
+      "title": "Bond Cleaning Arana Hills | End of Lease Cleaning 4054",
+      "h1": "Bond Cleaning Arana Hills (4054)",
+      "primary": "bond cleaning arana hills",
+      "secondary": [
+        "end of lease cleaning arana hills",
+        "bond cleaners arana hills",
+        "vacate cleaning arana hills",
+        "bond clean 4054"
+      ],
+      "meta": "Bond cleaning in Arana Hills 4054: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Arana Hills | End of Lease Cleaning 4054"
     }
   ]
 }

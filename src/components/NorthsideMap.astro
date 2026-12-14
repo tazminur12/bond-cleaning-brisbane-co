@@ -16,6 +16,7 @@ const coords: Record<string, [number, number]> = {
   'north-lakes': [153.02, -27.24], kallangur: [152.996, -27.252], petrie: [152.978, -27.268],
   strathpine: [152.99, -27.307], 'murrumba-downs': [153.01, -27.268], 'albany-creek': [152.968, -27.348],
   'redbank-plains': [152.868, -27.65], goodna: [152.899, -27.609], 'springfield-lakes': [152.912, -27.667],
+  ripley: [152.808, -27.688], 'arana-hills': [152.958, -27.398],
 };
 const X = (lon: number) => 24 + ((lon - 152.955) / 0.13) * 352;
 const Y = (lat: number) => (lat > -27.3 ? 30 : 92 + ((-27.3 - lat) / 0.18) * 318);
@@ -26,7 +27,7 @@ const gympie = pts([[153.03, -27.45], [153.03, -27.42], [153.028, -27.39], [153.
 const labels = !compact;
 const slugs = Object.keys(coords);
 const labelLeft = new Set(['chermside', 'windsor', 'bowen-hills', 'brisbane-city']);
-const labelBelow = new Set(['stafford', 'redbank-plains', 'goodna', 'springfield-lakes']);
+const labelBelow = new Set(['stafford', 'redbank-plains', 'goodna', 'springfield-lakes', 'ripley', 'arana-hills']);
 const uid = `nm${Math.random().toString(36).slice(2, 8)}`;
 const font = 'General Sans, system-ui, sans-serif';
 ---
@@ -76,6 +77,8 @@ const font = 'General Sans, system-ui, sans-serif';
       : slug === 'redbank-plains' ? 78
       : slug === 'goodna' ? 78
       : slug === 'springfield-lakes' ? 78
+      : slug === 'ripley' ? 312
+      : slug === 'arana-hills' ? 46
       : X(lo);
     const cy =
       slug === 'kallangur' ? 48
@@ -86,6 +89,8 @@ const font = 'General Sans, system-ui, sans-serif';
       : slug === 'redbank-plains' ? 366
       : slug === 'goodna' ? 332
       : slug === 'springfield-lakes' ? 400
+      : slug === 'ripley' ? 392
+      : slug === 'arana-hills' ? 268
       : Y(la);
     const isCur = current === slug;
     const left = labelLeft.has(slug);

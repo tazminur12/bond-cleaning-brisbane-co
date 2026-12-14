@@ -68,7 +68,7 @@ export const ipswich: AreaContent[] = [
         a: `Send us the exit report within {guaranteeDays} and we'll come back and re-clean the flagged items free.`,
       },
     ],
-    nearbyIntro: `Moving a short way around Ipswich or Springfield? We also clean these nearby suburbs:`,
+    nearbyIntro: `Moving a short way around Ipswich, Springfield or Ripley? We also clean these nearby suburbs:`,
     cta: {
       h2: `Moving out of Redbank Plains? Get your quote today`,
       p: `WhatsApp photos of your Redbank Plains rental and get a clear quote from your photos.`,
@@ -141,7 +141,7 @@ export const ipswich: AreaContent[] = [
         a: `Send us the exit report within {guaranteeDays} and we'll come back and re-clean the flagged items free.`,
       },
     ],
-    nearbyIntro: `Moving from Goodna toward Redbank Plains or Springfield? We also clean these nearby suburbs:`,
+    nearbyIntro: `Moving from Goodna toward Redbank Plains, Springfield or Ripley? We also clean these nearby suburbs:`,
     cta: {
       h2: `Moving out of Goodna? Get your quote today`,
       p: `WhatsApp photos of your Goodna rental and get a clear quote from your photos.`,
@@ -214,10 +214,156 @@ export const ipswich: AreaContent[] = [
         a: `Send us the exit report within {guaranteeDays} and we'll come back and re-clean the flagged items free.`,
       },
     ],
-    nearbyIntro: `Moving from Springfield Lakes toward Redbank Plains or Goodna? We also clean these nearby suburbs:`,
+    nearbyIntro: `Moving from Springfield Lakes toward Redbank Plains, Goodna or Ripley? We also clean these nearby suburbs:`,
     cta: {
       h2: `Moving out of Springfield Lakes? Get your quote today`,
       p: `WhatsApp photos of your Springfield Lakes rental and get a clear quote from your photos.`,
+    },
+    realJob: null,
+  },
+  {
+    slug: 'ripley',
+    tier: 2,
+    persona: 'Renters in brand-new Ripley Valley estate homes, often the first or second tenants',
+    intro: `<p>Moving out of a rental in Ripley? Bond Cleaning Brisbane Co does end of lease cleaning across Ripley and the growing Ripley Valley estates south of Ipswich. Every full bond clean includes a free carpet steam clean, a same-day photo report for your property manager, and a free re-clean if anything is flagged ({reclean}).</p>`,
+    local: {
+      h2: `End of lease cleaning in Ripley: brand-new estates`,
+      paras: [
+        `Ripley Valley is one of the fastest-growing areas in South East Queensland, with new estates being built on what was farmland only a few years ago. Many homes are rented to their first or second tenants, and owners expect them back looking new.`,
+        `New estates have their own cleaning issues. Construction dust from homes still being built nearby finds its way into window tracks, sills and air conditioning vents, and bare yards mean more dirt tracked inside.`,
+        `We clean to the condition in your entry report and photograph every room for the agent. A first-tenant estate house and a home beside an active building site need different amounts of time, so we quote from your photos.`,
+      ],
+    },
+    access: {
+      h3: `New estate driveways, garages and building sites`,
+      html: `<p>Most Ripley estate homes have a driveway for the carpet machine and a garage the agent will check. New streets can still have construction traffic, so tell us where to park. Investor-owned homes often use a lockbox or agent key pickup; send those details with your photos. If the removalist is still loading, we start inside and work around them.</p>`,
+    },
+    checks: {
+      h3: `What Ripley property managers check first`,
+      html: `<p>Agents walking a near-new Ripley rental look for dust, marks and dirt tracked in from the estate. These are the items that come up most, and we photograph each one for your report:</p>`,
+      items: [
+        `Construction dust: nearby building sites leave fine dust on sills and in tracks`,
+        `Window tracks and sills: dust and dirt from bare yards collect here first`,
+        `New appliances: near-new ovens and cooktops are checked closely`,
+        `Walls and paint: fresh paint shows marks`,
+        `Garage floor: dirt from new estates gets into garages`,
+      ],
+    },
+    extra: {
+      h2: `Construction dust, new appliances and garage floors in Ripley homes`,
+      html: `<p>Fine dust from nearby building sites settles on sills, in window tracks and around air conditioning vents. We vacuum and wipe those spots, then clean the glass. Bare yards mean more dirt comes in through entries, so tracks and sills get extra time.</p>
+<p>Near-new ovens and cooktops are cleaned carefully, inside and out. Fresh paint shows marks, so we spot clean without damaging the finish. Garage floors are swept and spot cleaned when they are in your lease.</p>
+<p>Carpet steam cleaning is included with every full bond clean. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
+    },
+    photos: ['kitchenSink', 'timberFloor'],
+    photoIntro: `A kitchen sink and a timber floor, two details agents check in Ripley rentals. Results from our Brisbane jobs:`,
+    servicesH2: `Bond cleaning Ripley: services for new estate homes`,
+    services: [
+      { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'new estate homes' },
+      { slug: 'end-of-lease-cleaning-brisbane', anchor: 'end of lease cleaning in Ripley', why: 'to the exit report' },
+      { slug: 'carpet-steam-cleaning-brisbane', anchor: 'carpet cleaning in Ripley', why: 'included with every full bond clean' },
+      { slug: 'oven-cleaning-brisbane', anchor: 'oven and cooktop cleaning', why: 'near-new appliances' },
+      { slug: 'window-cleaning-brisbane', anchor: 'window and track cleaning', why: 'construction dust in tracks' },
+    ],
+    faqs: [
+      {
+        id: 'ry1',
+        q: `How much is a bond clean in Ripley?`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+      },
+      {
+        id: 'ry2',
+        q: `Is Ripley too far for you?`,
+        a: `No. Ripley is inside our service area. Send photos for a quote.`,
+      },
+      {
+        id: 'ry3',
+        q: `Do you clean other Ipswich suburbs?`,
+        a: `Yes, including Redbank Plains, Goodna, Springfield Lakes and the rest of Ipswich. See our <a href="/areas/#area-g-ipswich">Ipswich and Springfield</a> areas.`,
+      },
+      {
+        id: 'ry4',
+        q: `What if my agent flags something?`,
+        a: `Send us the exit report within {guaranteeDays} and we'll come back and re-clean the flagged items free.`,
+      },
+    ],
+    nearbyIntro: `Moving from Ripley toward Springfield, Redbank Plains or Goodna? We also clean these nearby suburbs:`,
+    cta: {
+      h2: `Moving out of Ripley? Get your quote today`,
+      p: `WhatsApp photos of your Ripley rental and get a clear quote from your photos.`,
+    },
+    realJob: null,
+  },
+  {
+    slug: 'arana-hills',
+    tier: 2,
+    persona: 'Renters in established Hills District brick homes and townhouses near the shops',
+    intro: `<p>Moving out of a rental in Arana Hills? Bond Cleaning Brisbane Co does end of lease cleaning across Arana Hills and the Hills District, from 1970s brick homes to townhouses near the shops. Every full bond clean includes a free carpet steam clean, a same-day photo report for your property manager, and a free re-clean if anything is flagged ({reclean}).</p>`,
+    local: {
+      h2: `End of lease cleaning in Arana Hills: established homes in the Hills District`,
+      paras: [
+        `Arana Hills is part of the Hills District on Brisbane's north-west edge, close to Ferny Grove station and Mitchelton. Most homes were built from the 1970s onwards: lowset brick houses on generous blocks, plus a smaller number of townhouses and units.`,
+        `Established homes mean established build-up. Original kitchens hold grease in cupboard hinges and rangehoods, older bathrooms show dark grout, and the bushland nearby brings dust, leaves and spider webs into tracks and screens.`,
+        `We focus the time where agents in the Hills District look first, and quote from your photos so a brick family home and a townhouse near the shops each get the time they need.`,
+      ],
+    },
+    access: {
+      h3: `Hills driveways, townhouse parking and lockboxes`,
+      html: `<p>Most Arana Hills houses have a driveway for the carpet machine. Townhouses near the shops can have visitor-parking rules, so tell us where to park. If you are leaving with a lockbox or agent key pickup, send those details with your photos. Homes near bushland also need time for tracks, screens and entries.</p>`,
+    },
+    checks: {
+      h3: `What Arana Hills property managers check first`,
+      html: `<p>Agents in established Arana Hills homes look at kitchens, grout and the outdoor edges. These are the items that come up most, and we photograph each one for your report:</p>`,
+      items: [
+        `Rangehood and cupboards: older kitchens hold grease in filters and on cupboard doors`,
+        `Grout: older tiled bathrooms show dark grout lines`,
+        `Screens and tracks: bushland dust and leaves build up`,
+        `Cobwebs: homes near bush get webs around eaves and lights`,
+        `Carpets: bedroom carpets steam cleaned free`,
+      ],
+    },
+    extra: {
+      h2: `Grease, grout and bushland dust in Arana Hills homes`,
+      html: `<p>Older kitchens hold grease in rangehood filters and on cupboard doors. We degrease both, then clean the oven inside and out. Older tiled bathrooms show dark grout lines; we scrub them and clean the screens.</p>
+<p>Bushland nearby brings dust and leaves into screens and tracks, so we vacuum and wipe them. Homes near bush also collect cobwebs around eaves and lights; we remove what we can reach safely. Bedroom carpets are steam cleaned as part of every full bond clean.</p>
+<p>If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/carpet-steam-cleaning-brisbane/">carpet steam cleaning</a> pages.</p>`,
+    },
+    photos: ['stairCarpet', 'ensuite'],
+    photoIntro: `A stair carpet and an ensuite, two details agents check in Arana Hills homes. Results from our Brisbane jobs:`,
+    servicesH2: `Bond cleaning Arana Hills: services for Hills District homes`,
+    services: [
+      { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'established brick family homes' },
+      { slug: 'apartment-bond-cleaning-brisbane', anchor: 'townhouse bond cleaning', why: 'homes near the shops' },
+      { slug: 'end-of-lease-cleaning-brisbane', anchor: 'end of lease cleaning in Arana Hills', why: 'to the exit report' },
+      { slug: 'carpet-steam-cleaning-brisbane', anchor: 'carpet cleaning in Arana Hills', why: 'bedroom carpets included' },
+      { slug: 'oven-cleaning-brisbane', anchor: 'oven and rangehood cleaning', why: 'older kitchens' },
+    ],
+    faqs: [
+      {
+        id: 'ah1',
+        q: `How much is a bond clean in Arana Hills?`,
+        a: `Prices start from $299 for a 1-bedroom unit, and every full bond clean includes a free carpet steam clean. Send photos of each room for an exact quote, and we reply within {replyTime}.`,
+      },
+      {
+        id: 'ah2',
+        q: `Do you clean the whole Hills District?`,
+        a: `Yes, including Arana Hills, Ferny Hills, Ferny Grove, Everton Hills and Keperra.`,
+      },
+      {
+        id: 'ah3',
+        q: `Do I need to be home for the clean?`,
+        a: `No. Leave keys with your agent or in a lockbox and we send a photo report when we finish.`,
+      },
+      {
+        id: 'ah4',
+        q: `What if my agent flags something?`,
+        a: `Send us the exit report within {guaranteeDays} and we'll come back and re-clean the flagged items free.`,
+      },
+    ],
+    nearbyIntro: `Moving from Arana Hills toward Mitchelton, Everton Park or Albany Creek? We also clean these nearby suburbs:`,
+    cta: {
+      h2: `Moving out of Arana Hills? Get your quote today`,
+      p: `WhatsApp photos of your Arana Hills rental and get a clear quote from your photos.`,
     },
     realJob: null,
   },
