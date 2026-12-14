@@ -120,7 +120,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 
-  --container: 1200px;
+  --container: 1440px;
   --gutter: 24px;
   --side: 16px;
   --header-h: 76px;
@@ -206,7 +206,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: calc(var(--container) + var(--side) * 2); margin-inline: auto; padding-inline: var(--side); }
-.container--wide { max-width: calc(1280px + var(--side) * 2); }
+.container--wide { max-width: calc(1520px + var(--side) * 2); }
 .container--narrow { max-width: calc(820px + var(--side) * 2); }
 @media (min-width: 768px) { :root { --side: 24px; } }
 @media (min-width: 1280px) { :root { --side: 32px; } }
@@ -862,6 +862,19 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   .trust-row { gap: 10px 16px; }
   .trust-row img.seal { width: 56px; height: 56px; }
   .trust-row span { font-size: 0.875rem; line-height: 1.35; }
+}
+
+.area-hero-banner {
+  width: 100%;
+  background: #12304A;
+}
+.area-hero-banner img.area-hero-banner__fill { display: none; }
+.area-hero-banner img.area-hero-banner__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 700;
+  object-fit: contain;
 }
 
 /* Inner page hero (services, areas, core) — matches homepage sunlit system */

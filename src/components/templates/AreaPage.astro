@@ -4,7 +4,12 @@
  * Shared components only: what's included, process, CTA, footer.
  * Tier 2 (ready to book): quote form above the fold, suburb pre-selected.
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import parkinsonHero from '../../assets/heroes/bond-cleaning-parkinson-hero.jpg';
+import calamvaleHero from '../../assets/heroes/bond-cleaning-calamvale-hero.jpg';
+import algesterHero from '../../assets/heroes/bond-cleaning-algester-hero.jpg';
 import Icon from '../Icon.astro';
 import QuoteForm from '../QuoteForm.astro';
 import PromiseChips from '../PromiseChips.astro';
@@ -54,12 +59,23 @@ const schema = [
   }),
   faqPage(faqs),
 ];
+const heroBanners: Record<string, { src: ImageMetadata; alt: string }> = {
+  parkinson: { src: parkinsonHero, alt: 'Bond cleaning Parkinson 4115 – end of lease cleaning with free carpet steam clean' },
+  calamvale: { src: calamvaleHero, alt: 'Bond cleaning Calamvale 4116 – end of lease cleaning with free carpet steam clean' },
+  algester: { src: algesterHero, alt: 'Bond cleaning Algester 4115 – end of lease cleaning with free carpet steam clean' },
+};
+const heroBanner = heroBanners[area.slug];
 const waMsg = `Hi, I'd like a bond clean quote for a [x] bed in ${area.name}`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const review = c.reviewId ? (reviews as { id: string; name: string; text: string; tags?: string[] }[]).find((r) => r.id === c.reviewId) : null;
 ---
 <BaseLayout title={area.title} description={area.meta} crumbs={crumbs} schema={schema} bodyClass="page-area">
   <Fragment set:html={`<!-- Intent tier ${c.tier} · ${area.primary} · persona: ${c.persona} -->`} />
+  {heroBanner && (
+    <div class="area-hero-banner">
+      <Image class="area-hero-banner__art" src={heroBanner.src} alt={heroBanner.alt} width={1600} height={700} widths={[800, 1200, 1600]} sizes="100vw" loading="eager" />
+    </div>
+  )}
   <section class="page-hero">
     <div class="container">
       <div class="page-hero__grid">
@@ -99,7 +115,7 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
         <aside class="area-local__map">
           <div class="map-card reveal" role="img" aria-label={`Bond cleaning ${area.name}: map of ${area.name} ${area.pc} and the nearby suburbs we clean`}>
             <NorthsideMap current={area.slug} links />
-            <p class="area-local__map-note">{area.name} {area.pc} and the {otherCount} other suburbs on our Northside, Moreton Bay and Ipswich runs.</p>
+            <p class="area-local__map-note">{area.name} {area.pc} and the {otherCount} other suburbs we clean.</p>
           </div>
         </aside>
       </div>

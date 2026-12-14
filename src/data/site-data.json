@@ -1233,6 +1233,81 @@
       ],
       "meta": "Bond cleaning in Arana Hills 4054: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
       "title_short": "Bond Cleaning Arana Hills | End of Lease Cleaning 4054"
+    },
+    {
+      "name": "Parkinson",
+      "slug": "parkinson",
+      "pc": "4115",
+      "homes": "family homes near the Greenways Esplanade and townhouses close to the Algester Road shops",
+      "local": "Parkinson is a family suburb built mostly from the 1990s, with lowset brick homes, newer two-storey houses and townhouse complexes between Algester Road and the Logan Motorway.",
+      "access": "Family homes usually have a driveway; townhouse complexes have their own parking and bin rules.",
+      "focus": "Ensuite and main bathroom, bedroom carpets, patio tracks, oven and rangehood, courtyards and garages.",
+      "near": [
+        "calamvale",
+        "algester"
+      ],
+      "url": "/bond-cleaning-parkinson/",
+      "title": "Bond Cleaning Parkinson | End of Lease Cleaning 4115",
+      "h1": "Bond Cleaning Parkinson (4115)",
+      "primary": "bond cleaning parkinson",
+      "secondary": [
+        "end of lease cleaning parkinson",
+        "bond cleaners parkinson",
+        "vacate cleaning parkinson",
+        "bond clean 4115"
+      ],
+      "meta": "Bond cleaning in Parkinson 4115: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Parkinson | End of Lease Cleaning 4115"
+    },
+    {
+      "name": "Calamvale",
+      "slug": "calamvale",
+      "pc": "4116",
+      "homes": "family homes near Calamvale District Park, plus units and townhouses close to the shops",
+      "local": "Calamvale is a busy Southside rental suburb with family homes, townhouses and newer units around the shopping centres and Calamvale District Park.",
+      "access": "Units near the shops can have visitor-parking rules; family homes usually have a driveway.",
+      "focus": "Oven door glass, shower screens, balcony glass and tracks, bedroom carpets, walls and doors.",
+      "near": [
+        "parkinson",
+        "algester"
+      ],
+      "url": "/bond-cleaning-calamvale/",
+      "title": "Bond Cleaning Calamvale | End of Lease Cleaning 4116",
+      "h1": "Bond Cleaning Calamvale (4116)",
+      "primary": "bond cleaning calamvale",
+      "secondary": [
+        "end of lease cleaning calamvale",
+        "bond cleaners calamvale",
+        "vacate cleaning calamvale",
+        "bond clean 4116"
+      ],
+      "meta": "Bond cleaning in Calamvale 4116: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Calamvale | End of Lease Cleaning 4116"
+    },
+    {
+      "name": "Algester",
+      "slug": "algester",
+      "pc": "4115",
+      "homes": "established brick homes and townhouses near Algester Road",
+      "local": "Algester is an established Southside suburb of lowset brick homes from the 1980s, plus townhouses closer to Algester Road, beside Oxley Creek and its parklands.",
+      "access": "Most brick homes have a driveway; townhouses near Algester Road can have visitor-parking rules.",
+      "focus": "Grout and tiles, rangehood and cupboards, window tracks and screens, cobwebs, carpets.",
+      "near": [
+        "parkinson",
+        "calamvale"
+      ],
+      "url": "/bond-cleaning-algester/",
+      "title": "Bond Cleaning Algester | End of Lease Cleaning 4115",
+      "h1": "Bond Cleaning Algester (4115)",
+      "primary": "bond cleaning algester",
+      "secondary": [
+        "end of lease cleaning algester",
+        "bond cleaners algester",
+        "vacate cleaning algester",
+        "bond clean 4115"
+      ],
+      "meta": "Bond cleaning in Algester 4115: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Algester | End of Lease Cleaning 4115"
     }
   ]
 }

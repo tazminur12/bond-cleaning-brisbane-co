@@ -16,11 +16,12 @@ const blurb: Record<string, string> = {
   northwest: 'Townhouse complexes and family homes along South Pine Road around Stafford, Everton Park and Mitchelton, plus established Hills District homes in Arana Hills.',
   'moreton-bay': 'Moreton Bay and hills rentals: Kallangur, Petrie, Strathpine and Murrumba Downs around Anzac Avenue and the Redcliffe Peninsula line, plus leafy Albany Creek family homes between the Northside and Moreton Bay.',
   ipswich: 'Ipswich and Springfield rentals: newer estate homes in Redbank Plains, older river-side houses in Goodna, modern family homes and townhouses in Springfield Lakes, and brand-new estate homes in Ripley.',
+  southside: 'Southside rentals: family homes and townhouses in Parkinson, busy houses, units and townhouses in Calamvale, and established brick homes in Algester.',
 };
 ---
-<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay: ${areaCount} suburbs from Brisbane City and New Farm to North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes and Ripley, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
+<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Northside, West, Ipswich, Moreton Bay and Southside: ${areaCount} suburbs from Brisbane City and New Farm to North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes, Ripley, Parkinson, Calamvale and Algester, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
   <PageHero eyebrow="Northside, West, Ipswich and Moreton Bay" h1="Bond Cleaning Across Brisbane's Northside, Ipswich and Moreton Bay">
-    <p class="lead">We do bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay: {areaCount} suburbs, from the CBD and New Farm up Gympie Road to Chermside, Aspley and North Lakes, plus Kallangur, Petrie, Arana Hills, Redbank Plains, Goodna, Springfield Lakes and Ripley. Our crews work these streets every week, so we know which towers need a lift booking, which Queenslanders have a downstairs laundry and which agencies inspect hardest.</p>
+    <p class="lead">We do bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay: {areaCount} suburbs, from the CBD and New Farm up Gympie Road to Chermside, Aspley and North Lakes, plus Kallangur, Petrie, Arana Hills, Redbank Plains, Goodna, Springfield Lakes and Ripley, and Southside suburbs Parkinson, Calamvale and Algester. Our crews work these streets every week, so we know which towers need a lift booking, which Queenslanders have a downstairs laundry and which agencies inspect hardest.</p>
     <Fragment slot="aside">
       <div class="map-card areas-hub-map" role="img" aria-label={`Bond cleaning Brisbane: map of the ${areaCount} Northside, inner north, Moreton Bay and Ipswich suburbs we clean`}>
         <NorthsideMap links />
@@ -38,7 +39,7 @@ const blurb: Record<string, string> = {
         {areaGroups.map((g, i) => (
           <article class="areas-hub-card reveal" id={`area-g-${g.key}`} style={`--i:${i % 2}`}>
             <p class="section-label">{g.name}</p>
-            <h3>{g.key === 'moreton-bay' || g.key === 'ipswich' ? g.name : `${g.name} Brisbane`}</h3>
+            <h3>{g.key === 'moreton-bay' || g.key === 'ipswich' || g.key === 'southside' ? g.name : `${g.name} Brisbane`}</h3>
             <p class="areas-hub-card__blurb">{blurb[g.key]}</p>
             <ul class="areas-hub-list">
               {g.slugs.map((s) => {
@@ -57,7 +58,7 @@ const blurb: Record<string, string> = {
         ))}
       </div>
       <div class="areas-hub-notice" role="note">
-        <p class="mb-0"><strong>Not on the list?</strong> Call us on <a href={telHref()}>{business.phone}</a>. We may still be able to help if you're close to one of these suburbs. We don't clean the Southside under this brand.</p>
+        <p class="mb-0"><strong>Not on the list?</strong> Call us on <a href={telHref()}>{business.phone}</a>. We may still be able to help if you're close to one of these suburbs.</p>
       </div>
     </div>
   </section>

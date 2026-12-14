@@ -199,6 +199,7 @@ export const areaGroups = [
   { key: 'northwest', name: 'North-west', slugs: ['stafford', 'everton-park', 'mitchelton', 'arana-hills'] },
   { key: 'moreton-bay', name: 'Moreton Bay', slugs: ['kallangur', 'petrie', 'strathpine', 'murrumba-downs', 'albany-creek'] },
   { key: 'ipswich', name: 'Ipswich & Springfield', slugs: ['redbank-plains', 'goodna', 'springfield-lakes', 'ripley'] },
+  { key: 'southside', name: 'Southside', slugs: ['parkinson', 'calamvale', 'algester'] },
 ];
 
 export const serviceGroups = [
