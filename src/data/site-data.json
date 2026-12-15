@@ -20,10 +20,10 @@
         "best bond cleaning brisbane",
         "bond cleaner near me"
       ],
-      "lead": "A bond clean is the deep clean you do when you move out of a rental so the property matches the entry condition report and your bond comes back in full. We clean Brisbane Northside rentals to the agent's checklist, at a fixed price set from your photos, and send a room-by-room photo report you can forward to your property manager.",
+      "lead": "A bond clean is the deep clean you do when you move out of a rental so the property matches the entry condition report and your bond comes back in full. We clean Brisbane Southside rentals to the agent's checklist, at a fixed price set from your photos, and send a room-by-room photo report you can forward to your property manager.",
       "gbp": "Bond cleaning",
       "url": "/",
-      "meta": "Bond cleaning across Brisbane's Northside: a clear quote from your photos, free carpet steam clean, same-day photo report and free re-clean. Call [PHONE]."
+      "meta": "Bond cleaning across Brisbane's Southside: a clear quote from your photos, free carpet steam clean, same-day photo report and free re-clean. Call [PHONE]."
     },
     {
       "slug": "end-of-lease-cleaning-brisbane",
@@ -84,7 +84,7 @@
       "gbp": "Move-out cleaning",
       "url": "/move-out-cleaning-brisbane/",
       "title_short": "Move-Out Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Move-out cleaning timed between the removalists and your final inspection. Clear quote from photos, Northside Brisbane. Call [PHONE]."
+      "meta": "Move-out cleaning timed between the removalists and your final inspection. Clear quote from photos, Brisbane's Southside. Call [PHONE]."
     },
     {
       "slug": "move-in-cleaning-brisbane",
@@ -102,7 +102,7 @@
       "gbp": "Move-in cleaning",
       "url": "/move-in-cleaning-brisbane/",
       "title_short": "Move-In Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Moving into a rental that wasn't cleaned? Our move-in clean plus dated photo report protects your bond from day one. Brisbane Northside."
+      "meta": "Moving into a rental that wasn't cleaned? Our move-in clean plus dated photo report protects your bond from day one. Brisbane's Southside."
     },
     {
       "slug": "house-bond-cleaning-brisbane",
@@ -120,7 +120,7 @@
       "gbp": "House bond cleaning",
       "url": "/house-bond-cleaning-brisbane/",
       "title_short": "House Bond Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Bond cleaning for houses and Queenslanders: windows, tracks, fans, garages and patios. Clear quote from photos. Brisbane Northside."
+      "meta": "Bond cleaning for houses and Queenslanders: windows, tracks, fans, garages and patios. Clear quote from photos. Brisbane's Southside."
     },
     {
       "slug": "apartment-bond-cleaning-brisbane",
@@ -174,7 +174,7 @@
       "gbp": "Rental property cleaning",
       "url": "/property-manager-cleaning-brisbane/",
       "title_short": "Real Estate Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Rental turnover cleaning for Brisbane property managers. Priority booking, one contact, photo report on every job. Northside, West, Ipswich and Moreton Bay."
+      "meta": "Rental turnover cleaning for Brisbane property managers. Priority booking, one contact, photo report on every job. Brisbane's Southside and Greater Brisbane."
     },
     {
       "slug": "pre-sale-cleaning-brisbane",
@@ -206,12 +206,12 @@
         "next day bond cleaning",
         "last minute end of lease cleaning"
       ],
-      "lead": "Inspection tomorrow and the place isn't clean? Call us. When we have a crew free on the Northside we can clean the same or next day [publish only if the team can genuinely do it; state the cut-off time].",
+      "lead": "Inspection tomorrow and the place isn't clean? Call us. When we have a crew free across Brisbane's Southside and Greater Brisbane we can clean the same or next day [publish only if the team can genuinely do it; state the cut-off time].",
       "gbp": "Urgent bond cleaning",
       "flag": "Only publish if same/next-day capacity is real.",
       "url": "/urgent-bond-cleaning-brisbane/",
       "title_short": "Urgent Bond Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Inspection tomorrow? Same or next-day bond cleaning on Brisbane's Northside when crews are free. Call [PHONE] before [CUT-OFF TIME]."
+      "meta": "Inspection tomorrow? Same or next-day bond cleaning across Brisbane's Southside when crews are free. Call [PHONE] before [CUT-OFF TIME]."
     },
     {
       "slug": "bond-back-guarantee",
@@ -247,7 +247,7 @@
       "gbp": "Bond re-clean",
       "url": "/failed-inspection-reclean-brisbane/",
       "title_short": "Failed Bond Inspection? | Bond Cleaning Brisbane Co.",
-      "meta": "Failed your bond inspection? Send us the agent's list. Clear quote for the items on it, often same or next day. Brisbane Northside."
+      "meta": "Failed your bond inspection? Send us the agent's list. Clear quote for the items on it, often same or next day. Brisbane's Southside."
     },
     {
       "slug": "carpet-steam-cleaning-brisbane",
@@ -319,7 +319,7 @@
       "gbp": "Mattress cleaning",
       "url": "/mattress-cleaning-brisbane/",
       "title_short": "Mattress Cleaning Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Mattress steam cleaning and deodorising in Brisbane, for furnished rentals at end of lease or your own bed. Northside, West, Ipswich and Moreton Bay."
+      "meta": "Mattress steam cleaning and deodorising in Brisbane, for furnished rentals at end of lease or your own bed. Brisbane's Southside and Greater Brisbane."
     },
     {
       "slug": "upholstery-cleaning-brisbane",
@@ -412,7 +412,7 @@
       "gbp": "Wall washing",
       "url": "/wall-washing-brisbane/",
       "title_short": "Wall Washing Brisbane | Bond Cleaning Brisbane Co.",
-      "meta": "Wall spot cleaning in every bond clean, plus full wall washing for marked, greasy or smoke-affected walls. Brisbane Northside."
+      "meta": "Wall spot cleaning in every bond clean, plus full wall washing for marked, greasy or smoke-affected walls. Brisbane's Southside."
     },
     {
       "slug": "pressure-washing-brisbane",
@@ -1244,7 +1244,9 @@
       "focus": "Ensuite and main bathroom, bedroom carpets, patio tracks, oven and rangehood, courtyards and garages.",
       "near": [
         "calamvale",
-        "algester"
+        "algester",
+        "drewvale",
+        "pallara"
       ],
       "url": "/bond-cleaning-parkinson/",
       "title": "Bond Cleaning Parkinson | End of Lease Cleaning 4115",
@@ -1269,6 +1271,8 @@
       "focus": "Oven door glass, shower screens, balcony glass and tracks, bedroom carpets, walls and doors.",
       "near": [
         "parkinson",
+        "drewvale",
+        "sunnybank-hills",
         "algester"
       ],
       "url": "/bond-cleaning-calamvale/",
@@ -1294,7 +1298,9 @@
       "focus": "Grout and tiles, rangehood and cupboards, window tracks and screens, cobwebs, carpets.",
       "near": [
         "parkinson",
-        "calamvale"
+        "calamvale",
+        "pallara",
+        "sunnybank-hills"
       ],
       "url": "/bond-cleaning-algester/",
       "title": "Bond Cleaning Algester | End of Lease Cleaning 4115",
@@ -1308,6 +1314,241 @@
       ],
       "meta": "Bond cleaning in Algester 4115: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
       "title_short": "Bond Cleaning Algester | End of Lease Cleaning 4115"
+    },
+    {
+      "name": "Drewvale",
+      "slug": "drewvale",
+      "pc": "4116",
+      "homes": "larger family homes in the estates and newer houses near the Logan Motorway",
+      "local": "Drewvale is mostly newer family estates, with bigger homes, two living areas, a double garage and an alfresco.",
+      "access": "Family homes usually have a driveway; tell us about gated entries or estate parking.",
+      "focus": "Stone benchtops, glass cooktops, large tiled floors, alfresco and garage, bedroom carpets.",
+      "near": [
+        "calamvale",
+        "parkinson",
+        "algester"
+      ],
+      "url": "/bond-cleaning-drewvale/",
+      "title": "Bond Cleaning Drewvale | End of Lease Cleaning 4116",
+      "h1": "Bond Cleaning Drewvale (4116)",
+      "primary": "bond cleaning drewvale",
+      "secondary": [
+        "end of lease cleaning drewvale",
+        "bond cleaners drewvale",
+        "vacate cleaning drewvale",
+        "bond clean 4116"
+      ],
+      "meta": "Bond cleaning in Drewvale 4116: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Drewvale | End of Lease Cleaning 4116"
+    },
+    {
+      "name": "Sunnybank Hills",
+      "slug": "sunnybank-hills",
+      "pc": "4109",
+      "homes": "units and townhouses near the shopping centre, plus family homes in the streets around it",
+      "local": "Sunnybank Hills is a busy Southside rental area with units, townhouses and family homes around the shopping centre and along the main roads.",
+      "access": "Units and townhouses near the shops can have visitor-parking rules; family homes usually have a driveway.",
+      "focus": "Cooktop and rangehood, splashback and cupboards, exhaust fans, wardrobes, carpets.",
+      "near": [
+        "calamvale",
+        "algester",
+        "parkinson"
+      ],
+      "url": "/bond-cleaning-sunnybank-hills/",
+      "title": "Bond Cleaning Sunnybank Hills | End of Lease Cleaning 4109",
+      "h1": "Bond Cleaning Sunnybank Hills (4109)",
+      "primary": "bond cleaning sunnybank hills",
+      "secondary": [
+        "end of lease cleaning sunnybank hills",
+        "bond cleaners sunnybank hills",
+        "vacate cleaning sunnybank hills",
+        "bond clean 4109"
+      ],
+      "meta": "Bond cleaning in Sunnybank Hills 4109: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Sunnybank Hills | End of Lease Cleaning 4109"
+    },
+    {
+      "name": "Pallara",
+      "slug": "pallara",
+      "pc": "4110",
+      "homes": "near-new estate homes and townhouses, often on their first or second tenant",
+      "local": "Pallara has grown into new housing estates, so most rentals are near-new homes and townhouses.",
+      "access": "Estate homes usually have a driveway or garage space; tell us about building access or visitor parking.",
+      "focus": "Construction dust, air conditioning vents, walls and paint, new appliances, garage floor.",
+      "near": [
+        "parkinson",
+        "algester",
+        "calamvale"
+      ],
+      "url": "/bond-cleaning-pallara/",
+      "title": "Bond Cleaning Pallara | End of Lease Cleaning 4110",
+      "h1": "Bond Cleaning Pallara (4110)",
+      "primary": "bond cleaning pallara",
+      "secondary": [
+        "end of lease cleaning pallara",
+        "bond cleaners pallara",
+        "vacate cleaning pallara",
+        "bond clean 4110"
+      ],
+      "meta": "Bond cleaning in Pallara 4110: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Pallara | End of Lease Cleaning 4110"
+    },
+    {
+      "name": "Browns Plains",
+      "slug": "browns-plains",
+      "pc": "4118",
+      "homes": "units and townhouses near the shopping centre, plus family homes in the streets around it",
+      "local": "Browns Plains is a busy rental area on the Brisbane–Logan border, built around Grand Plaza and the bus interchange.",
+      "access": "Units and townhouses near Grand Plaza can have visitor-parking rules; duplexes and family homes usually have a driveway.",
+      "focus": "Oven door glass, shower screens, window tracks, walls and doors, carpets.",
+      "near": [
+        "regents-park",
+        "park-ridge",
+        "calamvale",
+        "drewvale"
+      ],
+      "url": "/bond-cleaning-browns-plains/",
+      "title": "Bond Cleaning Browns Plains | End of Lease Cleaning 4118",
+      "h1": "Bond Cleaning Browns Plains (4118)",
+      "primary": "bond cleaning browns plains",
+      "secondary": [
+        "end of lease cleaning browns plains",
+        "bond cleaners browns plains",
+        "vacate cleaning browns plains",
+        "bond clean 4118"
+      ],
+      "meta": "Bond cleaning in Browns Plains 4118: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Browns Plains | End of Lease Cleaning 4118"
+    },
+    {
+      "name": "Regents Park",
+      "slug": "regents-park",
+      "pc": "4118",
+      "homes": "established brick homes and newer houses near the parks",
+      "local": "Regents Park is a quiet family suburb next to Browns Plains, with mostly lowset brick homes from the 1980s and 90s.",
+      "access": "Family homes usually have a driveway, a garage and a backyard; tell us if access is through a side gate.",
+      "focus": "Rangehood and cupboards, grout and tiles, bedroom carpets, windows and screens, garage and patio.",
+      "near": [
+        "browns-plains",
+        "park-ridge",
+        "drewvale"
+      ],
+      "url": "/bond-cleaning-regents-park/",
+      "title": "Bond Cleaning Regents Park | End of Lease Cleaning 4118",
+      "h1": "Bond Cleaning Regents Park (4118)",
+      "primary": "bond cleaning regents park",
+      "secondary": [
+        "end of lease cleaning regents park",
+        "bond cleaners regents park",
+        "vacate cleaning regents park",
+        "bond clean 4118"
+      ],
+      "meta": "Bond cleaning in Regents Park 4118: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Regents Park | End of Lease Cleaning 4118"
+    },
+    {
+      "name": "Park Ridge",
+      "slug": "park-ridge",
+      "pc": "4125",
+      "homes": "new homes in the growing estates and houses on bigger blocks off the Mount Lindesay Highway",
+      "local": "Park Ridge is changing from semi-rural acreage into new housing estates, with near-new family homes and older homes on bigger blocks.",
+      "access": "Near-new homes usually have a driveway; larger blocks can have sheds, carports and long driveways.",
+      "focus": "Construction dust, glass cooktops, frameless shower screens, walls and paint, garage floor.",
+      "near": [
+        "browns-plains",
+        "regents-park",
+        "drewvale"
+      ],
+      "url": "/bond-cleaning-park-ridge/",
+      "title": "Bond Cleaning Park Ridge | End of Lease Cleaning 4125",
+      "h1": "Bond Cleaning Park Ridge (4125)",
+      "primary": "bond cleaning park ridge",
+      "secondary": [
+        "end of lease cleaning park ridge",
+        "bond cleaners park ridge",
+        "vacate cleaning park ridge",
+        "bond clean 4125"
+      ],
+      "meta": "Bond cleaning in Park Ridge 4125: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Park Ridge | End of Lease Cleaning 4125"
+    },
+    {
+      "name": "Acacia Ridge",
+      "slug": "acacia-ridge",
+      "pc": "4110",
+      "homes": "older lowset homes off Beaudesert Road and units and townhouses near the shops",
+      "local": "Acacia Ridge sits between Coopers Plains, Algester and Archerfield, with older lowset homes and units near Beaudesert Road.",
+      "access": "Older homes often have a driveway or carport; units near Beaudesert Road can have street or visitor parking.",
+      "focus": "Dust on sills and tracks, ceiling fans, older ovens, grout and tiles, skirting boards.",
+      "near": [
+        "algester",
+        "sunnybank-hills",
+        "calamvale"
+      ],
+      "url": "/bond-cleaning-acacia-ridge/",
+      "title": "Bond Cleaning Acacia Ridge | End of Lease Cleaning 4110",
+      "h1": "Bond Cleaning Acacia Ridge (4110)",
+      "primary": "bond cleaning acacia ridge",
+      "secondary": [
+        "end of lease cleaning acacia ridge",
+        "bond cleaners acacia ridge",
+        "vacate cleaning acacia ridge",
+        "bond clean 4110"
+      ],
+      "meta": "Bond cleaning in Acacia Ridge 4110: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Acacia Ridge | End of Lease Cleaning 4110"
+    },
+    {
+      "name": "Durack",
+      "slug": "durack",
+      "pc": "4077",
+      "homes": "established family homes and units and townhouses near Inala and Oxley Creek",
+      "local": "Durack is an established south-west suburb between Inala, Doolandella and the Oxley Creek parklands.",
+      "access": "Family homes usually have a driveway; townhouses and units near Inala can have visitor-parking rules.",
+      "focus": "Bathroom mould, rangehood and cupboards, window tracks, carpets, walls and doors.",
+      "near": [
+        "forest-lake",
+        "pallara",
+        "algester"
+      ],
+      "url": "/bond-cleaning-durack/",
+      "title": "Bond Cleaning Durack | End of Lease Cleaning 4077",
+      "h1": "Bond Cleaning Durack (4077)",
+      "primary": "bond cleaning durack",
+      "secondary": [
+        "end of lease cleaning durack",
+        "bond cleaners durack",
+        "vacate cleaning durack",
+        "bond clean 4077"
+      ],
+      "meta": "Bond cleaning in Durack 4077: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Durack | End of Lease Cleaning 4077"
+    },
+    {
+      "name": "Forest Lake",
+      "slug": "forest-lake",
+      "pc": "4078",
+      "homes": "family homes around the lake and townhouses close to the village shops",
+      "local": "Forest Lake is a master-planned suburb built from the 1990s around its lake and parklands.",
+      "access": "Family homes usually have a driveway; townhouses near the village shops can have visitor-parking rules.",
+      "focus": "Rangehood and oven, shower screens and grout, ceiling fans, patio sliding doors, bedroom carpets.",
+      "near": [
+        "durack",
+        "pallara",
+        "algester"
+      ],
+      "url": "/bond-cleaning-forest-lake/",
+      "title": "Bond Cleaning Forest Lake | End of Lease Cleaning 4078",
+      "h1": "Bond Cleaning Forest Lake (4078)",
+      "primary": "bond cleaning forest lake",
+      "secondary": [
+        "end of lease cleaning forest lake",
+        "bond cleaners forest lake",
+        "vacate cleaning forest lake",
+        "bond clean 4078"
+      ],
+      "meta": "Bond cleaning in Forest Lake 4078: free carpet steam clean, same-day photo report and a free re-clean if your agent flags anything. Quote from photos.",
+      "title_short": "Bond Cleaning Forest Lake | End of Lease Cleaning 4078"
     }
   ]
 }

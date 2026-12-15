@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Website: ${origin}`,
     `- Phone: ${business.phone}`,
     `- Email: ${business.email}`,
-    `- Service area: Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge and North Lakes (Queensland, Australia)`,
+    `- Service area: Brisbane's Southside and Greater Brisbane, including Calamvale, Parkinson, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake (Queensland, Australia)`,
     `- Pricing: ${business.pricingPromise}`,
     '',
     '## Main pages',
@@ -38,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
   }
 
   lines.push('', '## Optional');
-  lines.push(link('/areas/', 'Service areas', 'one page per Northside suburb'));
+  lines.push(link('/areas/', 'Service areas', 'one page per suburb we clean'));
   lines.push(link('/blog/', 'Tips and guides'));
   lines.push('');
 

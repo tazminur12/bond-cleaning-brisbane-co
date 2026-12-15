@@ -1,5 +1,5 @@
 /** JSON-LD builders. No AggregateRating or self-serving review markup, ever. */
-import { business, flags, areaGroups } from '../config/site';
+import { business, flags, schemaAreaServed } from '../config/site';
 import { allServices, areas, areaBySlug } from './data';
 import { plain, flagOn } from './tpl';
 import type { Faq } from '../data/faqs';
@@ -12,13 +12,17 @@ const isPlaceholder = (v: string) => !v || v.includes('[');
 
 /** Schema description from the Website Takeover Brief (section 08). */
 export const schemaDescription =
-  "Bond and end of lease cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay, done to the agent's checklist, with a free carpet steam clean, same-day photo report and a free re-clean if the agent flags anything.";
+  "Bond and end of lease cleaning across Brisbane's Southside and Greater Brisbane, done to the agent's checklist, with a free carpet steam clean, same-day photo report and a free re-clean if the agent flags anything.";
 
 export const placeOf = (slug: string, withPc = true) => {
   const a = areaBySlug(slug);
   return { '@type': 'Place', name: withPc ? `${a.name}, QLD ${a.pc}` : `${a.name}, QLD` };
 };
-export const allPlaces = () => areaGroups.flatMap((g) => g.slugs).map((slug) => placeOf(slug, false));
+export const allPlaces = () =>
+  schemaAreaServed.map((name) => ({
+    '@type': name === 'Brisbane' ? 'City' : 'Place',
+    name: name === 'Brisbane' ? 'Brisbane' : `${name}, QLD`,
+  }));
 
 const primaryOffers = [
   { name: 'Bond Cleaning Brisbane' },
@@ -42,7 +46,7 @@ export function localBusiness() {
     description: schemaDescription,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Brisbane',
+      addressLocality: "Brisbane's Southside",
       addressRegion: 'QLD',
       addressCountry: 'AU',
     },

@@ -95,7 +95,7 @@ export const homeFaqs: Faq[] = [
   {
     id: 'H19',
     q: 'Which suburbs do you cover?',
-    a: "Brisbane's Northside, West, Ipswich and Moreton Bay — including Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge, North Lakes, Kallangur, Petrie, Strathpine, Murrumba Downs, Albany Creek, Redbank Plains, Goodna, Springfield Lakes, Ripley, Arana Hills, Parkinson, Calamvale and Algester. See our Areas page for the full list.",
+    a: "Across Brisbane's Southside and Greater Brisbane, including Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack, Forest Lake, Brisbane City, Fortitude Valley, New Farm, Newstead, Bowen Hills, Windsor, Albion, Ascot, Hamilton, Kedron, Chermside, Aspley, Stafford, Everton Park, Mitchelton, Nundah, Wavell Heights, Carseldine, Bracken Ridge, North Lakes, Kallangur, Petrie, Strathpine, Murrumba Downs, Albany Creek, Redbank Plains, Goodna, Springfield Lakes, Ripley and Arana Hills. See our Areas page for the full list.",
   },
   {
     id: 'H20',
@@ -105,7 +105,7 @@ export const homeFaqs: Faq[] = [
   {
     id: 'H21',
     q: 'Do you work with property managers?',
-    a: 'Yes. We do vacate and pre-tenancy cleans for Northside property managers, with photo-verified completion reports and the same free re-clean promise. Ask us about regular work orders.',
+    a: "Yes. We do vacate and pre-tenancy cleans for property managers across Brisbane's Southside and Greater Brisbane, with photo-verified completion reports and the same free re-clean promise. Ask us about regular work orders.",
   },
   {
     id: 'H22',

@@ -16,7 +16,7 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
 ---
 <BaseLayout title="Contact & Free Quote | Bond Cleaning Brisbane Co." description="Get a bond cleaning quote in Brisbane from your photos. Four taps, then your details, and we text your price during business hours. Phone, WhatsApp or email." crumbs={crumbs} schema={[contactPage()]} bodyClass="page-core">
   <PageHero eyebrow="Clear quote from your photos" h1="Get Your Free Bond Cleaning Quote">
-    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text your quote during {replyTime}. {pricing} Looking for a bond cleaner near you? If you\'re on the Northside or in the inner north, we\'re local.')} />
+    <p class="lead" set:html={t('Get your bond cleaning quote in Brisbane in under a minute. Tell us the suburb and size, add a few photos, and we\'ll text your quote during {replyTime}. {pricing} Looking for a bond cleaner near you? If you\'re on Brisbane\'s Southside or elsewhere in Greater Brisbane, we\'re local.')} />
     <ul class="contact-channels">
       <li><Icon name="phone" /><a href={telHref()} data-track="phone_click" data-track-location="contact">{business.phone}</a></li>
       <li><Icon name="whatsapp" /><a href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact">{waChannelLabel}</a></li>
@@ -61,7 +61,7 @@ const waChannelLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : `WhatsApp ${
       <div class="section-head areas-intro">
         <p class="section-label">Where we clean</p>
         <h2 id="areas-h2">The suburbs we serve</h2>
-        <p>No street address: we come to you. We clean across Brisbane's Northside, West, Ipswich and Moreton Bay.</p>
+        <p>Brisbane's Southside. No street address: we come to you. We clean across Brisbane's Southside and Greater Brisbane.</p>
       </div>
       <div class="contact-areas">
         <AreasGrid postcodes />

@@ -99,7 +99,7 @@ export const faqs: Record<string, Faq> = {
     id: 'B14',
     q: 'Can you clean tomorrow?',
     flag: 'sameDay',
-    a: '[Often, yes.] Next-day spots on the Northside depend on availability, so call before {cutOff}. See <a href="/urgent-bond-cleaning-brisbane/">urgent bond cleaning</a>.',
+    a: "[Often, yes.] Next-day spots across Brisbane's Southside and Greater Brisbane depend on availability, so call before {cutOff}. See <a href=\"/urgent-bond-cleaning-brisbane/\">urgent bond cleaning</a>.",
   },
   B15: {
     id: 'B15',

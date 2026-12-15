@@ -11,7 +11,7 @@ export const coreB: ServiceContent[] = [
     short: 'The property and the landlord’s furniture',
     icon: 'sofa',
     intro: `<p>Leaving a furnished rental means cleaning around, under and inside the landlord's furniture as well as the property itself. We clean furnished apartments and houses to the inventory and condition report, including mattresses and upholstery when the lease asks for it.</p>
-<p>Our furnished bond cleaning in Brisbane suits tenants leaving furnished units, corporate lets and short-stay homes on the Northside. Clear quotes start at {price:b1} plus a furnished allowance, quoted within {replyTime} from your photos.</p>`,
+<p>Our furnished bond cleaning in Brisbane suits tenants leaving furnished units, corporate lets and short-stay homes across Brisbane's Southside and Greater Brisbane. Clear quotes start at {price:b1} plus a furnished allowance, quoted within {replyTime} from your photos.</p>`,
     heroPhoto: 'mattress',
     heroAlt: 'Furnished bond cleaning Brisbane result: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['mattress', 'timberFloor'],
@@ -62,7 +62,7 @@ export const coreB: ServiceContent[] = [
     ],
     related: ['mattress-cleaning-brisbane', 'upholstery-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Hand back the furniture as clean as the floors.', p: 'Send the inventory and a few photos for a clear quote.' },
-    areasIntro: 'Furnished units and houses across these 20 Northside suburbs.',
+    areasIntro: "Furnished units and houses across these suburbs on Brisbane's Southside and in Greater Brisbane.",
   },
 
   // ---------------------------------------------------------------------------
@@ -73,7 +73,7 @@ export const coreB: ServiceContent[] = [
     short: 'Turnovers for agencies and landlords',
     icon: 'handshake',
     intro: `<p>Property managers need turnovers done on time, to the checklist, with proof. We give agencies priority booking, one contact person, photo reports on every job{?monthlyInvoicing} and [monthly invoicing]{/monthlyInvoicing}.</p>
-<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across Brisbane's Northside, West, Ipswich and Moreton Bay. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
+<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across Brisbane's Southside and Greater Brisbane. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
     heroPhoto: 'aptShower',
     heroAlt: 'Real estate cleaning Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
     photos: ['aptShower', 'ensuite'],
@@ -141,7 +141,7 @@ export const coreB: ServiceContent[] = [
     short: 'Ready for listing photos and settlement',
     icon: 'camera',
     intro: `<p>Buyers notice grime before they notice the floor plan. A pre-sale clean uses our bond-clean checklist to get a home ready for photos, open homes and settlement.</p>
-<p>We do pre sale house cleaning in Brisbane for sellers, agents and investors on the Northside. Quotes from {price:b2} for a 2-bed, quoted within {replyTime}, booked a day or two before your listing photos.</p>`,
+<p>We do pre sale house cleaning in Brisbane for sellers, agents and investors across Brisbane's Southside and Greater Brisbane. Quotes from {price:b2} for a 2-bed, quoted within {replyTime}, booked a day or two before your listing photos.</p>`,
     heroPhoto: 'timberFloor',
     heroAlt: 'Pre sale house cleaning Brisbane result: oven door glass before and after, baked-on grease removed',
     photos: ['timberFloor', 'kitchenSink'],
@@ -199,7 +199,7 @@ export const coreB: ServiceContent[] = [
     tier: 1,
     short: 'Inspection tomorrow? Call us first',
     icon: 'zap',
-    intro: `<p>Inspection tomorrow and the place isn't clean? Call us. When we have a crew free on the Northside we can clean {?sameDay}the same or next day{/sameDay}{!sameDay}at the next available slot{/sameDay}.</p>
+    intro: `<p>Inspection tomorrow and the place isn't clean? Call us. When we have a crew free across Brisbane's Southside and Greater Brisbane we can clean {?sameDay}the same or next day{/sameDay}{!sameDay}at the next available slot{/sameDay}.</p>
 <p>Our urgent bond clean in Brisbane is a full bond clean on short notice, at a clear quote from your photos. Send photos on WhatsApp and we reply with a price within {replyTime}. {?noUrgentSurcharge}[No urgent surcharge.]{/noUrgentSurcharge}</p>`,
     heroPhoto: 'toilet',
     heroAlt: 'Urgent bond clean Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
@@ -233,7 +233,7 @@ export const coreB: ServiceContent[] = [
         id: 'availability',
         eyebrow: 'Honest availability',
         h2: 'Next day bond cleaning: our cut-off and how we decide',
-        html: '<p>Call us about a next-day slot. Whether we can fit you in depends on how many crews are free and where they are on the Northside that day. The last week of the month is the hardest, because most leases end then. We never take a booking we can\'t keep: if the answer is no, we say so in the first call.</p>',
+        html: "<p>Call us about a next-day slot. Whether we can fit you in depends on how many crews are free and where they are across Brisbane's Southside and Greater Brisbane that day. The last week of the month is the hardest, because most leases end then. We never take a booking we can't keep: if the answer is no, we say so in the first call.</p>",
       },
       {
         id: 'no-show',
@@ -248,7 +248,7 @@ export const coreB: ServiceContent[] = [
       html: '<p>Same table as every bond clean: {price:b1} for a 1-bed, {price:b2} for a 2-bed, {price:b3} for a 3-bed. {?noUrgentSurcharge}[No urgent surcharge]{/noUrgentSurcharge}{!noUrgentSurcharge}Any same-day fee is stated in your clear quote{/noUrgentSurcharge}, written in your quote before you say yes.</p>',
     },
     faqs: [
-      { id: 'ur1', q: 'Can you do a bond clean today?', a: 'If a crew is free on the Northside, yes. Call us for the best chance.' },
+      { id: 'ur1', q: 'Can you do a bond clean today?', a: "If a crew is free across Brisbane's Southside and Greater Brisbane, yes. Call us for the best chance." },
       { id: 'ur2', q: "My cleaner didn't turn up. Can you help?", a: "Call us now. We'll check same or next-day availability and give you a clear quote from photos." },
       { id: 'ur3', q: 'Do you charge more for urgent bookings?', a: '{?noUrgentSurcharge}[No urgent surcharge.]{/noUrgentSurcharge}{!noUrgentSurcharge}A small same-day fee of {price:urgent}, stated in your clear quote.{/noUrgentSurcharge}' },
       { id: 'ur4', q: 'Can I send photos on WhatsApp?', a: "Yes. That's the fastest way to get a price." },

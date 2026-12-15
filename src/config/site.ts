@@ -42,8 +42,8 @@ export const freeGuides = [
 export const business = {
   name: 'Bond Cleaning Brisbane Co.',
   identity:
-    "Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across Brisbane's Northside, West, Ipswich and Moreton Bay.",
-  positioning: "Bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay. Free quote, photo-proof, inspection ready.",
+    "Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across Brisbane's Southside and Greater Brisbane.",
+  positioning: "Bond cleaning across Brisbane's Southside and Greater Brisbane. Free quote, photo-proof, inspection ready.",
   /**
    * Bond Back Guarantee — Cleaner On The Go terms (word for word).
    * Use everywhere the guarantee or re-clean period is mentioned.
@@ -72,7 +72,7 @@ export const business = {
   emailSales: 'sales@bondcleaningbrisbaneco.com.au',
   hours: 'Monday to Sunday, 5:00 AM – 10:00 PM (Brisbane time)',
   hoursSchema: { opens: '05:00', closes: '22:00' },
-  serviceArea: "Serving Brisbane's Northside, West, Ipswich and Moreton Bay",
+  serviceArea: "Servicing Brisbane's Southside: Calamvale · Parkinson · Algester · Drewvale · Sunnybank Hills · Pallara + more",
   /** How fast we reply with a quote during opening hours */
   replyTime: 'business hours',
   /** Same/next-day call cut-off. Empty until confirmed. */
@@ -193,13 +193,33 @@ export const addons = [
 export const priceGuideSpread = 0.2; // shows base price to base + 20%
 
 export const areaGroups = [
+  { key: 'southside', name: 'Southside', slugs: ['parkinson', 'calamvale', 'algester', 'drewvale', 'sunnybank-hills', 'pallara', 'browns-plains', 'regents-park', 'park-ridge', 'acacia-ridge', 'durack', 'forest-lake'] },
   { key: 'inner', name: 'Inner north', slugs: ['brisbane-city', 'fortitude-valley', 'new-farm', 'newstead', 'bowen-hills', 'windsor', 'albion'] },
   { key: 'northeast', name: 'North-east', slugs: ['ascot', 'hamilton', 'nundah', 'wavell-heights'] },
   { key: 'north', name: 'North', slugs: ['kedron', 'chermside', 'aspley', 'carseldine', 'bracken-ridge', 'north-lakes'] },
   { key: 'northwest', name: 'North-west', slugs: ['stafford', 'everton-park', 'mitchelton', 'arana-hills'] },
   { key: 'moreton-bay', name: 'Moreton Bay', slugs: ['kallangur', 'petrie', 'strathpine', 'murrumba-downs', 'albany-creek'] },
   { key: 'ipswich', name: 'Ipswich & Springfield', slugs: ['redbank-plains', 'goodna', 'springfield-lakes', 'ripley'] },
-  { key: 'southside', name: 'Southside', slugs: ['parkinson', 'calamvale', 'algester'] },
+];
+
+/** Wave 1 Southside suburbs for the Areas menu. Unbuilt pages are skipped until they exist. */
+export const wave1NavSlugs = ['parkinson', 'calamvale', 'algester', 'drewvale', 'sunnybank-hills', 'pallara'];
+
+/** LocalBusiness areaServed from the Southside Master Brief. */
+export const schemaAreaServed = [
+  'Brisbane',
+  'Calamvale',
+  'Parkinson',
+  'Algester',
+  'Drewvale',
+  'Pallara',
+  'Sunnybank Hills',
+  'Browns Plains',
+  'Regents Park',
+  'Park Ridge',
+  'Acacia Ridge',
+  'Durack',
+  'Forest Lake',
 ];
 
 export const serviceGroups = [

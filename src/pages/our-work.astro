@@ -14,9 +14,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Our work', href: '/our-wor
 const svcName = (url: string) => serviceBySlug(url.replace(/\//g, '')).name;
 const recent = latestJobs(3);
 ---
-<BaseLayout title="Before & After Bond Cleans Brisbane | Bond Cleaning Brisbane Co." description="Before and after photos from our bond and end of lease cleans across Brisbane's Northside: ovens, showers, carpets, cupboards, laundries and ceiling fans." crumbs={crumbs} bodyClass="page-core">
+<BaseLayout title="Before & After Bond Cleans Brisbane | Bond Cleaning Brisbane Co." description="Before and after photos from our bond and end of lease cleans across Brisbane's Southside and Greater Brisbane: ovens, showers, carpets, cupboards, laundries and ceiling fans." crumbs={crumbs} bodyClass="page-core">
   <PageHero eyebrow="Real jobs · Real photos" h1="Our Work: Brisbane Bond Cleans, Before and After">
-    <p class="lead">Bond cleaning before and after photos from our own jobs on Brisbane's Northside. No stock images, no staged rooms: these are the spots property managers check first, photographed the way they look in your report.</p>
+    <p class="lead">Bond cleaning before and after photos from our own jobs across Brisbane's Southside and Greater Brisbane. No stock images, no staged rooms: these are the spots property managers check first, photographed the way they look in your report.</p>
     <Fragment slot="aside"><BeforeAfter beforeAlt="Bond cleaning before and after: the oven door glass before, covered in baked-on grease" afterAlt="Bond cleaning before and after: the same oven door glass after, clean and clear" caption="Drag the handle: oven door glass, before and after our bond clean." /></Fragment>
   </PageHero>
 
@@ -24,7 +24,7 @@ const recent = latestJobs(3);
     <div class="container">
       <div class="section-head">
         <p class="section-label">Job logs</p>
-        <h2 id="logs-h2">Recent Northside bond cleans</h2>
+        <h2 id="logs-h2">Recent Brisbane bond cleans</h2>
         <p>Short write-ups of completed jobs — suburb, property type, what was dirty, and what we did.</p>
       </div>
       <ul class="job-log-grid" role="list">

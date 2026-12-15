@@ -10,6 +10,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import parkinsonHero from '../../assets/heroes/bond-cleaning-parkinson-hero.jpg';
 import calamvaleHero from '../../assets/heroes/bond-cleaning-calamvale-hero.jpg';
 import algesterHero from '../../assets/heroes/bond-cleaning-algester-hero.jpg';
+import drewvaleHero from '../../assets/heroes/bond-cleaning-drewvale-hero.jpg';
+import sunnybankHillsHero from '../../assets/heroes/bond-cleaning-sunnybank-hills-hero.jpg';
+import pallaraHero from '../../assets/heroes/bond-cleaning-pallara-hero.jpg';
+import brownsPlainsHero from '../../assets/heroes/bond-cleaning-browns-plains-hero.jpg';
+import regentsParkHero from '../../assets/heroes/bond-cleaning-regents-park-hero.jpg';
+import parkRidgeHero from '../../assets/heroes/bond-cleaning-park-ridge-hero.jpg';
+import acaciaRidgeHero from '../../assets/heroes/bond-cleaning-acacia-ridge-hero.jpg';
+import durackHero from '../../assets/heroes/bond-cleaning-durack-hero.jpg';
+import forestLakeHero from '../../assets/heroes/bond-cleaning-forest-lake-hero.jpg';
 import Icon from '../Icon.astro';
 import QuoteForm from '../QuoteForm.astro';
 import PromiseChips from '../PromiseChips.astro';
@@ -63,6 +72,15 @@ const heroBanners: Record<string, { src: ImageMetadata; alt: string }> = {
   parkinson: { src: parkinsonHero, alt: 'Bond cleaning Parkinson 4115 – end of lease cleaning with free carpet steam clean' },
   calamvale: { src: calamvaleHero, alt: 'Bond cleaning Calamvale 4116 – end of lease cleaning with free carpet steam clean' },
   algester: { src: algesterHero, alt: 'Bond cleaning Algester 4115 – end of lease cleaning with free carpet steam clean' },
+  drewvale: { src: drewvaleHero, alt: 'Bond cleaning Drewvale 4116 – end of lease cleaning with free carpet steam clean' },
+  'sunnybank-hills': { src: sunnybankHillsHero, alt: 'Bond cleaning Sunnybank Hills 4109 – end of lease cleaning with free carpet steam clean' },
+  pallara: { src: pallaraHero, alt: 'Bond cleaning Pallara 4110 – end of lease cleaning with free carpet steam clean' },
+  'browns-plains': { src: brownsPlainsHero, alt: 'Bond cleaning Browns Plains 4118 – end of lease cleaning with free carpet steam clean' },
+  'regents-park': { src: regentsParkHero, alt: 'Bond cleaning Regents Park 4118 – end of lease cleaning with free carpet steam clean' },
+  'park-ridge': { src: parkRidgeHero, alt: 'Bond cleaning Park Ridge 4125 – end of lease cleaning with free carpet steam clean' },
+  'acacia-ridge': { src: acaciaRidgeHero, alt: 'Bond cleaning Acacia Ridge 4110 – end of lease cleaning with free carpet steam clean' },
+  durack: { src: durackHero, alt: 'Bond cleaning Durack 4077 – end of lease cleaning with free carpet steam clean' },
+  'forest-lake': { src: forestLakeHero, alt: 'Bond cleaning Forest Lake 4078 – end of lease cleaning with free carpet steam clean' },
 };
 const heroBanner = heroBanners[area.slug];
 const waMsg = `Hi, I'd like a bond clean quote for a [x] bed in ${area.name}`;

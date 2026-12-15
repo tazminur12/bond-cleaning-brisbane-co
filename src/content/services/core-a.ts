@@ -11,7 +11,7 @@ export const coreA: ServiceContent[] = [
     short: 'The full clean to the exit condition report',
     icon: 'home',
     intro: `<p>End of lease cleaning and bond cleaning are the same job in Queensland: a full clean of the property before you hand back the keys. We clean to the exit condition report your agent will use, tick every item on it, and photograph every room before we leave.</p>
-<p>We do end of lease cleaning in Brisbane for renters across Brisbane's Northside, West, Ipswich and Moreton Bay, from CBD studios to four-bed houses. {pricing} {bondBack} Your written quote arrives within {replyTime} of your photos, with a room-by-room photo report the same day as the clean.</p>
+<p>We do end of lease cleaning in Brisbane for renters across Brisbane's Southside and Greater Brisbane, from CBD studios to four-bed houses. {pricing} {bondBack} Your written quote arrives within {replyTime} of your photos, with a room-by-room photo report the same day as the clean.</p>
 <p>Prefer to DIY first? Use our room-by-room <a href="/blog/bond-cleaning-checklist-qld/">bond cleaning checklist for QLD</a>, including Form 14a and bond refund steps, or <a href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf" download>download the PDF checklist</a>.</p>`,
     heroPhoto: 'bathroom',
     photos: ['bathroom', 'kitchenSink', 'oven', 'ovenDoor'],
@@ -232,7 +232,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'Exit clean booked in under a minute.', p: "Four taps for your quote, then we confirm the date in writing." },
-    areasIntro: 'Exit cleaners on the Northside every day. Choose your suburb for access and parking notes.',
+    areasIntro: "Exit cleaners across Brisbane's Southside and Greater Brisbane every day. Choose your suburb for access and parking notes.",
   },
 
   // ---------------------------------------------------------------------------
@@ -243,7 +243,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'Timed between the removalists and the inspection',
     icon: 'truck',
     intro: `<p>Moving out is a week of boxes, utilities and keys. The clean is the one part that decides whether you get your bond back. Book a move out clean quoted from your photos timed for after the removalists leave and before your final inspection, and we handle the rest.</p>
-<p>Our move out cleaning in Brisbane suits families and renters on the Northside who need it done in a single, well-timed day. A clear quote from {price:b1}, a reply within {replyTime}, and photos in your inbox before the inspection.</p>`,
+<p>Our move out cleaning in Brisbane suits families and renters across Brisbane's Southside and Greater Brisbane who need it done in a single, well-timed day. A clear quote from {price:b1}, a reply within {replyTime}, and photos in your inbox before the inspection.</p>`,
     heroPhoto: 'laundry',
     photos: ['laundry', 'toilet'],
     problem: {
@@ -313,7 +313,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     short: 'Start the lease clean, with dated proof',
     icon: 'calendar',
     intro: `<p>Moving into a rental that wasn't cleaned properly? A move-in clean gets the place to the standard you'll be expected to leave it in, and our dated photo report doubles as evidence for your entry condition report.</p>
-<p>We do move in cleaning in Brisbane for new tenants, buyers and investors on the Northside, usually on the day you get the keys. A clear quote, often a little under a bond clean, quoted from photos within {replyTime}, from {price:b1} for a 1-bed.</p>`,
+<p>We do move in cleaning in Brisbane for new tenants, buyers and investors across Brisbane's Southside and Greater Brisbane, usually on the day you get the keys. A clear quote, often a little under a bond clean, quoted from photos within {replyTime}, from {price:b1} for a 1-bed.</p>`,
     heroPhoto: 'cupboard',
     photos: ['cupboard', 'showerScreen'],
     problem: {
@@ -345,7 +345,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'combo',
         eyebrow: 'Moving both ends?',
         h2: 'Move-in plus move-out: one booking, two clean homes',
-        html: `<p>If you're leaving a Northside rental and moving into another, book both. We clean the new place first so your boxes go into clean cupboards, then do the <a href="/end-of-lease-cleaning-brisbane/">end of lease clean</a> on the old one after the removalists leave. One coordinator, one invoice, two photo reports.</p>
+        html: `<p>If you're leaving a rental and moving into another, book both. We clean the new place first so your boxes go into clean cupboards, then do the <a href="/end-of-lease-cleaning-brisbane/">end of lease clean</a> on the old one after the removalists leave. One coordinator, one invoice, two photo reports.</p>
 <p>Buying an investment property or settling on a home? The same one off house clean works for owners: the previous occupant's grime gone before you, or your new tenant, move in.</p>`,
       },
     ],
@@ -438,7 +438,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     related: ['carpet-steam-cleaning-brisbane', 'oven-cleaning-brisbane', 'window-cleaning-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'A clear quote for the whole house.', p: 'Send photos of the kitchen, bathrooms and any outdoor areas, and we\'ll price the lot.' },
-    areasIntro: 'From Queenslanders in the inner north to family homes in North Lakes and Moreton Bay, we clean houses in all of these suburbs.',
+    areasIntro: "From family homes on Brisbane's Southside to houses elsewhere in Greater Brisbane, we clean houses in all of these suburbs.",
   },
 
   // ---------------------------------------------------------------------------

@@ -1,13 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import NorthsideMap from './NorthsideMap.astro';
-import { business, mainNav, serviceGroups, areaGroups } from '../config/site';
-import { servicesInGroup, areaBySlug, areaUrl } from '../lib/data';
+import { business, mainNav, serviceGroups, wave1NavSlugs } from '../config/site';
+import { servicesInGroup, areaBySlug, areaUrl, areas } from '../lib/data';
 import { serviceShort } from '../content/services/index';
 import { telHref } from '../lib/tpl';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (path === href ? 'page' : undefined);
+const wave1Nav = wave1NavSlugs.filter((slug) => areas.some((a) => a.slug === slug)).map((slug) => areaBySlug(slug));
 ---
 <header class="site-header" data-header>
   <div class="container container--wide header-inner">
@@ -63,23 +64,20 @@ const isCurrent = (href: string) => (path === href ? 'page' : undefined);
 
   <div class="mega" id="mega-areas" data-mega>
     <div class="container container--wide">
-      <div class="mega__grid mega__grid--areas">
-        {areaGroups.map((g) => (
-          <div>
-            <h3>{g.name}</h3>
-            <ul>
-              {g.slugs.map((slug) => {
-                const a = areaBySlug(slug);
-                return <li><a href={areaUrl(slug)}>{a.name} <span>{a.pc}</span></a></li>;
-              })}
-            </ul>
-          </div>
-        ))}
+      <div class="mega__grid mega__grid--areas mega__grid--wave1">
+        <div>
+          <h3>Southside</h3>
+          <ul>
+            {wave1Nav.map((a) => (
+              <li><a href={areaUrl(a.slug)}>{a.name} <span>{a.pc}</span></a></li>
+            ))}
+          </ul>
+        </div>
         <div class="map-card"><NorthsideMap compact /></div>
       </div>
       <div class="mega__foot">
-        <a href="/areas/">All areas we clean</a>
-        <span class="muted">Northside, West, Ipswich and Moreton Bay — so we know the buildings.</span>
+        <a href="/areas/">All areas</a>
+        <span class="muted">Across Brisbane's Southside and Greater Brisbane.</span>
       </div>
     </div>
   </div>

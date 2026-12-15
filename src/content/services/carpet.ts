@@ -12,7 +12,7 @@ export const carpet: ServiceContent[] = [
     icon: 'droplet',
     intro: `<p><strong>Complimentary with every bond clean. Also available on its own.</strong></p>
 <p>In Queensland, carpets must be returned to the condition they were in at the start of your lease. If they were professionally cleaned when you moved in, or you had a pet, expect the agent to ask for a receipt. We steam clean with hot water extraction and give you the receipt.</p>
-<p>Our end of lease carpet cleaning in Brisbane covers bedrooms, living areas and stairs across the Northside, booked on the same day as your bond clean. {carpet} Standalone carpet cleans are quoted in writing within {replyTime}. {pricing}</p>`,
+<p>Our end of lease carpet cleaning in Brisbane covers bedrooms, living areas and stairs across Brisbane's Southside and Greater Brisbane, booked on the same day as your bond clean. {carpet} Standalone carpet cleans are quoted in writing within {replyTime}. {pricing}</p>`,
     heroPhoto: 'carpet',
     heroAlt: 'End of lease carpet cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['carpet', 'bedroomCarpet', 'stairCarpet'],
@@ -91,7 +91,7 @@ export const carpet: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'pet-owner-bond-cleaning-brisbane', 'carpet-stain-removal-brisbane', 'pet-stain-odour-removal-brisbane'],
     cta: { h2: 'Carpets done, receipt in hand.', p: 'Add carpets to your bond clean, or book them on their own.' },
-    areasIntro: 'Carpet cleaners across North Brisbane: carpet cleaning in every one of these suburbs.',
+    areasIntro: "Carpet cleaning across Brisbane's Southside and Greater Brisbane, in every one of these suburbs.",
   },
 
   // ---------------------------------------------------------------------------
@@ -230,7 +230,7 @@ export const carpet: ServiceContent[] = [
     short: 'Low-moisture steam clean, photographed',
     icon: 'bed',
     intro: `<p>Mattress cleaning in Brisbane is for tenants leaving a furnished rental and anyone who wants a fresh bed. We steam clean and deodorise mattresses, treat stains, and use a low-moisture method so the mattress is not left soaked.</p>
-<p>We clean mattresses for renters across the Northside, from Bracken Ridge and Aspley to the inner north, for singles through to kings. It's booked with a furnished bond clean or on its own. {pricing} Quotes arrive in writing within {replyTime}.</p>`,
+<p>We clean mattresses for renters across Brisbane's Southside and Greater Brisbane, for singles through to kings. It's booked with a furnished bond clean or on its own. {pricing} Quotes arrive in writing within {replyTime}.</p>`,
     heroPhoto: 'mattress',
     heroAlt: 'Mattress cleaning Brisbane uses the same hot water extraction as this bedroom carpet, shown before and after steam cleaning during a Brisbane bond clean',
     photos: ['mattress'],
@@ -266,7 +266,7 @@ export const carpet: ServiceContent[] = [
       },
       {
         id: 'bracken-ridge',
-        eyebrow: 'Bracken Ridge and the Northside',
+        eyebrow: "Brisbane's Southside and Greater Brisbane",
         h2: 'Mattress cleaning in Bracken Ridge and nearby suburbs',
         html: `<p>Many of our mattress cleans are in family homes and furnished units around <a href="/bond-cleaning-bracken-ridge/">Bracken Ridge</a>, Aspley and North Lakes, where tenants leave a bed behind for the next occupant or move their own to a new place. We can do the mattress on the same visit as your bond clean, so there is one booking, one invoice and one photo report, whichever suburb you are leaving.</p>
 <p>Brisbane's warm, humid climate is hard on mattresses. Sweat, humidity and a closed-up bedroom over summer can leave marks and a stale smell, and children and pets add their own. That's why we dry-clean first and keep the water to a minimum.</p>`,

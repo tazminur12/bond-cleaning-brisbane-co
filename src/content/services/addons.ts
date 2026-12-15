@@ -11,7 +11,7 @@ export const addons: ServiceContent[] = [
     short: 'Bond clean, carpets and flea treatment in one',
     icon: 'paw',
     intro: `<p>Had a dog or cat in the rental? Your lease may require a professional carpet clean and flea treatment at the end. We bundle the bond clean, carpet steam clean and pet hair removal, and arrange flea treatment through {pestPartner}, so you get one booking and every receipt the agent asks for.</p>
-<p>Our pet owner bond cleaning in Brisbane suits families leaving houses in Aspley, Bracken Ridge, North Lakes and across the Northside. {carpet} {pricing} Your quote arrives in writing within {replyTime}.</p>`,
+<p>Our pet owner bond cleaning in Brisbane suits families leaving houses across Brisbane's Southside and Greater Brisbane. {carpet} {pricing} Your quote arrives in writing within {replyTime}.</p>`,
     heroPhoto: 'bedroomCarpet',
     heroAlt: 'Pet owner bond cleaning Brisbane: bedroom carpet before and after steam cleaning during a Brisbane bond clean',
     photos: ['bedroomCarpet', 'carpetStain'],
@@ -63,7 +63,7 @@ export const addons: ServiceContent[] = [
       {
         id: 'partner',
         eyebrow: 'Licensed partner',
-        h2: 'Flea treatment north Brisbane, by a licensed operator',
+        h2: "Flea treatment across Brisbane's Southside, by a licensed operator",
         html: "<p>We are cleaners, not pest controllers, and Queensland requires pest control to be done by a licensed operator. So end of lease pest control is carried out by {pestPartner}, booked for the same day as your clean. You get the operator's treatment certificate, with the date, inside your photo report. That's the proof the agent wants, and the proof that it was actually done.</p><p>Flea treatment is only needed if your lease requires it or there are fleas in the property. If it's not required, you don't have to book it.</p>",
       },
       {
@@ -96,7 +96,7 @@ export const addons: ServiceContent[] = [
     ],
     related: ['end-of-lease-cleaning-brisbane', 'carpet-steam-cleaning-brisbane', 'pet-stain-odour-removal-brisbane', 'bond-back-guarantee'],
     cta: { h2: 'One booking for the whole pet clause.', p: 'Bond clean, carpets and fleas, with every receipt in one report.' },
-    areasIntro: 'Pet owner bond cleans across all of these suburbs, most often in the family-home suburbs of the north.',
+    areasIntro: "Pet owner bond cleans across all of these suburbs, including family homes on Brisbane's Southside.",
   },
 
   // ---------------------------------------------------------------------------
@@ -107,7 +107,7 @@ export const addons: ServiceContent[] = [
     short: 'Door glass, racks, filters and cooktop',
     icon: 'oven',
     intro: `<p>Oven cleaning in Brisbane starts with the two spots agents check first: the glass between the oven door panels and the rangehood filters above the cooktop. We take the door glass apart where the model allows, degrease racks, trays and the cavity, and soak and degrease the filters and canopy.</p>
-<p>Oven and rangehood cleaning is part of every bond clean, and available on its own for renters and owners on the Northside. Heavy build-up is agreed as a deep clean from your photo, quoted within {replyTime}, and takes 1 to 2 hours. {pricing}</p>`,
+<p>Oven and rangehood cleaning is part of every bond clean, and available on its own for renters and owners across Brisbane's Southside and Greater Brisbane. Heavy build-up is agreed as a deep clean from your photo, quoted within {replyTime}, and takes 1 to 2 hours. {pricing}</p>`,
     heroPhoto: 'oven',
     heroAlt: 'Oven cleaning Brisbane: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
     photos: ['oven', 'ovenDoor'],

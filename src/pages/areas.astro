@@ -14,16 +14,16 @@ const blurb: Record<string, string> = {
   northeast: 'Character homes and units around Ascot, Hamilton, Nundah and Wavell Heights, from Racecourse Road to Sandgate Road.',
   north: 'Family homes and townhouses up Gympie Road and beyond: Kedron, Chermside, Aspley, Carseldine, Bracken Ridge and North Lakes.',
   northwest: 'Townhouse complexes and family homes along South Pine Road around Stafford, Everton Park and Mitchelton, plus established Hills District homes in Arana Hills.',
-  'moreton-bay': 'Moreton Bay and hills rentals: Kallangur, Petrie, Strathpine and Murrumba Downs around Anzac Avenue and the Redcliffe Peninsula line, plus leafy Albany Creek family homes between the Northside and Moreton Bay.',
+  'moreton-bay': 'Moreton Bay and hills rentals: Kallangur, Petrie, Strathpine and Murrumba Downs around Anzac Avenue and the Redcliffe Peninsula line, plus leafy Albany Creek family homes between Brisbane’s north and Moreton Bay.',
   ipswich: 'Ipswich and Springfield rentals: newer estate homes in Redbank Plains, older river-side houses in Goodna, modern family homes and townhouses in Springfield Lakes, and brand-new estate homes in Ripley.',
-  southside: 'Southside rentals: family homes and townhouses in Parkinson, busy houses, units and townhouses in Calamvale, and established brick homes in Algester.',
+  southside: 'Southside rentals: family homes and townhouses in Parkinson, busy houses, units and townhouses in Calamvale, established brick homes in Algester, larger estate homes in Drewvale, units and townhouses in Sunnybank Hills, near-new homes in Pallara, plus Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake.',
 };
 ---
-<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Northside, West, Ipswich, Moreton Bay and Southside: ${areaCount} suburbs from Brisbane City and New Farm to North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes, Ripley, Parkinson, Calamvale and Algester, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
-  <PageHero eyebrow="Northside, West, Ipswich and Moreton Bay" h1="Bond Cleaning Across Brisbane's Northside, Ipswich and Moreton Bay">
-    <p class="lead">We do bond cleaning across Brisbane's Northside, West, Ipswich and Moreton Bay: {areaCount} suburbs, from the CBD and New Farm up Gympie Road to Chermside, Aspley and North Lakes, plus Kallangur, Petrie, Arana Hills, Redbank Plains, Goodna, Springfield Lakes and Ripley, and Southside suburbs Parkinson, Calamvale and Algester. Our crews work these streets every week, so we know which towers need a lift booking, which Queenslanders have a downstairs laundry and which agencies inspect hardest.</p>
+<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Southside and Greater Brisbane: ${areaCount} suburbs including Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Forest Lake, Brisbane City, North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes and Ripley, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
+  <PageHero eyebrow="Brisbane's Southside and Greater Brisbane" h1="Bond cleaning across Brisbane's Southside">
+    <p class="lead">We do bond cleaning across Brisbane's Southside and Greater Brisbane: {areaCount} suburbs, starting with Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills and Pallara, also covering Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake, and the CBD, New Farm, Chermside, North Lakes, Kallangur, Petrie, Arana Hills, Redbank Plains, Goodna, Springfield Lakes and Ripley. Our crews work these streets every week, so we know which towers need a lift booking, which family homes and townhouses need extra time, and which agencies inspect hardest.</p>
     <Fragment slot="aside">
-      <div class="map-card areas-hub-map" role="img" aria-label={`Bond cleaning Brisbane: map of the ${areaCount} Northside, inner north, Moreton Bay and Ipswich suburbs we clean`}>
+      <div class="map-card areas-hub-map" role="img" aria-label={`Bond cleaning Brisbane: map of the ${areaCount} suburbs we clean across Brisbane's Southside and Greater Brisbane`}>
         <NorthsideMap links />
       </div>
     </Fragment>
@@ -33,7 +33,7 @@ const blurb: Record<string, string> = {
     <div class="container">
       <div class="section-head areas-intro">
         <p class="section-label">By region</p>
-        <h2 id="groups-h2">Bond cleaning North Brisbane, by region</h2>
+        <h2 id="groups-h2">Bond cleaning across Brisbane's Southside, by region</h2>
       </div>
       <div class="areas-hub-grid">
         {areaGroups.map((g, i) => (
