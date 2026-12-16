@@ -1,67 +1,252 @@
 ---
-// Intent tier 2. Hub. Primary: bond cleaning north brisbane.
+/**
+ * Areas finder: Southside-first tabs, live search, suburb cards, Show more.
+ * Every suburb page link stays in the HTML for crawlability.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import NorthsideMap from '../components/NorthsideMap.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { areaGroups, business } from '../config/site';
-import { areaBySlug, areaUrl, areas } from '../lib/data';
-import { telHref } from '../lib/tpl';
+import SuburbCard from '../components/SuburbCard.astro';
+import Icon from '../components/Icon.astro';
+import PromiseChips from '../components/PromiseChips.astro';
+import { business, prices } from '../config/site';
+import { areaFinderTabs, areaFinderVisibleCount } from '../config/area-finder';
+import { areaBySlug, areas } from '../lib/data';
+import { waHref, price } from '../lib/tpl';
+
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Areas', href: '/areas/' }];
 const areaCount = areas.length;
-const blurb: Record<string, string> = {
-  inner: 'Apartment towers, walk-ups and Queenslanders from Brisbane City, Fortitude Valley and New Farm through to Windsor and Albion. Lift bookings, loading docks and body-corporate rules are routine here.',
-  northeast: 'Character homes and units around Ascot, Hamilton, Nundah and Wavell Heights, from Racecourse Road to Sandgate Road.',
-  north: 'Family homes and townhouses up Gympie Road and beyond: Kedron, Chermside, Aspley, Carseldine, Bracken Ridge and North Lakes.',
-  northwest: 'Townhouse complexes and family homes along South Pine Road around Stafford, Everton Park and Mitchelton, plus established Hills District homes in Arana Hills.',
-  'moreton-bay': 'Moreton Bay and hills rentals: Kallangur, Petrie, Strathpine and Murrumba Downs around Anzac Avenue and the Redcliffe Peninsula line, plus leafy Albany Creek family homes between Brisbane’s north and Moreton Bay.',
-  ipswich: 'Ipswich and Springfield rentals: newer estate homes in Redbank Plains, older river-side houses in Goodna, modern family homes and townhouses in Springfield Lakes, and brand-new estate homes in Ripley.',
-  southside: 'Southside rentals: family homes and townhouses in Parkinson, busy houses, units and townhouses in Calamvale, established brick homes in Algester, larger estate homes in Drewvale, units and townhouses in Sunnybank Hills, near-new homes in Pallara, plus Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake.',
-};
+const fromPrice = typeof prices.b1 === 'number' ? price('b1') : 'a free quote';
+const searchIndex = areas.map((a) => ({
+  slug: a.slug,
+  name: a.name,
+  pc: a.pc,
+  homes: a.homes,
+  url: a.url,
+}));
 ---
-<BaseLayout title="Areas We Clean | Bond Cleaning Brisbane Co." description={`Bond cleaning across Brisbane's Southside and Greater Brisbane: ${areaCount} suburbs including Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Forest Lake, Brisbane City, North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes and Ripley, each with local access notes.`} crumbs={crumbs} bodyClass="page-areas">
+<BaseLayout
+  title="Areas We Clean | Bond Cleaning Brisbane Co."
+  description={`Bond cleaning across Brisbane's Southside and Greater Brisbane: ${areaCount} suburbs including Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Forest Lake, Brisbane City, North Lakes, Kallangur, Arana Hills, Redbank Plains, Springfield Lakes and Ripley.`}
+  crumbs={crumbs}
+  bodyClass="page-areas"
+>
   <PageHero eyebrow="Brisbane's Southside and Greater Brisbane" h1="Bond cleaning across Brisbane's Southside">
-    <p class="lead">We do bond cleaning across Brisbane's Southside and Greater Brisbane: {areaCount} suburbs, starting with Parkinson, Calamvale, Algester, Drewvale, Sunnybank Hills and Pallara, also covering Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake, and the CBD, New Farm, Chermside, North Lakes, Kallangur, Petrie, Arana Hills, Redbank Plains, Goodna, Springfield Lakes and Ripley. Our crews work these streets every week, so we know which towers need a lift booking, which family homes and townhouses need extra time, and which agencies inspect hardest.</p>
-    <Fragment slot="aside">
-      <div class="map-card areas-hub-map" role="img" aria-label={`Bond cleaning Brisbane: map of the ${areaCount} suburbs we clean across Brisbane's Southside and Greater Brisbane`}>
-        <NorthsideMap links />
+    <p class="lead">Find your suburb, get a clear quote from photos, and book a bond clean with free carpet steam cleaning included.</p>
+    <form class="areas-search" role="search" data-areas-search onsubmit="return false">
+      <label class="visually-hidden" for="areas-q">Search suburbs</label>
+      <div class="areas-search__field">
+        <Icon name="search" />
+        <input
+          id="areas-q"
+          type="search"
+          name="q"
+          autocomplete="off"
+          placeholder="Search a suburb, e.g. Calamvale"
+          data-areas-q
+        />
       </div>
-    </Fragment>
+      <p class="areas-search__hint" data-areas-hint hidden>We clean there too. <a href={waHref('Hi, I need a bond clean quote')} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="areas-search">WhatsApp photos for a quote</a>.</p>
+    </form>
   </PageHero>
 
-  <section class="section section--areas section--areas-hub surface-sand" aria-labelledby="groups-h2">
+  <section class="section section--areas-finder surface-sand" aria-labelledby="finder-h2" data-areas-finder>
     <div class="container">
       <div class="section-head areas-intro">
-        <p class="section-label">By region</p>
-        <h2 id="groups-h2">Bond cleaning across Brisbane's Southside, by region</h2>
+        <p class="section-label">Suburb finder</p>
+        <h2 id="finder-h2">Pick your suburb</h2>
       </div>
-      <div class="areas-hub-grid">
-        {areaGroups.map((g, i) => (
-          <article class="areas-hub-card reveal" id={`area-g-${g.key}`} style={`--i:${i % 2}`}>
-            <p class="section-label">{g.name}</p>
-            <h3>{g.key === 'moreton-bay' || g.key === 'ipswich' || g.key === 'southside' ? g.name : `${g.name} Brisbane`}</h3>
-            <p class="areas-hub-card__blurb">{blurb[g.key]}</p>
-            <ul class="areas-hub-list">
-              {g.slugs.map((s) => {
-                const a = areaBySlug(s);
-                return (
-                  <li>
-                    <a href={areaUrl(s)}>
-                      <span class="areas-hub-list__name">Bond cleaning {a.name}</span>
-                      <span class="areas-hub-list__meta">{a.pc} · {a.homes}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
+
+      <div class="areas-tabs" role="tablist" aria-label="Service regions" data-areas-tabs>
+        {areaFinderTabs.map((tab, i) => (
+          <button
+            type="button"
+            class="areas-tab"
+            role="tab"
+            id={`tab-${tab.key}`}
+            aria-controls={`panel-${tab.key}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={tab.key}
+          >
+            {tab.label}
+          </button>
         ))}
       </div>
+
+      <div class="areas-search-results" data-areas-results hidden>
+        <p class="areas-search-results__label" data-areas-results-label></p>
+        <div class="suburb-card-grid" data-areas-results-grid></div>
+      </div>
+
+      {areaFinderTabs.map((tab, i) => {
+        const list = tab.slugs.map((slug) => areaBySlug(slug));
+        const needsMore = list.length > areaFinderVisibleCount;
+        return (
+          <div
+            class:list={['areas-region', i === 0 && 'is-active', needsMore && 'is-collapsed']}
+            role="tabpanel"
+            id={`panel-${tab.key}`}
+            aria-labelledby={`tab-${tab.key}`}
+            hidden={i !== 0}
+            data-panel={tab.key}
+            data-label={tab.label}
+          >
+            <div class="suburb-card-grid">
+              {list.map((a, idx) => (
+                <SuburbCard area={a} extra={idx >= areaFinderVisibleCount} />
+              ))}
+            </div>
+            {needsMore && (
+              <button type="button" class="areas-show-more" data-show-more={tab.key}>
+                Show all {tab.label} suburbs
+              </button>
+            )}
+            {tab.alsoClean.length > 0 && (
+              <p class="areas-also">
+                <span class="areas-also__label">We also clean in</span>
+                {' '}
+                {tab.alsoClean.join(', ')}.
+              </p>
+            )}
+          </div>
+        );
+      })}
+
+      <aside class="areas-strip" aria-label="Get a quote">
+        <div class="areas-strip__copy">
+          <p class="areas-strip__price">From {fromPrice} · free carpet steam clean</p>
+          <PromiseChips />
+        </div>
+        <a
+          class="btn btn--primary btn--lg"
+          href={waHref('Hi, I need a bond clean quote')}
+          target="_blank"
+          rel="noopener"
+          data-track="whatsapp_click"
+          data-track-location="areas-strip"
+        >
+          <Icon name="whatsapp" />Get a quote from photos
+        </a>
+      </aside>
+
       <div class="areas-hub-notice" role="note">
-        <p class="mb-0"><strong>Not on the list?</strong> Call us on <a href={telHref()}>{business.phone}</a>. We may still be able to help if you're close to one of these suburbs.</p>
+        <p class="mb-0"><strong>Not on the list?</strong> Call us on <a href={`tel:${business.phoneE164}`}>{business.phone}</a>. We may still be able to help if you're close to one of these suburbs.</p>
       </div>
     </div>
   </section>
-
-  <CtaBand />
 </BaseLayout>
+
+<script define:vars={{ searchIndex }}>
+  (() => {
+    const finder = document.querySelector('[data-areas-finder]');
+    if (!finder) return;
+
+    const tabs = [...finder.querySelectorAll('[data-tab]')];
+    const panels = [...finder.querySelectorAll('[data-panel]')];
+    const q = document.querySelector('[data-areas-q]');
+    const hint = document.querySelector('[data-areas-hint]');
+    const results = finder.querySelector('[data-areas-results]');
+    const resultsGrid = finder.querySelector('[data-areas-results-grid]');
+    const resultsLabel = finder.querySelector('[data-areas-results-label]');
+    const tablist = finder.querySelector('[data-areas-tabs]');
+
+    const setTab = (key) => {
+      tabs.forEach((btn) => {
+        const on = btn.getAttribute('data-tab') === key;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const on = panel.getAttribute('data-panel') === key;
+        panel.hidden = !on;
+        panel.classList.toggle('is-active', on);
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (q instanceof HTMLInputElement && q.value.trim()) {
+          q.value = '';
+          q.dispatchEvent(new Event('input'));
+        }
+        setTab(btn.getAttribute('data-tab'));
+        btn.focus();
+      });
+    });
+
+    tablist?.addEventListener('keydown', (e) => {
+      if (!(e instanceof KeyboardEvent)) return;
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      let next = i;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      tabs[next].click();
+    });
+
+    finder.querySelectorAll('[data-show-more]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-show-more');
+        const panel = finder.querySelector(`[data-panel="${key}"]`);
+        if (!panel) return;
+        panel.classList.remove('is-collapsed');
+        btn.hidden = true;
+      });
+    });
+
+    const cardHtml = (a) => {
+      const hook = String(a.homes || '').replace(/\.$/, '');
+      return `<a class="suburb-card" href="${a.url}" data-suburb-card data-name="${a.name.toLowerCase()}" data-pc="${a.pc}" data-slug="${a.slug}">
+      <span class="suburb-card__body">
+        <span class="suburb-card__name">${a.name}</span>
+        <span class="suburb-card__pc">${a.pc}</span>
+        <span class="suburb-card__hook">${hook}</span>
+      </span>
+      <span class="suburb-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>`;
+    };
+
+    const runSearch = () => {
+      if (!(q instanceof HTMLInputElement) || !results || !resultsGrid || !resultsLabel || !hint || !tablist) return;
+      const term = q.value.trim().toLowerCase();
+      if (!term) {
+        results.hidden = true;
+        resultsGrid.innerHTML = '';
+        hint.hidden = true;
+        tablist.hidden = false;
+        const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.getAttribute('data-tab') || 'southside';
+        setTab(active);
+        return;
+      }
+
+      const hits = searchIndex.filter(
+        (a) => a.name.toLowerCase().includes(term) || a.pc.includes(term) || a.slug.includes(term.replace(/\s+/g, '-')),
+      );
+      panels.forEach((panel) => {
+        panel.hidden = true;
+        panel.classList.remove('is-active');
+      });
+      tablist.hidden = true;
+      results.hidden = false;
+
+      if (!hits.length) {
+        resultsLabel.textContent = 'No suburb page matches that search.';
+        resultsGrid.innerHTML = '';
+        hint.hidden = false;
+        return;
+      }
+
+      hint.hidden = true;
+      resultsLabel.textContent = hits.length === 1 ? '1 suburb match' : `${hits.length} suburb matches`;
+      resultsGrid.innerHTML = hits.map(cardHtml).join('');
+    };
+
+    q?.addEventListener('input', runSearch);
+    q?.addEventListener('change', runSearch);
+    q?.addEventListener('search', runSearch);
+  })();
+</script>

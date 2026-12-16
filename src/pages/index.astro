@@ -15,8 +15,8 @@ import DayTimeline from '../components/DayTimeline.astro';
 import PhotoReport from '../components/PhotoReport.astro';
 import Packages from '../components/Packages.astro';
 import Guarantee from '../components/Guarantee.astro';
-import AreasGrid from '../components/AreasGrid.astro';
 import NorthsideMap from '../components/NorthsideMap.astro';
+import SuburbCard from '../components/SuburbCard.astro';
 import MythFact from '../components/MythFact.astro';
 import NoNeed from '../components/NoNeed.astro';
 import NeverDo from '../components/NeverDo.astro';
@@ -25,12 +25,15 @@ import Reviews from '../components/Reviews.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { business, serviceGroups } from '../config/site';
-import { servicesInGroup, serviceBySlug } from '../lib/data';
+import { homeSouthsideSlugs } from '../config/area-finder';
+import { areaBySlug, servicesInGroup, serviceBySlug } from '../lib/data';
 import { serviceShort } from '../content/services/index';
 import { homeFaqs } from '../data/home-faqs';
 import { homePhotos, type PhotoKey } from '../data/photos';
 import { t, telHref, waHref } from '../lib/tpl';
 import { faqPage } from '../lib/schema';
+
+const homeSouthsideAreas = homeSouthsideSlugs.map((slug) => areaBySlug(slug));
 
 const title = 'Bond Cleaning Brisbane Southside | Bond Cleaning Brisbane Co';
 const description =
@@ -324,10 +327,17 @@ const tenSpots = [
           <NorthsideMap links />
         </div>
         <div class="areas-panel__list">
-          <AreasGrid postcodes variant="list" />
+          <div class="home-suburb-cards">
+            {homeSouthsideAreas.map((a) => (
+              <SuburbCard area={a} />
+            ))}
+          </div>
         </div>
       </div>
-      <p class="areas-foot">Not on the list? <a href="/contact/">Contact us</a>, we may still be able to help nearby. See <a href="/areas/">all areas we clean</a>.</p>
+      <p class="areas-foot">
+        <a class="btn btn--secondary" href="/areas/">See all areas we clean</a>
+        <span class="areas-foot__note">Not on the list? <a href="/contact/">Contact us</a> — we may still help nearby.</span>
+      </p>
     </div>
   </section>
 

@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { areaUrl } from '../lib/data';
+import type { AreaData } from '../lib/types';
+
+interface Props {
+  area: AreaData;
+  /** Extra card is collapsed until Show more (still in HTML for crawl). */
+  extra?: boolean;
+}
+const { area, extra = false } = Astro.props;
+const hook = area.homes.replace(/\.$/, '');
+---
+<a
+  class:list={['suburb-card', extra && 'suburb-card--extra']}
+  href={areaUrl(area.slug)}
+  data-suburb-card
+  data-name={area.name.toLowerCase()}
+  data-pc={area.pc}
+  data-slug={area.slug}
+>
+  <span class="suburb-card__body">
+    <span class="suburb-card__name">{area.name}</span>
+    <span class="suburb-card__pc">{area.pc}</span>
+    <span class="suburb-card__hook">{hook}</span>
+  </span>
+  <span class="suburb-card__arrow" aria-hidden="true"><Icon name="arrowRight" /></span>
+</a>
