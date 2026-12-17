@@ -865,17 +865,30 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   .trust-row span { font-size: 0.875rem; line-height: 1.35; }
 }
 
+/* Natural 16:7 on small screens; desktop capped a bit shorter (left text stays). */
 .area-hero-banner {
   width: 100%;
+  height: min(500px, calc(100vw * 700 / 1600));
+  overflow: hidden;
   background: #12304A;
 }
 .area-hero-banner img.area-hero-banner__fill { display: none; }
 .area-hero-banner img.area-hero-banner__art {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1600 / 700;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.page-area .breadcrumbs {
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+@media (min-width: 960px) {
+  .page-area .breadcrumbs {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
 }
 
 /* Inner page hero (services, areas, core) — matches homepage sunlit system */
