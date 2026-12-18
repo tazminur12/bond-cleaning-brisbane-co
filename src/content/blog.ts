@@ -3,10 +3,12 @@
  * service page and one or two suburb pages, and carries Article + FAQPage schema.
  * Inline photos: place <!--BLOG_PHOTO:photoKey--> markers in html.
  */
+import type { ImageMetadata } from 'astro';
 import type { Faq } from '../data/faqs';
 import type { PhotoKey } from '../data/photos';
 import { business } from '../config/site';
 import { rta, RTA_CARPET, RTA_CLEAN, RTA_END } from './shared';
+import { southsidePosts } from './blog-southside';
 
 export interface Post {
   slug: string;
@@ -22,11 +24,16 @@ export interface Post {
   excerpt: string;
   html: string;
   faqs: Faq[];
+  /** Byline; defaults to Abdul Basit on legacy posts */
+  author?: string;
+  /** Dedicated 1600×900 top image (Southside batch) */
+  heroImage?: ImageMetadata;
+  heroAlt?: string;
   featuredPhoto?: PhotoKey;
   printChecklist?: boolean;
 }
 
-export const posts: Post[] = [
+const legacyPosts: Post[] = [
   {
     slug: 'bond-cleaning-checklist-qld',
     title: 'Bond Cleaning Checklist QLD: How to Get Your Full Bond Back in Brisbane',
@@ -645,5 +652,9 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts: Post[] = [...southsidePosts, ...legacyPosts].sort(
+  (a, b) => new Date(b.published).getTime() - new Date(a.published).getTime(),
+);
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug)!;

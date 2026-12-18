@@ -149,6 +149,7 @@ export const article = (o: {
   modified?: string;
   image?: string;
   type?: 'Article' | 'BlogPosting';
+  author?: string;
 }) => ({
   '@context': 'https://schema.org',
   '@type': o.type || 'Article',
@@ -160,7 +161,10 @@ export const article = (o: {
   dateModified: o.modified ?? o.published,
   inLanguage: 'en-AU',
   image: o.image || siteUrl('/images/og-bond-cleaning-brisbane-co.jpg'),
-  author: { '@type': 'Person', name: 'Abdul Basit' },
+  author: {
+    '@type': o.author && o.author !== 'Abdul Basit' ? 'Organization' : 'Person',
+    name: o.author || 'Abdul Basit',
+  },
   publisher: { '@id': businessId() },
 });
 

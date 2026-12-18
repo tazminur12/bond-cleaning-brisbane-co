@@ -1,6 +1,6 @@
 ---
 // Intent tier 4 (researching). BlogPosting + FAQPage schema.
-import { getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -18,18 +18,22 @@ export function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const url = `/blog/${post.slug}/`;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/blog/' }, { name: post.title, href: url }];
-const others = posts.filter((p) => p.slug !== post.slug);
+const others = posts.filter((p) => p.slug !== post.slug).slice(0, 6);
 const published = new Date(post.published).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
 const updatedIso = post.updated || post.published;
 const updated = new Date(updatedIso).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
 const pageTitle = post.metaTitle ? `${post.metaTitle} | ${business.name}` : `${post.title} | ${business.name}`;
+const author = post.author || 'Abdul Basit';
 
 const featuredKey = post.featuredPhoto;
-const featured = featuredKey ? photos[featuredKey] : null;
-const ogOptimized = featured
-  ? await getImage({ src: featured.src, width: 1200, height: 1500, format: 'webp' })
-  : null;
-const ogAbs = ogOptimized ? new URL(ogOptimized.src, siteUrl('/')).href : undefined;
+const featured = !post.heroImage && featuredKey ? photos[featuredKey] : null;
+const ogSource = post.heroImage
+  ? await getImage({ src: post.heroImage, width: 1200, height: 675, format: 'webp' })
+  : featured
+    ? await getImage({ src: featured.src, width: 1200, height: 1500, format: 'webp' })
+    : null;
+const ogAbs = ogSource ? new URL(ogSource.src, siteUrl('/')).href : undefined;
+const ogAlt = post.heroAlt || featured?.alt;
 
 const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
 ---
@@ -39,7 +43,7 @@ const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
   crumbs={crumbs}
   ogType="article"
   ogImageUrl={ogAbs}
-  ogImageAlt={featured?.alt}
+  ogImageAlt={ogAlt}
   schema={[
     article({
       title: post.title,
@@ -49,6 +53,7 @@ const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
       modified: updatedIso,
       image: ogAbs,
       type: 'BlogPosting',
+      author,
     }),
     faqPage(post.faqs),
   ]}
@@ -57,34 +62,51 @@ const chunks = post.html.split(/<!--BLOG_PHOTO:([a-zA-Z0-9]+)-->/g);
   <Fragment set:html={`<!-- Intent tier 4 · ${post.query} -->`} />
   <article class="blog-article" data-blog-article>
     <header class="page-hero page-hero--article">
-      <div class="container">
-        <div class="article-head">
-          <p class="section-label">Guide</p>
-          <h1>{post.title}</h1>
-          <p class="article-meta">
-            <span>By Abdul Basit</span>
-            <time datetime={post.published}>Published {published}</time>
-            <span>Last updated <time datetime={updatedIso}>{updated}</time></span>
-            <span>{post.readMins} min read</span>
-          </p>
-          {post.printChecklist && (
-            <div class="article-tools no-print">
-              <a
-                class="btn btn--primary"
-                href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf"
-                download="Bond-Cleaning-Brisbane-Co-End-of-Lease-Checklist.pdf"
-              >
-                <Icon name="printer" /> Download PDF checklist
-              </a>
-              <button class="btn btn--secondary" type="button" data-print-checklist>
-                <Icon name="printer" /> Print this page
-              </button>
-              <a class="btn btn--secondary" href="/bond-cleaning-checklist/">Interactive checklist</a>
-            </div>
-          )}
-        </div>
+    <div class="container">
+      <div class="article-head">
+        <p class="section-label">Guide</p>
+        <h1>{post.title}</h1>
+        <p class="article-meta">
+          <span>By {author}</span>
+          <time datetime={post.published}>Published {published}</time>
+          <span>Last updated <time datetime={updatedIso}>{updated}</time></span>
+          <span>{post.readMins} min read</span>
+        </p>
+        {post.printChecklist && (
+          <div class="article-tools no-print">
+            <a
+              class="btn btn--primary"
+              href="/downloads/bond-cleaning-brisbane-co-end-of-lease-checklist.pdf"
+              download="Bond-Cleaning-Brisbane-Co-End-of-Lease-Checklist.pdf"
+            >
+              <Icon name="printer" /> Download PDF checklist
+            </a>
+            <button class="btn btn--secondary" type="button" data-print-checklist>
+              <Icon name="printer" /> Print this page
+            </button>
+            <a class="btn btn--secondary" href="/bond-cleaning-checklist/">Interactive checklist</a>
+          </div>
+        )}
       </div>
+    </div>
     </header>
+
+    {post.heroImage && (
+      <div class="container article-featured article-featured--hero">
+        <figure class="article-hero-figure">
+          <Image
+            src={post.heroImage}
+            alt={post.heroAlt || post.title}
+            width={1600}
+            height={900}
+            widths={[800, 1200, 1600]}
+            sizes="(min-width: 900px) 720px, 92vw"
+            loading="eager"
+            class="article-hero-figure__img"
+          />
+        </figure>
+      </div>
+    )}
 
     {featured && (
       <div class="container article-featured">

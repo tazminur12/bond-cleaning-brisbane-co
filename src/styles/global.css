@@ -3713,7 +3713,22 @@ tbody tr:hover td { background: var(--mint-50); }
   margin: 0 auto 1.75rem;
 }
 .article-featured { margin-top: 8px; }
+.article-featured--hero { max-width: 900px; }
+.article-hero-figure { margin: 0; }
+.article-hero-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: calc(var(--radius) - 2px);
+}
 .article-photo { margin-top: 1.25rem; margin-bottom: 1.75rem; }
+.article-cta {
+  margin: 1.5rem 0 1.75rem;
+}
+.article-cta .btn { display: inline-flex; }
 
 @media print {
   .site-header,
