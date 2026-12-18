@@ -79,8 +79,12 @@ const ga4 = business.ga4Id;
     <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     {gtm && (
-      <script is:inline set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`} />
+      <script
+        is:inline
+        set:html={`(function(w,d,s,l,i){var h=w.location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='[::1]'||/^staging\\./i.test(h)||/\\.staging\\./i.test(h)||h.endsWith('.local'))return;w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
+      />
     )}
+    {/* GA4 loads only via GTM when gtmId is set — no hard-coded gtag duplicate. */}
     {!gtm && ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
     {!gtm && ga4 && <script is:inline define:vars={{ ga4 }}>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',ga4);</script>}
   </head>

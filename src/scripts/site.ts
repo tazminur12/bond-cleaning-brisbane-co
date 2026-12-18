@@ -26,21 +26,34 @@ const isQuoteCta = (el: Element | null) => {
 };
 
 /* ---------- GA4 events via dataLayer (GTM Custom Event → GA4): phone_click, whatsapp_click, quote_click ---------- */
+/** Prevent double-fires from nested handlers / rapid repeat clicks on the same link. */
+const clickOnce = new WeakMap<HTMLAnchorElement, number>();
+const trackClickOnce = (link: HTMLAnchorElement, event: string, data: DL) => {
+  const now = Date.now();
+  const last = clickOnce.get(link) || 0;
+  if (now - last < 600) return;
+  clickOnce.set(link, now);
+  track(event, data);
+};
+
 document.addEventListener('click', (e) => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a');
   if (!link) return;
   const href = link.getAttribute('href') || '';
   const locationName = link.dataset.trackLocation || link.dataset.quoteLink || '';
-  if (href.startsWith('tel:')) {
-    track('phone_click', { link_url: href, location: locationName || 'tel_link' });
+  if (href.startsWith('tel:') || link.dataset.track === 'phone_click') {
+    trackClickOnce(link, 'phone_click', { link_url: href, location: locationName || 'tel_link' });
     return;
   }
-  if (/wa\.me\/61485904699|wa\.me\/\+?61485904699|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
-    track('whatsapp_click', { link_url: href, location: locationName || 'whatsapp_link' });
+  if (
+    link.dataset.track === 'whatsapp_click' ||
+    /wa\.me\/61485904699|wa\.me\/\+?61485904699|api\.whatsapp\.com|whatsapp\.com/i.test(href)
+  ) {
+    trackClickOnce(link, 'whatsapp_click', { link_url: href, location: locationName || 'whatsapp_link' });
     return;
   }
-  if (isQuoteCta(link)) {
-    track('quote_click', { link_url: href, location: locationName || 'quote_cta' });
+  if (isQuoteCta(link) || link.dataset.track === 'quote_click') {
+    trackClickOnce(link, 'quote_click', { link_url: href, location: locationName || 'quote_cta' });
   }
 });
 
@@ -472,7 +485,7 @@ $$<HTMLFormElement>('[data-quote-form]').forEach((form) => {
             })
           );
         } catch { /* ignore */ }
-        // form_lead also fires on /thank-you/?lead=1 so GTM/GA4 catch the conversion page.
+        // generate_lead fires on /thank-you/?lead=1 after a successful API response only.
         location.href = '/thank-you/?lead=1';
       })
       .catch((err: Error & { status?: number }) => {

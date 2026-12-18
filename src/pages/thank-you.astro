@@ -117,27 +117,66 @@ const waLabel = waIsSeparate() ? `WhatsApp ${waDisplay()}` : 'WhatsApp us';
 </BaseLayout>
 
 <script>
+  /**
+   * Conversions (GTM → GA4 G-YFDDKGM2HE):
+   * - generate_lead: successful quote/partner form only (needs bcbc_lead in sessionStorage)
+   * - booking_complete: confirmed booking thank-you (?booking=1) when that flow exists
+   * Never fire on button click or failed submits.
+   */
   const params = new URLSearchParams(location.search);
   const w = window as unknown as { dataLayer: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
-  if (params.get('lead') === '1' && params.get('error') !== '1') {
-    let lead: Record<string, string> = {};
+  const pushOnce = (event: string, data: Record<string, unknown>) => {
+    const key = `bcbc_tracked_${event}`;
     try {
-      lead = JSON.parse(sessionStorage.getItem('bcbc_lead') || '{}');
-      sessionStorage.removeItem('bcbc_lead');
-    } catch { /* ignore */ }
+      if (sessionStorage.getItem(key) === '1') return;
+      sessionStorage.setItem(key, '1');
+    } catch { /* still push */ }
     w.dataLayer.push({
-      event: 'form_lead',
+      event,
       page_path: location.pathname,
       page_location: location.href,
-      form_name: lead.form_name || 'website',
-      form_location: lead.form_location || '',
-      lead_page_url: lead.page_url || '',
-      landing_page: lead.landing_page || '',
-      traffic_source: lead.traffic_source || '',
+      page_title: document.title,
+      ...data,
     });
-    params.delete('lead');
-    const next = `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`;
+  };
+
+  if (params.get('lead') === '1' && params.get('error') !== '1') {
+    let lead: Record<string, string> | null = null;
+    try {
+      const raw = sessionStorage.getItem('bcbc_lead');
+      if (raw) lead = JSON.parse(raw);
+      sessionStorage.removeItem('bcbc_lead');
+    } catch { /* ignore */ }
+    if (lead) {
+      pushOnce('generate_lead', {
+        form_name: lead.form_name || 'website',
+        form_location: lead.form_location || '',
+        lead_page_url: lead.page_url || '',
+        landing_page: lead.landing_page || '',
+        traffic_source: lead.traffic_source || '',
+      });
+    }
+  }
+
+  if (params.get('booking') === '1' && params.get('error') !== '1') {
+    let booking: Record<string, string> = {};
+    try {
+      const raw = sessionStorage.getItem('bcbc_booking');
+      if (raw) booking = JSON.parse(raw);
+      sessionStorage.removeItem('bcbc_booking');
+    } catch { /* ignore */ }
+    pushOnce('booking_complete', {
+      booking_id: booking.booking_id || '',
+      form_location: booking.form_location || 'booking',
+    });
+  }
+
+  const cleaned = new URLSearchParams(location.search);
+  cleaned.delete('lead');
+  cleaned.delete('booking');
+  const next = `${location.pathname}${cleaned.toString() ? `?${cleaned}` : ''}${location.hash}`;
+  if (next !== `${location.pathname}${location.search}${location.hash}`) {
     history.replaceState({}, '', next);
   }
 </script>

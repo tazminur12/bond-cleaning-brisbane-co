@@ -1,58 +1,57 @@
 # GA4 + GTM lead events (Bond Cleaning Brisbane Co.)
 
-Site pushes these **dataLayer** events on every page (GTM container `GTM-KMJQNCV9`):
+Container: `GTM-KMJQNCV9` · GA4 property/stream: `G-YFDDKGM2HE`  
+Site pushes **dataLayer** events. GTM maps them to GA4. Do **not** also hard-code `gtag.js` while GTM is enabled.
 
-| Event | When |
+| Event | When (site) |
 | --- | --- |
-| `form_lead` | Successful form submit → `/thank-you/?lead=1` only |
-| `phone_click` | Any `tel:` link click |
-| `whatsapp_click` | Any `wa.me` / WhatsApp link click |
-| `quote_click` | “Get a quote” / `#quote` CTAs |
+| `generate_lead` | Successful quote/partner POST → `/thank-you/?lead=1` **and** `sessionStorage.bcbc_lead` present (replaces old `form_lead`) |
+| `booking_complete` | Confirmed booking → `/thank-you/?booking=1` (ready for QuoteFlow / booking confirmation; not used until that flow exists) |
+| `phone_click` | `tel:` / phone CTA click (once per click) |
+| `whatsapp_click` | WhatsApp CTA click (once per click) |
+| `quote_click` | “Get a quote” / `#quote` CTAs (once per click) |
 
-**GA4 Measurement ID:** `G-YFDDKGM2HE` (Bond Cleaning Brisbane Co. → My Website stream)
+## Dev traffic (site)
 
-## GTM import (fastest setup)
+GTM **does not load** on `localhost`, `127.0.0.1`, `[::1]`, `*.local`, or hostnames starting with / containing `staging`.  
+That stops localhost sessions polluting GA4.
 
-Import file: `docs/gtm-kmjqncv9-lead-events.json` (also copied to Desktop)
+## GTM container update (required)
 
-1. GTM → **Admin** → **Import Container** → Choose that JSON  
-2. Workspace: **Default Workspace** → **Overwrite** (empty container) → **Confirm**  
-3. **Submit** → **Publish**  
+Import/merge file: `docs/gtm-kmjqncv9-lead-events.json`
 
-The import adds: Google Tag (All Pages) + 4 Custom Event triggers + 4 GA4 Event tags.
+1. GTM → **Admin** → **Import Container** → choose that JSON  
+2. Workspace: **Default Workspace** → prefer **Merge** (or Overwrite only on a clean workspace) → **Confirm**  
+3. **Pause or delete** any old tag/trigger named `form_lead` so it cannot double-count with `generate_lead`  
+4. Confirm there is **one** Google Tag / GA4 config for `G-YFDDKGM2HE` (no duplicate All Pages GA4 tags)  
+5. **Submit** → **Publish**
 
-## Manual GTM (if not importing)
+Manual equivalent if not importing:
 
-For **each** of the 4 events:
+1. Custom Event trigger + GA4 Event tag for each of: `generate_lead`, `booking_complete`, `phone_click`, `whatsapp_click`, `quote_click`  
+2. Google Tag `G-YFDDKGM2HE` on All Pages (once)  
+3. Remove `form_lead` tags/triggers  
 
-1. **Trigger** → Custom Event → Event name = exact name above  
-2. **Tag** → Google Analytics: GA4 Event → Measurement ID = `G-YFDDKGM2HE`  
-   - Event Name = same as the dataLayer event  
-3. Also add a **Google Tag** (`G-YFDDKGM2HE`) on **All Pages**  
-4. **Preview** → fire phone / WhatsApp / quote / test lead → confirm tags fire  
-5. **Submit** + **Publish**
+## GA4 Admin (required — key events + internal traffic)
 
-Until these tags exist in GTM, GA4 will show **0 key events** even though the site pushes to `dataLayer`.
+1. **Admin → Events** → mark as **Key events**:  
+   `generate_lead`, `booking_complete`, `phone_click`, `whatsapp_click`  
+   (`quote_click` optional; not requested as a key event in the Dec 18 brief)
+2. **Admin → Data filters** → Internal Traffic filter **Active** (Exclude)
+3. **Define internal traffic** (keep Dhaka, add Pakistan):  
+   - Existing: `Dhaka team` → CIDR `103.217.111.0/24` (`traffic_type` = `internal`)  
+   - Add: `Pakistan team` → paste the office/home Pakistan IPs or CIDR ranges Sid/Abdul provide  
+   - Publish tag settings after editing  
+4. Proofs on file: `docs/proofs/gtm-internal-traffic-rule-dhaka.webp`, `gtm-internal-traffic-published-v2.webp`
 
-## GA4 Admin
+## Test plan (after site deploy + GTM publish)
 
-1. **Admin → Events** → mark `form_lead`, `phone_click`, `whatsapp_click`, `quote_click` as **Key events**  
-2. **Admin → Data collection and modification → Data filters** → **Internal Traffic** filter must be **Active** (Exclude)  
-3. **Define internal traffic** (Google tag / GTM-T3RGDJD9 settings, or stream → Configure tag settings):  
-   - Rule name: `Dhaka team`  
-   - `traffic_type` value: `internal`  
-   - Match: IP address is in range (CIDR) → `103.217.111.0/24` (covers current office IPs e.g. `.66` / `.69` / `.72`)  
-   - Publish the GTM container after adding/editing rules  
-4. Proofs: `docs/proofs/gtm-internal-traffic-rule-dhaka.webp`, `gtm-internal-traffic-published-v2.webp`, `ga4-internal-filter-active.webp`
+1. Open live site with **Tag Assistant** + GA4 **DebugView** / **Realtime**  
+2. Click phone, WhatsApp, quote once each → one event each  
+3. Submit a real test quote → land on thank-you → **one** `generate_lead`  
+4. Confirm no `form_lead` and no localhost hits  
+5. Screenshot Tag Assistant + DebugView / Realtime for the client  
 
-## DebugView
+## Lead email
 
-1. Use GTM Preview (or GA Debugger)  
-2. Open GA4 → **Admin → DebugView**  
-3. Fire all 4 events on the live site  
-4. Screenshot each event (or one screen with all four) for the client  
-
-## Lead email inbox
-
-Form submissions email **`sales@bondcleaningbrisbaneco.com.au`** (`SMTP_TO`, default in `api/lead.mjs`).  
-Each lead email now includes page URL, landing page, referrer, traffic source / UTM at the top.
+Form submissions still email `sales@bondcleaningbrisbaneco.com.au` (`api/lead.mjs`).
