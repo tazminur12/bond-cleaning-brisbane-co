@@ -260,8 +260,8 @@ export const photoOrder: PhotoKey[] = [
   'toilet', 'aptBathroom', 'aptShower', 'aptLaundry', 'laundry', 'fan', 'cupboard', 'mattress',
 ];
 
-/** Homepage gallery strip — 01, 02, 04, 07. */
-export const homePhotos: PhotoKey[] = ['oven', 'bathroom', 'kitchenSink', 'bedroomCarpet'];
+/** Homepage gallery strip — 01, 02, 04. */
+export const homePhotos: PhotoKey[] = ['oven', 'bathroom', 'kitchenSink'];
 
 export const slider = {
   before: ovenBefore,

@@ -6,8 +6,8 @@
 import reviews from '../data/reviews.json';
 import { business } from '../config/site';
 
-interface Props { h2?: string; limit?: number; showHead?: boolean }
-const { h2 = 'What our customers are saying', limit = 50, showHead = true } = Astro.props;
+interface Props { h2?: string; limit?: number; showHead?: boolean; marquee?: boolean }
+const { h2 = 'What our customers are saying', limit = 50, showHead = true, marquee = false } = Astro.props;
 
 type Review = {
   id: string;
@@ -21,9 +21,10 @@ type Review = {
 
 const list = (reviews as Review[]).slice(0, limit);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
+const copies = marquee ? [false, true] : [false];
 ---
 {list.length > 0 && (
-  <section class="section section--reviews" aria-labelledby="reviews-h2">
+  <section class:list={['section', 'section--reviews', marquee && 'section--reviews-marquee']} aria-labelledby="reviews-h2">
     <div class="container">
       {showHead && (
         <div class="section-head">
@@ -32,29 +33,62 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { month: 'lon
         </div>
       )}
       {!showHead && <h2 id="reviews-h2" class="visually-hidden">{h2}</h2>}
-      <div class="reviews-grid">
-        {list.map((r, i) => (
-          <figure class="review-card reveal" id={r.id} style={`--i:${i % 3}`}>
-            <span class="review-card__mark" aria-hidden="true">“</span>
-            <blockquote class="review-card__quote">{r.text}</blockquote>
-            <figcaption class="review-card__meta">
-              <span class="review-card__who">{r.name}{r.suburb ? `, ${r.suburb}` : ''}</span>
-              {r.date && <span class="review-card__date">{fmt(r.date)}</span>}
-              {r.url && (
-                <a class="review-card__link" href={r.url} rel="noopener" target="_blank">View on Google</a>
-              )}
-            </figcaption>
-            {r.tags && r.tags.length > 0 && (
-              <ul class="review-card__tags">
-                {r.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
-            )}
-          </figure>
-        ))}
-      </div>
-      {business.gbpReviewLink && !business.gbpReviewLink.includes('[') && (
-        <p class="reviews-foot"><a href={business.gbpReviewLink} rel="noopener" target="_blank">Read all our Google reviews</a></p>
-      )}
     </div>
+    {marquee ? (
+      <div class="reviews-marquee" data-reviews-marquee>
+        <div class="reviews-marquee__track">
+          {copies.map((dup) => (
+            <div class="reviews-marquee__set" aria-hidden={dup ? 'true' : undefined}>
+              {list.map((r) => (
+                <figure class="review-card" id={dup ? undefined : r.id}>
+                  <span class="review-card__mark" aria-hidden="true">“</span>
+                  <blockquote class="review-card__quote">{r.text}</blockquote>
+                  <figcaption class="review-card__meta">
+                    <span class="review-card__who">{r.name}{r.suburb ? `, ${r.suburb}` : ''}</span>
+                    {r.date && <span class="review-card__date">{fmt(r.date)}</span>}
+                    {r.url && (
+                      <a class="review-card__link" href={r.url} rel="noopener" target="_blank" tabindex={dup ? -1 : undefined}>View on Google</a>
+                    )}
+                  </figcaption>
+                  {r.tags && r.tags.length > 0 && (
+                    <ul class="review-card__tags">
+                      {r.tags.map((tag) => <li>{tag}</li>)}
+                    </ul>
+                  )}
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="container">
+        <div class="reviews-grid">
+          {list.map((r, i) => (
+            <figure class="review-card reveal" id={r.id} style={`--i:${i % 3}`}>
+              <span class="review-card__mark" aria-hidden="true">“</span>
+              <blockquote class="review-card__quote">{r.text}</blockquote>
+              <figcaption class="review-card__meta">
+                <span class="review-card__who">{r.name}{r.suburb ? `, ${r.suburb}` : ''}</span>
+                {r.date && <span class="review-card__date">{fmt(r.date)}</span>}
+                {r.url && (
+                  <a class="review-card__link" href={r.url} rel="noopener" target="_blank">View on Google</a>
+                )}
+              </figcaption>
+              {r.tags && r.tags.length > 0 && (
+                <ul class="review-card__tags">
+                  {r.tags.map((tag) => <li>{tag}</li>)}
+                </ul>
+              )}
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+    {business.gbpReviewLink && !business.gbpReviewLink.includes('[') && (
+      <div class="container">
+        <p class="reviews-foot"><a href={business.gbpReviewLink} rel="noopener" target="_blank">Read all our Google reviews</a></p>
+      </div>
+    )}
   </section>
 )}

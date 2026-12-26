@@ -164,7 +164,7 @@ const tenSpots = [
         </div>
         <p class="section-head__aside">Real results from our bond cleaning and end of lease cleaning jobs across Brisbane's Southside and Greater Brisbane. These are the spots property managers check first at the exit inspection.</p>
       </div>
-      <PhotoGrid keys={homePhotos} animate={false} eagerCount={4} />
+      <PhotoGrid keys={homePhotos} animate={false} eagerCount={3} />
       <div class="proof-foot">
         <a class="btn btn--secondary btn--lg" href="/our-work/">See all our before and after bond cleans <Icon name="arrowRight" /></a>
       </div>
@@ -364,48 +364,113 @@ const tenSpots = [
   </section>
 
   <!-- 15. Reviews -->
-  <Reviews h2="Bond cleaning Brisbane reviews from real customers" limit={7} />
+  <Reviews h2="Bond cleaning Brisbane reviews from real customers" limit={7} marquee />
 
   <!-- Block A: Why local renters choose us -->
   <section class="section section--why-us surface-ivory" aria-labelledby="why-us-h2">
-    <div class="container prose-home">
-      <p class="section-label">Our service area</p>
-      <h2 id="why-us-h2">Why local renters choose us over the big Brisbane cleaners</h2>
-      <p>Most Brisbane bond cleaning companies cover the whole city from one phone line and send whichever subcontractor is free. We don't. We work across Brisbane's Southside and Greater Brisbane, so our crews know the family homes and townhouses in Calamvale, Parkinson and Algester, as well as the buildings, lift bookings and estates elsewhere in the city. For end of lease cleaning Brisbane renters and vacate cleaning between tenants, that local knowledge matters.</p>
-      <p><strong>One quote, no surprises.</strong> You send photos, we quote from them. If something on the day wasn't in the photos, we ask before we touch it.</p>
-      <p><strong>One re-clean promise, written once.</strong> Covered by our <a href="/bond-back-guarantee/">bond back guarantee</a>: send us your exit report within 5 days and we come back to fix anything on the agent's list, free.</p>
-      <p><strong>Carpets included.</strong> Every full bond clean includes a free carpet steam clean, where most companies charge for it separately.</p>
-      <p><strong>Proof, not promises.</strong> You get a room-by-room photo report the same day, so you can show your agent exactly what was done.</p>
+    <div class="container">
+      <div class="why-us">
+        <div class="why-us__intro">
+          <p class="section-label">Our service area</p>
+          <h2 id="why-us-h2">Why local renters choose us over the big Brisbane cleaners</h2>
+          <p>Most Brisbane bond cleaning companies cover the whole city from one phone line and send whichever subcontractor is free. We don't. We work across Brisbane's Southside and Greater Brisbane, so our crews know the family homes and townhouses in Calamvale, Parkinson and Algester, as well as the buildings, lift bookings and estates elsewhere in the city. For end of lease cleaning Brisbane renters and vacate cleaning between tenants, that local knowledge matters.</p>
+        </div>
+        <ul class="why-us__grid">
+          <li class="why-us__card">
+            <span class="why-us__icon"><Icon name="dollar" /></span>
+            <h3>One quote, no surprises.</h3>
+            <p>You send photos, we quote from them. If something on the day wasn't in the photos, we ask before we touch it.</p>
+          </li>
+          <li class="why-us__card">
+            <span class="why-us__icon"><Icon name="shield" /></span>
+            <h3>One re-clean promise, written once.</h3>
+            <p>Covered by our <a href="/bond-back-guarantee/">bond back guarantee</a>: send us your exit report within 5 days and we come back to fix anything on the agent's list, free.</p>
+          </li>
+          <li class="why-us__card">
+            <span class="why-us__icon"><Icon name="droplet" /></span>
+            <h3>Carpets included.</h3>
+            <p>Every full bond clean includes a free carpet steam clean, where most companies charge for it separately.</p>
+          </li>
+          <li class="why-us__card">
+            <span class="why-us__icon"><Icon name="camera" /></span>
+            <h3>Proof, not promises.</h3>
+            <p>You get a room-by-room photo report the same day, so you can show your agent exactly what was done.</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- Block B: Cost factors -->
   <section class="section section--cost" aria-labelledby="cost-h2">
-    <div class="container prose-home">
-      <p class="section-label">Pricing</p>
-      <h2 id="cost-h2">What affects the cost of a bond clean in Brisbane</h2>
-      <p>Every bond clean in Brisbane is priced on five things:</p>
-      <ol class="home-ol">
-        <li><strong>Bedrooms and bathrooms.</strong> A 1-bedroom unit and a 4-bedroom house are very different jobs.</li>
-        <li><strong>Condition.</strong> A greasy oven or mouldy shower takes longer than one cleaned weekly.</li>
-        <li><strong>Carpets.</strong> Ours are included free with a full bond clean.</li>
-        <li><strong>Extras</strong> such as walls, blinds, balconies, garages and fly screens.</li>
-        <li><strong>Access,</strong> such as lift bookings and parking in Valley and Newstead apartment towers.</li>
-      </ol>
-      <p>Send us a few photos or answer four quick questions and we'll quote from them. That way the price you see is the price you pay, unless you approve something extra.</p>
-      <p><a class="btn btn--primary" href="#quote">Get my free quote</a></p>
+    <div class="container">
+      <div class="cost-board">
+        <div class="cost-board__intro">
+          <p class="section-label">Pricing</p>
+          <h2 id="cost-h2">What affects the cost of a bond clean in Brisbane</h2>
+          <p>Every bond clean in Brisbane is priced on five things:</p>
+          <p>Send us a few photos or answer four quick questions and we'll quote from them. That way the price you see is the price you pay, unless you approve something extra.</p>
+          <p class="cost-board__cta"><a class="btn btn--primary" href="#quote">Get my free quote</a></p>
+        </div>
+        <ol class="cost-board__list">
+          <li class="cost-card">
+            <span class="cost-card__icon"><Icon name="bed" /></span>
+            <div>
+              <h3>Bedrooms and bathrooms.</h3>
+              <p>A 1-bedroom unit and a 4-bedroom house are very different jobs.</p>
+            </div>
+          </li>
+          <li class="cost-card">
+            <span class="cost-card__icon"><Icon name="sparkle" /></span>
+            <div>
+              <h3>Condition.</h3>
+              <p>A greasy oven or mouldy shower takes longer than one cleaned weekly.</p>
+            </div>
+          </li>
+          <li class="cost-card">
+            <span class="cost-card__icon"><Icon name="droplet" /></span>
+            <div>
+              <h3>Carpets.</h3>
+              <p>Ours are included free with a full bond clean.</p>
+            </div>
+          </li>
+          <li class="cost-card">
+            <span class="cost-card__icon"><Icon name="list" /></span>
+            <div>
+              <h3>Extras</h3>
+              <p>such as walls, blinds, balconies, garages and fly screens.</p>
+            </div>
+          </li>
+          <li class="cost-card">
+            <span class="cost-card__icon"><Icon name="building" /></span>
+            <div>
+              <h3>Access,</h3>
+              <p>such as lift bookings and parking in Valley and Newstead apartment towers.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- Block C: 10 spots -->
   <section class="section section--ten-spots surface-sand" aria-labelledby="ten-h2">
-    <div class="container prose-home">
-      <p class="section-label">Exit inspection</p>
-      <h2 id="ten-h2">The 10 spots Brisbane agents check first</h2>
-      <ol class="home-ol home-ol--spots">
-        {tenSpots.map((item) => <li>{item}</li>)}
-      </ol>
-      <p>Our crews finish every job by walking through these ten before they leave. They're also the ten photos at the top of your report.</p>
+    <div class="container">
+      <div class="spots-board">
+        <div class="spots-board__intro">
+          <p class="section-label">Exit inspection</p>
+          <h2 id="ten-h2">The 10 spots Brisbane agents check first</h2>
+          <p>Our crews finish every job by walking through these ten before they leave. They're also the ten photos at the top of your report.</p>
+        </div>
+        <ol class="spots-board__list">
+          {tenSpots.map((item, i) => (
+            <li class="spot-card">
+              <span class="spot-card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p>{item}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -441,12 +506,18 @@ const tenSpots = [
 
   <!-- Block D: Moving out this week -->
   <section class="section section--urgent-cta" aria-labelledby="urgent-h2">
-    <div class="container prose-home">
-      <h2 id="urgent-h2">Moving out this week?</h2>
-      <p>If your lease ends in the next few days, send us photos on WhatsApp now. We'll reply with a quote and the first slot we have across Brisbane's Southside and Greater Brisbane. Already handed back the keys or moved interstate? You don't need to be there: we can work with your agent on key pickup and send the photo report straight to you.</p>
-      <div class="btn-row btn-row--stack">
-        <a class="btn btn--primary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-urgent"><Icon name="whatsapp" />WhatsApp us photos</a>
-        <a class="btn btn--secondary btn--lg" href="#quote">Get my free quote</a>
+    <div class="container">
+      <div class="urgent-board">
+        <div class="urgent-board__intro">
+          <h2 id="urgent-h2">Moving out this week?</h2>
+          <p>If your lease ends in the next few days, send us photos on WhatsApp now. We'll reply with a quote and the first slot we have across Brisbane's Southside and Greater Brisbane. Already handed back the keys or moved interstate? You don't need to be there: we can work with your agent on key pickup and send the photo report straight to you.</p>
+        </div>
+        <div class="urgent-board__panel">
+          <div class="btn-row btn-row--stack urgent-board__actions">
+            <a class="btn btn--primary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-urgent"><Icon name="whatsapp" />WhatsApp us photos</a>
+            <a class="btn btn--secondary btn--lg" href="#quote">Get my free quote</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
