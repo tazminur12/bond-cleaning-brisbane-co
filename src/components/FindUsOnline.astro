@@ -1,6 +1,6 @@
 ---
 /** Shared "Find us online" block for Contact and About. */
-import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
 import { platforms, freeGuides } from '../config/site';
 
 interface Props {
@@ -23,7 +23,7 @@ const {
       {platforms.map((p) => (
         <li>
           <a href={p.href} target="_blank" rel="noopener">
-            <span class="find-online-platforms__icon" aria-hidden="true"><Icon name={p.icon} /></span>
+            <span class="find-online-platforms__icon" aria-hidden="true"><SocialIcon name={p.icon} /></span>
             <span>{p.label}</span>
           </a>
         </li>

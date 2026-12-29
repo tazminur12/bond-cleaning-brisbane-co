@@ -140,26 +140,30 @@ const addonPrice = (a: (typeof addons)[number]) =>
   </section>
 
   <section class="section section--calc surface-aqua" aria-labelledby="calc-h2">
-    <div class="container container--narrow">
-      <div class="section-head">
-        <p class="section-label">DIY vs professional</p>
-        <h2 id="calc-h2">How much does a DIY bond clean really cost you?</h2>
-        <p>Professional cleaning isn't legally required in Queensland. Whether it's worth paying for depends on your time, the products you'd buy and the risk of a re-clean. Try your own numbers.</p>
+    <div class="container">
+      <div class="calc-board">
+        <div class="section-head">
+          <p class="section-label">DIY vs professional</p>
+          <h2 id="calc-h2">How much does a DIY bond clean really cost you?</h2>
+          <p>Professional cleaning isn't legally required in Queensland. Whether it's worth paying for depends on your time, the products you'd buy and the risk of a re-clean. Try your own numbers.</p>
+        </div>
+        <div class="calc-board__panel">
+          <form class="calc-card" data-calc onsubmit="return false">
+            <div class="calc">
+              <div class="field"><label for="c-hours">Hours you'd spend cleaning</label><input class="input" id="c-hours" type="number" inputmode="decimal" min="1" value="12" /></div>
+              <div class="field"><label for="c-rate">What an hour of your time is worth ($)</label><input class="input" id="c-rate" type="number" inputmode="decimal" min="0" value="35" /></div>
+              <div class="field"><label for="c-gear">Products and hire, e.g. carpet machine ($)</label><input class="input" id="c-gear" type="number" inputmode="decimal" min="0" value="120" /></div>
+            </div>
+            <div class="field calc-card__risk">
+              <label for="c-risk">Chance the agent asks for a re-clean</label>
+              <select class="select" id="c-risk"><option value="0.15">Low (15%)</option><option value="0.3" selected>Medium (30%)</option><option value="0.5">High (50%)</option></select>
+              <span class="hint">We assume an agent-arranged re-clean takes about $200 from your bond.</span>
+            </div>
+            <div class="calc-result" role="status" aria-live="polite"><span>Your DIY cost is about</span><br /><strong data-calc-out>$713</strong><br /><span class="small">Compare it with your free quote below. Ours includes a free re-clean if your agent flags anything we cleaned.</span></div>
+          </form>
+          <p class="calc-foot">Want the full answer? Read <a href="/blog/is-a-professional-bond-clean-worth-it/">is a professional bond clean worth it</a>.</p>
+        </div>
       </div>
-      <form class="calc-card" data-calc onsubmit="return false">
-        <div class="calc">
-          <div class="field"><label for="c-hours">Hours you'd spend cleaning</label><input class="input" id="c-hours" type="number" inputmode="decimal" min="1" value="12" /></div>
-          <div class="field"><label for="c-rate">What an hour of your time is worth ($)</label><input class="input" id="c-rate" type="number" inputmode="decimal" min="0" value="35" /></div>
-          <div class="field"><label for="c-gear">Products and hire, e.g. carpet machine ($)</label><input class="input" id="c-gear" type="number" inputmode="decimal" min="0" value="120" /></div>
-        </div>
-        <div class="field calc-card__risk">
-          <label for="c-risk">Chance the agent asks for a re-clean</label>
-          <select class="select" id="c-risk"><option value="0.15">Low (15%)</option><option value="0.3" selected>Medium (30%)</option><option value="0.5">High (50%)</option></select>
-          <span class="hint">We assume an agent-arranged re-clean takes about $200 from your bond.</span>
-        </div>
-        <div class="calc-result" role="status" aria-live="polite"><span>Your DIY cost is about</span><br /><strong data-calc-out>$713</strong><br /><span class="small">Compare it with your free quote below. Ours includes a free re-clean if your agent flags anything we cleaned.</span></div>
-      </form>
-      <p class="calc-foot">Want the full answer? Read <a href="/blog/is-a-professional-bond-clean-worth-it/">is a professional bond clean worth it</a>.</p>
     </div>
   </section>
 
@@ -170,13 +174,6 @@ const addonPrice = (a: (typeof addons)[number]) =>
     </div>
   </section>
 
-  <section class="section quote-section surface-aqua" aria-labelledby="bq-h2">
-    <div class="container">
-      <div class="section-head section-head--center"><p class="section-label">Your exact number</p><h2 id="bq-h2">Get your free quote in writing</h2></div>
-      <p class="hero-offer hero-offer--center" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
-      <QuoteForm id="qb" location="pricing-bottom" title="Get a Free Quote" />
-    </div>
-  </section>
   <CtaBand quoteHref="#quote" />
 </BaseLayout>
 

@@ -52,7 +52,7 @@ const howCards = [
   },
 ];
 ---
-<BaseLayout title="About Us | Bond Cleaning Brisbane Co." description="Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that only does exit cleans, across Brisbane's Southside and Greater Brisbane. How we work, insurance, police checks and our standards." crumbs={crumbs} schema={[aboutPage()]} bodyClass="page-core">
+<BaseLayout title="About Us | Bond Cleaning Brisbane Co." description="Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that only does exit cleans, across Brisbane's Southside and Greater Brisbane. How we work, insurance, police checks and our standards." crumbs={crumbs} schema={[aboutPage()]} bodyClass="page-core page-about">
   <PageHero eyebrow="Built for one day: your final inspection" h1="About Bond Cleaning Brisbane Co.">
     <p class="lead">{business.identity} We're a bond cleaning company in Brisbane that does one thing: the clean that decides whether you get your bond back.</p>
     <Fragment slot="aside"><img class="page-hero__logo" src="/images/brand/logo-stacked.svg" alt="Bond Cleaning Brisbane Co., a bond cleaning company in Brisbane" width="360" height="216" loading="lazy" decoding="async" /></Fragment>
@@ -60,10 +60,12 @@ const howCards = [
 
   <section class="section section--sand section--story" aria-labelledby="story-h2">
     <div class="container">
-      <div class="story-panel">
-        <p class="section-label">Our story</p>
-        <h2 id="story-h2">Built for one day: your final inspection</h2>
-        <div class="story-panel__copy">
+      <div class="story-layout">
+        <header class="story-layout__intro">
+          <p class="section-label">Our story</p>
+          <h2 id="story-h2">Built for one day: your final inspection</h2>
+        </header>
+        <div class="story-layout__copy">
           <p>Most cleaning companies do a bit of everything. We do one thing. Bond Cleaning Brisbane Co. was set up after seeing the same thing again and again: tenants who'd paid for a "bond clean" and still lost part of their bond to dusty fan blades, greasy rangehood filters and grime in the window tracks.</p>
           <p>So we built the company around the exit inspection itself. We work from the same checklist your property manager uses. We photograph every room when we finish, so you have proof. <span set:html={t('{pricing}')} /> And if the agent finds something we missed, we come back and fix it, free, <span set:html={t('{reclean}')} />.</p>
           <p>We work across Brisbane's Southside and Greater Brisbane, including Calamvale, Parkinson and Algester, and suburbs such as the CBD, New Farm, Chermside, North Lakes, Kallangur and Petrie. Staying close to the areas we clean means we know the buildings, the lift bookings, the family homes and townhouses, and the agencies that inspect the hardest.</p>
