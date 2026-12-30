@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/legal.css';
 import PageHero from '../components/PageHero.astro';
 import { flags } from '../config/site';
 import { t, b } from '../lib/tpl';
@@ -16,7 +17,7 @@ const sections = [
   { id: 'contact', title: '9. Contact' },
 ];
 ---
-<BaseLayout title="Terms and Guarantee Conditions | Bond Cleaning Brisbane Co." description="Plain-English terms for bond cleans by Bond Cleaning Brisbane Co.: quotes from photos, payment, cancellations, access, the re-clean guarantee and your Australian Consumer Law rights." crumbs={crumbs} bodyClass="page-core">
+<BaseLayout title="Terms and Guarantee Conditions | Bond Cleaning Brisbane Co." description="Plain-English terms for bond cleans by Bond Cleaning Brisbane Co.: quotes from photos, payment, cancellations, access, the re-clean guarantee and your Australian Consumer Law rights." crumbs={crumbs} bodyClass="page-core page-legal">
   <PageHero eyebrow="Plain English" h1="Terms and Guarantee Conditions">
     <p class="lead" set:html={t('The short version: {pricing} We clean to the agent\'s checklist, and if the agent flags anything we cleaned, we come back and fix it free.')} />
     <Fragment slot="aside">
@@ -87,3 +88,7 @@ const sections = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/legal.ts';
+</script>

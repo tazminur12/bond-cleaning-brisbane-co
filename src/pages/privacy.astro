@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/legal.css';
 import PageHero from '../components/PageHero.astro';
 import { business } from '../config/site';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Privacy', href: '/privacy/' }];
@@ -14,7 +15,7 @@ const sections = [
   { id: 'cookies-and-analytics', title: 'Cookies and analytics' },
 ];
 ---
-<BaseLayout title="Privacy Policy | Bond Cleaning Brisbane Co." description="How Bond Cleaning Brisbane Co. collects, uses and protects your details and photos under the Australian Privacy Principles." crumbs={crumbs} bodyClass="page-core">
+<BaseLayout title="Privacy Policy | Bond Cleaning Brisbane Co." description="How Bond Cleaning Brisbane Co. collects, uses and protects your details and photos under the Australian Privacy Principles." crumbs={crumbs} bodyClass="page-core page-legal">
   <PageHero eyebrow="Last updated October 2026" h1="Privacy Policy">
     <p class="lead">We collect only what we need to quote and do your bond clean, and we never sell it. This policy follows the Australian Privacy Principles.</p>
     <Fragment slot="aside">
@@ -64,13 +65,17 @@ const sections = [
           <h2 id="who-we-share-it-with">Who we share it with</h2>
           <p>Only with people needed to do your job: our cleaners, your property manager if you ask us to deal with them, and our licensed pest control partner if you book flea treatment. Our form and email providers store data on our behalf. We don't sell or rent personal information.</p>
           <h2 id="storage-and-security">Storage and security</h2>
-          <p>Form submissions are stored by our website host (Netlify) and in our business email. We keep job records for as long as tax and consumer law require, then delete them. Access is limited to our team.</p>
+          <p>Form submissions pass through our website host (Vercel) and are stored in our quoting system (QuoteFlow) and our business email. We keep job records for as long as tax and consumer law require, then delete them. Access is limited to our team.</p>
           <h2 id="your-rights">Your rights</h2>
           <p>You can ask to see, correct or delete the personal information we hold about you. Email <a href={`mailto:${business.email}`}>{business.email}</a>. If you're not happy with how we handle a privacy concern, you can contact the Office of the Australian Information Commissioner (oaic.gov.au).</p>
           <h2 id="cookies-and-analytics">Cookies and analytics</h2>
-          <p>The site doesn't use advertising cookies. If we add Google Analytics, it will measure visits and form use in aggregate, and this page will be updated first.</p>
+          <p>The site doesn't use advertising cookies. We use Google Analytics, loaded through Google Tag Manager, to measure visits, button clicks and form use in aggregate. Google Analytics sets its own cookies to do this.</p>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/legal.ts';
+</script>

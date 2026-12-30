@@ -1,6 +1,11 @@
 ---
 // Intent tier 2 (ready to book) with tier 3 "why us" blocks. Pillar page for "bond cleaning brisbane".
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/wipe.css';
+import '../styles/home.css';
+import { Image, getImage } from 'astro:assets';
+import heroRoom from '../assets/blog/blog-bond-cleaning-checklist-brisbane.jpg';
+import reportWindow from '../assets/blog/blog-exit-inspection-checklist-queensland.jpg';
 import Icon from '../components/Icon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import PromiseChips from '../components/PromiseChips.astro';
@@ -29,7 +34,7 @@ import { homeSouthsideSlugs } from '../config/area-finder';
 import { areaBySlug, servicesInGroup, serviceBySlug } from '../lib/data';
 import { serviceShort } from '../content/services/index';
 import { homeFaqs } from '../data/home-faqs';
-import { homePhotos, type PhotoKey } from '../data/photos';
+import { homePhotos, photos, type PhotoKey } from '../data/photos';
 import { t, telHref, waHref } from '../lib/tpl';
 import { faqPage } from '../lib/schema';
 
@@ -52,6 +57,14 @@ const featuredServices: { slug: string; photo: PhotoKey }[] = [
   { slug: 'carpet-steam-cleaning-brisbane', photo: 'bedroomCarpet' },
 ];
 const featuredSlugs = new Set(featuredServices.map((f) => f.slug));
+/** Decorative thumbnails behind the sample photo report (CSS backgrounds, no extra <img>). */
+const reportThumbs = (
+  await Promise.all(
+    [photos.oven.src, photos.bathroom.src, photos.carpetStain.src, reportWindow].map((src) => getImage({ src, width: 640, format: 'webp' }))
+  )
+)
+  .map((img, i) => `--thumb-${i + 1}:url("${img.src}")`)
+  .join(';');
 const tenSpots = [
   'Inside the oven, including the glass between the door panels',
   'Rangehood filters',
@@ -68,6 +81,9 @@ const tenSpots = [
 <BaseLayout title={title} description={description} ogTitle={ogTitle} schema={[faqPage(faqs)]} bodyClass="page-home">
   <!-- 1. Hero -->
   <section class="hero hero--flagship" aria-labelledby="h1">
+    <div class="hero-photo" aria-hidden="true">
+      <Image src={heroRoom} alt="" widths={[640, 960, 1280, 1600]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
     <div class="container container--wide">
       <div class="hero__board">
         <div class="hero__copy">
@@ -79,7 +95,7 @@ const tenSpots = [
             <p>Moving out is stressful enough. We handle the clean, the carpets and the photo proof, so you can hand back the keys knowing the place is ready for inspection. Bond Cleaning Brisbane Co. does nothing but bond cleaning across Brisbane's Southside and Greater Brisbane, including Calamvale, Parkinson, Algester, Sunnybank Hills and nearby.</p>
           </div>
           <div class="hero__actions btn-row btn-row--stack">
-            <a class="btn btn--primary btn--lg" href="#quote" data-quote-link data-track="quote_click" data-track-location="home-hero">Get my free quote</a>
+            <a class="btn btn--mint btn--lg" href="#quote" data-quote-link data-track="quote_click" data-track-location="home-hero">Get my free quote</a>
             <a class="btn btn--secondary btn--lg" href={waHref()} data-track="whatsapp_click" data-track-location="home-hero"><Icon name="whatsapp" />WhatsApp us photos</a>
             <a class="hero__call" href={telHref()} data-track="phone_click" data-track-location="home-hero">Call {business.phone}</a>
           </div>
@@ -164,7 +180,7 @@ const tenSpots = [
         </div>
         <p class="section-head__aside">Real results from our bond cleaning and end of lease cleaning jobs across Brisbane's Southside and Greater Brisbane. These are the spots property managers check first at the exit inspection.</p>
       </div>
-      <PhotoGrid keys={homePhotos} animate={false} eagerCount={3} />
+      <PhotoGrid keys={homePhotos} animate={false} />
       <div class="proof-foot">
         <a class="btn btn--secondary btn--lg" href="/our-work/">See all our before and after bond cleans <Icon name="arrowRight" /></a>
       </div>
@@ -188,7 +204,7 @@ const tenSpots = [
           <p class="lead">Picture the inspection. The agent arrives with the entry condition report on a tablet and walks the same route every time. Here's what they do, and what we've already done.</p>
         </div>
       </div>
-      <ol class="walk">
+      <ol class="walk" data-walk>
         <li class="reveal" style="--i:0"><h3>They open the oven</h3><p>Door glass, racks and the back wall. We degrease all three and separate the glass where the model allows.</p></li>
         <li class="reveal" style="--i:1"><h3>They look up at the rangehood</h3><p>A greasy filter is an instant note. We soak and degrease every filter and wipe the canopy.</p></li>
         <li class="reveal" style="--i:2"><h3>They run a finger along the skirting</h3><p>Dust on skirting is the classic claim. We wipe every board in every room by hand.</p></li>
@@ -215,7 +231,7 @@ const tenSpots = [
             <li>Your evidence if the agent ever disputes the clean</li>
           </ul>
         </div>
-        <div class="report-visual">
+        <div class="report-visual" data-inview style={reportThumbs}>
           <PhotoReport />
         </div>
       </div>
@@ -239,7 +255,7 @@ const tenSpots = [
           return (
             <article class:list={['svc-feature__card', i === 0 && 'svc-feature__card--lead']}>
               <div class="svc-feature__media">
-                <PhotoFigure k={f.photo} eager={i === 0} caption={false} zoom={false} sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw" />
+                <PhotoFigure k={f.photo} caption={false} zoom={false} sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw" />
               </div>
               <div class="svc-feature__copy">
                 <h3 class="svc-feature__title"><a href={s.url}>{s.name}</a></h3>
@@ -307,7 +323,7 @@ const tenSpots = [
   </section>
 
   <!-- 11. Guarantee -->
-  <div class="home-guarantee">
+  <div class="home-guarantee" data-inview>
     <Guarantee />
   </div>
 
@@ -526,4 +542,7 @@ const tenSpots = [
   <div class="home-cta">
     <CtaBand quoteHref="#quote" />
   </div>
+  <script>
+    import '../scripts/home.ts';
+  </script>
 </BaseLayout>
