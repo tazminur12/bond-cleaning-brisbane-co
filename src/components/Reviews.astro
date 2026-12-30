@@ -21,7 +21,7 @@ type Review = {
 
 const list = (reviews as Review[]).slice(0, limit);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
-const copies = marquee ? [false, true] : [false];
+const copies = [false];
 ---
 {list.length > 0 && (
   <section class:list={['section', 'section--reviews', marquee && 'section--reviews-marquee']} aria-labelledby="reviews-h2">

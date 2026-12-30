@@ -82,6 +82,8 @@ export const business = {
   cutOff: '',
   pestPartner: 'a licensed pest partner',
   gbpReviewLink: 'https://share.google/xAqrQzKz8pqCT05ZO',
+  /** Google Maps embed for the same profile. Used on the homepage and Southside suburb pages. */
+  mapsEmbedSrc: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s18155686085593480448',
   platforms,
   freeGuides,
   /** LocalBusiness sameAs: every public platform + free-guide URL. */
@@ -223,6 +225,7 @@ export const schemaAreaServed = [
   'Acacia Ridge',
   'Durack',
   'Forest Lake',
+  'Logan',
 ];
 
 export const serviceGroups = [

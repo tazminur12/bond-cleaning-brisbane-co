@@ -71,12 +71,12 @@ export const faqs: Record<string, Faq> = {
   B9: {
     id: 'B9',
     q: 'How much is a bond clean in Brisbane?',
-    a: 'Every quote is based on your property size, condition and the services you need. Send us your details for a free, fixed quote. See <a href="/pricing/">Get a Quote</a>.',
+    a: 'Every quote is based on your property size, condition and the services you need. We show starting prices, then confirm your exact price in writing from photos. See <a href="/pricing/">Get a Quote</a>.',
   },
   B10: {
     id: 'B10',
     q: 'Why do some bond cleaning quotes go up on the day?',
-    a: 'Usually because of hourly rates or "from" prices. {pricing}',
+    a: 'Usually because of hourly rates. We show starting prices, then confirm your exact price in writing from photos. {pricing}',
   },
   B11: {
     id: 'B11',
@@ -213,7 +213,7 @@ export const faqs: Record<string, Faq> = {
   F1: {
     id: 'F1',
     q: 'Will you add extra charges on the day?',
-    a: "No. Your price is fixed from your photos. If we find something that wasn't visible, we show you and agree it in writing before doing it. You can say no.",
+    a: "No. Your price is confirmed in writing from your photos before we book. If we find something that wasn't visible, we show you and agree it in writing before doing it. You can say no.",
   },
   F2: {
     id: 'F2',

@@ -14,7 +14,7 @@ const pk = [
     <article class:list={['package', 'reveal', p.feature && 'package--feature']} style={`--i:${i}`}>
       <h3>{p.h}</h3>
       <p class="package__who">{p.who}</p>
-      <p class="package__price"><strong>{shown(p.key) ? price(p.key) : 'Free quote'}</strong> <span>{shown(p.key) ? '2 bed, fixed' : 'tailored to your property'}</span></p>
+      <p class="package__price"><strong>{shown(p.key) ? `from ${price(p.key)}` : 'Free quote'}</strong> <span>{shown(p.key) ? '(2 bed)' : 'tailored to your property'}</span></p>
       <ul class="ticks package__ticks">{p.items.map((item) => <li set:html={item} />)}</ul>
       <a class:list={['btn btn--block', p.feature ? 'btn--mint' : 'btn--secondary']} href="/pricing/#quote" data-quote-link>Get a Free Quote</a>
     </article>

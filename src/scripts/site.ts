@@ -579,6 +579,17 @@ $$<HTMLFormElement>('[data-partner-form]').forEach((form) => {
   });
 });
 
+/* ---------- Review marquee: clone after load so crawlers see each review once ---------- */
+$$('[data-reviews-marquee] .reviews-marquee__track').forEach((track) => {
+  const set = $<HTMLElement>('.reviews-marquee__set', track);
+  if (!set || track.querySelector('.reviews-marquee__set[aria-hidden="true"]')) return;
+  const clone = set.cloneNode(true) as HTMLElement;
+  clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+  track.appendChild(clone);
+});
+
 /* ---------- Before/after slider ---------- */
 $$('[data-ba]').forEach((el) => {
   const range = $<HTMLInputElement>('input[type="range"]', el)!;

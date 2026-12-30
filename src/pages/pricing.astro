@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import heroKitchen from '../assets/blog/blog-moving-out-christmas-brisbane.jpg';
 import PageHero from '../components/PageHero.astro';
 import PriceCards from '../components/PriceCards.astro';
+import PriceGuideTable from '../components/PriceGuideTable.astro';
 import Packages from '../components/Packages.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import FaqList from '../components/FaqList.astro';
@@ -51,6 +52,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
         <p>Every quote includes the oven, rangehood, bathrooms, inside cupboards, tracks, fans, skirting, walls spot cleaned, floors, the photo report, complimentary carpet steam cleaning and our <a href="/bond-back-guarantee/">bond back guarantee</a> (a free re-clean if your agent flags anything).</p>
       </div>
       <PriceCards />
+      <PriceGuideTable />
       <p class="price-note">Very heavy build-up, extra bathrooms or a furnished property are reflected in your quote from photos, before you book.</p>
     </div>
   </section>
@@ -89,6 +91,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
             <li>Walls spot cleaned</li>
             <li>All floors vacuumed and mopped</li>
             <li>Room-by-room photo report and tax invoice</li>
+            <li>Carpet steam clean — Free with every full bond clean</li>
             <li set:html={t('{bondBack}')} />
           </ul>
         </div>
@@ -97,7 +100,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Add-on</th><th>How it's priced</th></tr></thead>
-              <tbody>{addons.map((a) => <tr><td>{a.name}</td><td set:html={addonPrice(a)} /></tr>)}</tbody>
+              <tbody>{addons.filter((a) => a.key !== 'carpetRoom').map((a) => <tr><td>{a.name}</td><td set:html={addonPrice(a)} /></tr>)}</tbody>
             </table>
           </div>
         </div>
@@ -132,7 +135,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
           <h2 id="fair-h2">Fair price, no surprises</h2>
           <p>Search "cheap bond cleaning Brisbane" and you'll find adverts from $45 or $99. Those prices are real, but they're usually for one room, by the hour, or for a clean that leaves out the oven, the walls and the guarantee. The full price shows up on the day, when you have no time to say no.</p>
           <p>A fair bond clean price is one number that covers the whole property, the oven, the tracks and the re-clean, written down before anyone arrives. That's the only way we price.</p>
-          <h3>Why fixed beats hourly</h3>
+          <h3>Why a written quote beats hourly</h3>
           <ul>
             <li><strong>Hourly rewards slow work.</strong> A clear quote from your photos rewards finishing the checklist properly.</li>
             <li><strong>Hourly moves on the day.</strong> Nothing is added without your OK.</li>
