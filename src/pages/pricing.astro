@@ -1,6 +1,10 @@
 ---
 // Intent tier 2 (ready to book) and tier 4 (researching cost). Primary: bond cleaning brisbane prices.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/wipe.css';
+import '../styles/pricing.css';
+import { Image } from 'astro:assets';
+import heroKitchen from '../assets/blog/blog-moving-out-christmas-brisbane.jpg';
 import PageHero from '../components/PageHero.astro';
 import PriceCards from '../components/PriceCards.astro';
 import Packages from '../components/Packages.astro';
@@ -21,6 +25,9 @@ const addonPrice = (a: (typeof addons)[number]) =>
   a.freeWhen && flagOn(a.freeWhen) ? 'Free with every full bond clean' : 'Included in your free quote';
 ---
 <BaseLayout title="Bond Cleaning Quote Brisbane | Bond Cleaning Brisbane Co." description="Get a free bond cleaning quote in Brisbane. A clear quote from your photos, and nothing added without your OK. Free carpet steam clean with every full bond clean." crumbs={crumbs} schema={[faqPage(faqs)]} bodyClass="page-pricing">
+  <div class="hero-photo" aria-hidden="true">
+    <Image src={heroKitchen} alt="" widths={[640, 960, 1280, 1600]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" decoding="async" />
+  </div>
   <PageHero eyebrow="Free quote · Brisbane's Southside" h1="Get your free bond cleaning quote">
     <div class="lead">
       <p><strong>Quick answer:</strong> Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that cleans rentals for tenants moving out across Brisbane's Southside and Greater Brisbane. Every full bond clean includes a free carpet steam clean and a room-by-room photo report.</p>
@@ -30,7 +37,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
     <p class="hero-offer" set:html={t('<span aria-hidden="true">✓</span> Free carpet steam clean with every full bond clean')} />
     <PromiseChips />
     <div class="btn-row btn-row--stack">
-      <a class="btn btn--primary btn--lg" href="#quote">Get a Free Quote</a>
+      <a class="btn btn--mint btn--lg" href="#quote">Get a Free Quote</a>
       <a class="btn btn--secondary btn--lg" href={`tel:${business.phoneE164}`} data-track="phone_click" data-track-location="pricing-hero">Call {business.phone}</a>
     </div>
     <Fragment slot="aside"><QuoteForm id="qt" anchor location="pricing-top" title="Get a Free Quote" /></Fragment>
@@ -68,7 +75,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
       <div class="inc-panels">
         <div class="inc-panel">
           <h3>What's included</h3>
-          <ul class="ticks inc-panel__ticks">
+          <ul class="ticks inc-panel__ticks" data-inview>
             <li>Oven, rangehood and cooktop</li>
             <li>Inside every cupboard, drawer and wardrobe</li>
             <li>Bathrooms, toilets, grout and surface mould</li>
@@ -107,7 +114,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
           <p>Long enough to finish the checklist. We don't leave at a set number of hours: the crew stays until every item is done and photographed. As a guide, with our usual crew sizes:</p>
           <PhotoFigure k="oven" alt="Included in our bond cleaning Brisbane prices: oven door glass before and after, baked-on grease removed" sizes="(min-width: 960px) 520px, 92vw" />
         </div>
-        <div class="table-wrap timing-table">
+        <div class="table-wrap timing-table" data-inview>
           <table>
             <thead><tr><th>Property</th><th>Typical time</th><th>Crew</th></tr></thead>
             <tbody>{priceRows.map((r) => <tr><td>{r.label}, {r.detail.toLowerCase()}</td><td>{r.time}</td><td>{r.crew}</td></tr>)}</tbody>
@@ -178,6 +185,7 @@ const addonPrice = (a: (typeof addons)[number]) =>
 </BaseLayout>
 
 <script>
+  import '../scripts/pricing.ts';
   const calc = document.querySelector<HTMLFormElement>('[data-calc]');
   if (calc) {
     const n = (id: string) => parseFloat((document.getElementById(id) as HTMLInputElement).value) || 0;

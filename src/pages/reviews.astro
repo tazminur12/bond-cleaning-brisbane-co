@@ -1,6 +1,8 @@
 ---
 // Intent tier 3 (evaluating). Primary: bond cleaning brisbane reviews.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/wipe.css';
+import '../styles/reviews.css';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Reviews from '../components/Reviews.astro';
@@ -11,7 +13,7 @@ import { business } from '../config/site';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews/' }];
 const hasReviews = (reviews as unknown[]).length > 0;
 ---
-<BaseLayout title="Reviews | Bond Cleaning Brisbane Co." description="What our customers are saying about Bond Cleaning Brisbane Co.: real reviews from Brisbane bond cleans, copied word for word." crumbs={crumbs} bodyClass="page-core">
+<BaseLayout title="Reviews | Bond Cleaning Brisbane Co." description="What our customers are saying about Bond Cleaning Brisbane Co.: real reviews from Brisbane bond cleans, copied word for word." crumbs={crumbs} bodyClass="page-core page-reviews">
   <PageHero eyebrow="What our customers are saying" h1="Customer Reviews">
     {hasReviews ? (
       <p class="lead">Seven reviews from our first customers, shown as HTML text so search engines can read them. No star widgets and no review schema — just their words.</p>
@@ -59,3 +61,7 @@ const hasReviews = (reviews as unknown[]).length > 0;
 
   <CtaBand />
 </BaseLayout>
+
+<script>
+  import '../scripts/reviews.ts';
+</script>

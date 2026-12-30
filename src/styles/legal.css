@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Terms and Privacy pages. Loaded only by those two pages, on top of global.css.
+   Made for reading: one comfortable column, contents always within reach.
+   Copy, headings, anchors and links live in the markup and are not touched here.
+   ========================================================================== */
+body.page-legal {
+  --night: #0A1C2C;
+  --hair: rgba(11, 31, 49, 0.13);
+  --r-lg: 24px;
+  --section: clamp(2.75rem, 2.1rem + 2.5vw, 4.75rem);
+}
+@media (min-width: 1100px) { body.page-legal { --side: clamp(28px, 3.4vw, 56px); } }
+body.page-legal .eyebrow::before,
+body.page-legal .section-label::before { background: var(--mint-500); width: 20px; }
+
+/* ----- Hero ----- */
+body.page-legal #main { background: var(--night); }
+body.page-legal .breadcrumbs,
+body.page-legal .breadcrumbs a { color: #B4C6D5; }
+body.page-legal .breadcrumbs a:hover { color: #fff; }
+body.page-legal .page-hero { background: none; color: #DCE6EF; padding-block: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem) clamp(2rem, 1.6rem + 1.2vw, 2.75rem); }
+body.page-legal .page-hero::before { content: none; }
+body.page-legal .page-hero__copy .eyebrow { color: #C6D6E3; }
+body.page-legal .page-hero__copy h1 {
+  max-width: 28ch;
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+body.page-legal .page-hero .lead { max-width: 40rem; color: #C9D7E2; font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem); line-height: 1.6; }
+body.page-legal .page-hero__aside { width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+body.page-legal .legal-hero-aside { width: 100%; max-width: none; margin: 0; padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); background: #fff; border: 0; border-radius: var(--r-lg); box-shadow: 0 30px 70px rgba(4, 14, 24, 0.42); text-align: left; justify-items: start; align-items: flex-start; }
+body.page-legal .legal-hero-aside__seal { width: 92px; margin: 0; }
+body.page-legal .legal-hero-aside .section-label { margin: 0.5rem 0 0; color: var(--teal-600); }
+body.page-legal .legal-hero-aside__links { width: 100%; gap: 0; }
+body.page-legal .legal-hero-aside__links li { border-top: 1px solid var(--hair); }
+body.page-legal .legal-hero-aside__links li:first-child { border-top: 0; }
+body.page-legal .legal-hero-aside__links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 52px; padding: 0.6rem 0; background: none; border: 0; border-radius: 0; color: var(--navy-800); font-size: 1rem; font-weight: 600; text-align: left; text-decoration: none; }
+body.page-legal .legal-hero-aside__links a::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--teal-600); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: transform .2s var(--ease); }
+body.page-legal .legal-hero-aside__links a:hover { background: none; color: var(--teal-600); }
+body.page-legal .legal-hero-aside__links a:hover::after { transform: translateX(4px) rotate(45deg); }
+@media (min-width: 900px) { body.page-legal .page-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; } }
+
+/* ----- Contents beside the document ----- */
+body.page-legal .section--legal { padding-block: var(--section); background: #fff; overflow: clip; }
+body.page-legal .section--legal::before { content: none; }
+body.page-legal .legal-toc { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+body.page-legal .legal-toc__label { margin: 0 0 0.85rem; color: var(--navy-800); font-family: var(--font-head); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; text-transform: none; }
+body.page-legal .legal-toc__list { gap: 2px; margin-inline: -14px; }
+body.page-legal .legal-toc__list a { display: flex; align-items: center; min-height: 44px; padding: 0.55rem 14px; border-radius: 12px; color: #4A5A69; font-size: 0.9688rem; font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color .2s var(--ease), color .2s var(--ease); }
+body.page-legal .legal-toc__list a:hover { background: var(--aqua-50); color: var(--navy-800); }
+@media (max-width: 1023px) {
+  body.page-legal .legal-toc { padding: 1.5rem; background: var(--aqua-50); border-radius: var(--r-lg); }
+  body.page-legal .legal-toc__list a:hover { background: #fff; }
+}
+@media (min-width: 1024px) {
+  body.page-legal .legal-layout { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: clamp(3rem, 6vw, 7rem); align-items: start; }
+  body.page-legal .legal-toc { position: sticky; top: calc(var(--header-h, 72px) + 2rem); max-height: calc(100vh - var(--header-h, 72px) - 4rem); overflow-y: auto; padding-inline: 14px; margin-inline: -14px; scrollbar-width: thin; }
+  body.page-legal .legal-toc__list a[aria-current] { background: var(--navy-800); color: #fff; }
+}
+
+/* ----- The document ----- */
+body.page-legal .legal-doc { max-width: none; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+body.page-legal .legal-doc.prose > * { max-width: 70ch; }
+body.page-legal .legal-doc.prose h2 { max-width: none; margin: clamp(2.5rem, 2rem + 1.8vw, 3.75rem) 0 1.1rem; padding-top: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); border-top: 1px solid var(--hair); font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; scroll-margin-top: calc(var(--header-h, 72px) + 8px); }
+body.page-legal .legal-doc.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: calc(var(--header-h, 72px) + 2rem); }
+body.page-legal .legal-doc.prose :is(p, li) { color: #35454F; font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem); line-height: 1.7; }
+body.page-legal .legal-doc.prose ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+body.page-legal .legal-doc.prose li { position: relative; margin: 0; padding: 0.55rem 0 0.55rem 1.6rem; }
+body.page-legal .legal-doc.prose li::before { content: ''; position: absolute; left: 0; top: calc(0.55rem + 0.85em - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--mint-500); }
+body.page-legal .legal-doc.prose li::marker { content: none; }
+body.page-legal .legal-doc.prose strong { color: var(--navy-900); }

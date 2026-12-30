@@ -23,19 +23,22 @@ export const platforms = [
   { label: 'Houzz', href: 'https://www.houzz.com.au/user/bondcleaning-brisbaneco', icon: 'houzz' },
 ] as const;
 
-/** External free guides (footer column + sameAs). */
+/** Free guides. `page` is our own page, used for every visible link; `href` is the external copy, used only in sameAs. */
 export const freeGuides = [
   {
     label: 'Northside Bond Cleaning Guide',
     href: 'https://pushy-van-a7c.notion.site/42d2cae14edc80f2b5eadbdf12cd5897',
+    page: '/areas/',
   },
   {
     label: 'Bond Back Guarantee Brisbane | Free Re-Clean If Flagged',
     href: 'https://pushy-van-a7c.notion.site/42e2cae14edc80f9b79cc74b370cec16',
+    page: '/bond-back-guarantee/',
   },
   {
     label: 'QLD Bond Cleaning Checklist',
     href: 'https://sites.google.com/view/bondcleaningbrisbane-co/home',
+    page: '/bond-cleaning-checklist/',
   },
 ] as const;
 

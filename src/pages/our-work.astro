@@ -1,6 +1,8 @@
 ---
 // Intent tier 3 (evaluating). Primary: bond cleaning before and after.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/wipe.css';
+import '../styles/work.css';
 import PageHero from '../components/PageHero.astro';
 import PhotoFigure from '../components/PhotoFigure.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
@@ -17,7 +19,7 @@ const recent = latestJobs(3);
 <BaseLayout title="Before & After Bond Cleans Brisbane | Bond Cleaning Brisbane Co." description="Before and after photos from our bond and end of lease cleans across Brisbane's Southside and Greater Brisbane: ovens, showers, carpets, cupboards, laundries and ceiling fans." crumbs={crumbs} bodyClass="page-core page-work">
   <PageHero eyebrow="Real jobs · Real photos" h1="Our Work: Brisbane Bond Cleans, Before and After">
     <p class="lead">Bond cleaning before and after photos from our own jobs across Brisbane's Southside and Greater Brisbane. No stock images, no staged rooms: these are the spots property managers check first, photographed the way they look in your report.</p>
-    <Fragment slot="aside"><BeforeAfter beforeAlt="Bond cleaning before and after: the oven door glass before, covered in baked-on grease" afterAlt="Bond cleaning before and after: the same oven door glass after, clean and clear" caption="Drag the handle: oven door glass, before and after our bond clean." /></Fragment>
+    <Fragment slot="aside"><BeforeAfter eager beforeAlt="Bond cleaning before and after: the oven door glass before, covered in baked-on grease" afterAlt="Bond cleaning before and after: the same oven door glass after, clean and clear" caption="Drag the handle: oven door glass, before and after our bond clean." /></Fragment>
   </PageHero>
 
   <section class="section section--job-logs surface-ivory" aria-labelledby="logs-h2">
@@ -84,6 +86,7 @@ const recent = latestJobs(3);
   <CtaBand />
 </BaseLayout>
 <script>
+  import '../scripts/work.ts';
   const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery] [data-room-item]'));
   btns.forEach((b) => b.addEventListener('click', () => {

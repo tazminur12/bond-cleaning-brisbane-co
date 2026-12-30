@@ -1,6 +1,9 @@
 ---
 // Intent tier 3 (evaluating). Primary: bond cleaning company brisbane.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/about.css';
+import { Image } from 'astro:assets';
+import heroRoom from '../assets/blog/blog-exit-inspection-checklist-queensland.jpg';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import NeverDo from '../components/NeverDo.astro';
@@ -53,6 +56,9 @@ const howCards = [
 ];
 ---
 <BaseLayout title="About Us | Bond Cleaning Brisbane Co." description="Bond Cleaning Brisbane Co. is a bond cleaning company in Brisbane that only does exit cleans, across Brisbane's Southside and Greater Brisbane. How we work, insurance, police checks and our standards." crumbs={crumbs} schema={[aboutPage()]} bodyClass="page-core page-about">
+  <div class="hero-photo" aria-hidden="true">
+    <Image src={heroRoom} alt="" widths={[640, 960, 1280, 1600]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" decoding="async" />
+  </div>
   <PageHero eyebrow="Built for one day: your final inspection" h1="About Bond Cleaning Brisbane Co.">
     <p class="lead">{business.identity} We're a bond cleaning company in Brisbane that does one thing: the clean that decides whether you get your bond back.</p>
     <Fragment slot="aside"><img class="page-hero__logo" src="/images/brand/logo-stacked.svg" alt="Bond Cleaning Brisbane Co., a bond cleaning company in Brisbane" width="360" height="216" loading="lazy" decoding="async" /></Fragment>

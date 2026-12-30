@@ -1,0 +1,28 @@
+/* Free re-clean guarantee page only: the claim steps and the exclusions carry the promise. */
+
+/* How to claim: four numbered lines */
+body.page-service #claim .svc-block__body ol { margin: 0; padding: 0; list-style: none; counter-reset: claim; }
+body.page-service #claim .svc-block__body li { position: relative; margin: 0; padding: 1.35rem 0 1.35rem 4.25rem; border-top: 1px solid var(--hair); counter-increment: claim; font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem); line-height: 1.45; }
+body.page-service #claim .svc-block__body li:last-child { border-bottom: 1px solid var(--hair); }
+body.page-service #claim .svc-block__body li::before { content: counter(claim); position: absolute; left: 0; top: 1rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy-800); color: #fff; font-family: var(--font-head); font-size: 1.125rem; font-weight: 700; }
+body.page-service #claim .svc-block__body li:last-child::before { background: var(--mint-500); color: var(--navy-900); }
+
+/* Exclusions: said plainly on navy, marked with a cross because these are not included */
+body.page-service #not-covered { background: var(--night); }
+body.page-service #not-covered .section-label { color: #C6D6E3; }
+body.page-service #not-covered h2 { color: #fff; }
+body.page-service #not-covered .svc-block__body { max-width: none; color: #C9D7E2; }
+body.page-service #not-covered .svc-block__body ul { margin: 0 0 1.75rem; padding: 0; list-style: none; }
+body.page-service #not-covered .svc-block__body li { margin: 0; padding: 1rem 0 1rem 3rem; border-top: 1px solid var(--hair-light); color: #F1F6FA; }
+body.page-service #not-covered .svc-block__body li::before {
+  left: 0;
+  top: 0.95rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(61, 220, 151, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233DDC97' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m7 7 10 10M17 7 7 17'/%3E%3C/svg%3E") no-repeat center / 17px;
+}
+body.page-service #not-covered .svc-block__body p { max-width: 62ch; }
+
+/* How long it lasts: the seal as a stamp on the deadline */
+body.page-service #how-long h2 { font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.625rem); line-height: 1.1; letter-spacing: -0.042em; }
