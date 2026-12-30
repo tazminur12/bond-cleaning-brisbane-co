@@ -1,9 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import SocialIcon from './SocialIcon.astro';
-import { business, platforms, freeGuides } from '../config/site';
+import { business, platforms, freeGuides, areaGroups } from '../config/site';
+import { areaBySlug, areaUrl } from '../lib/data';
 import { telHref, mailHref } from '../lib/tpl';
 const year = new Date().getFullYear();
+const southside = (areaGroups.find((g) => g.key === 'southside')?.slugs ?? []).map((slug) => areaBySlug(slug));
 ---
 <footer class="site-footer on-navy">
   <div class="container">
@@ -14,7 +16,20 @@ const year = new Date().getFullYear();
         <ul class="footer-nap">
           <li><Icon name="phone" /><span><strong>{business.name}</strong><br /><a href={telHref()} data-track="phone_click" data-track-location="footer">{business.phone}</a></span></li>
           <li><Icon name="mail" /><a href={mailHref()}>{business.email}</a></li>
-          <li><Icon name="pin" /><span>{business.serviceArea}</span></li>
+          <li>
+            <Icon name="pin" />
+            <span>
+              Servicing Brisbane's Southside:
+              <span class="footer-suburbs">
+                {southside.map((a, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={areaUrl(a.slug)}>{a.name}</a>
+                  </>
+                ))}
+              </span>
+            </span>
+          </li>
           {business.hours && !business.hours.includes('[') && <li><Icon name="clock" /><span>{business.hours}</span></li>}
         </ul>
         <p class="footer-follow-label">Follow us</p>

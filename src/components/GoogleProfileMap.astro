@@ -1,0 +1,16 @@
+---
+/** Google Business Profile map. Lazy-loaded; keep the suburb link list elsewhere. */
+import { business } from '../config/site';
+---
+<div class="gbp-map">
+  <iframe
+    src={business.mapsEmbedSrc}
+    title="Bond Cleaning Brisbane Co on Google Maps"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  ></iframe>
+  <p class="gbp-map__link">
+    <a href={business.gbpReviewLink} target="_blank" rel="noopener">Open our Google profile</a>
+  </p>
+</div>

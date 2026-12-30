@@ -40,7 +40,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'cbd1', q: 'Can you clean my CBD apartment on a weekday?', a: "Yes, we plan around your building's move-out times and lift booking." },
       { id: 'cbd2', q: 'Do you clean serviced and student apartments?', a: 'Yes, studios and 1-beds are some of our most common CBD jobs.' },
-      { id: 'cbd3', q: 'What does a studio bond clean cost in Brisbane City?', a: 'A studio or 1-bed with one bathroom is a fixed {price:b1}. Send photos and we confirm the exact price within {replyTime}.' },
+      { id: 'cbd3', q: 'What does a studio bond clean cost in Brisbane City?', a: 'A studio or 1-bed with one bathroom starts from {price:b1}. Send photos and we confirm the exact price within {replyTime}.' },
       { id: 'cbd4', q: 'How quickly can you get into a city tower?', a: 'Usually within the week, as soon as the service lift is free. Give us two or three possible days and we fit the lift booking to one of them.' },
       { id: 'cbd5', q: 'Do I have to stay in the apartment while you clean?', a: "No. Leave the swipe tag and keys with concierge or the agent, and we'll email you the photos when we lock up." },
     ],
@@ -159,7 +159,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'nf1', q: `Do you clean timber floors, VJ walls and louvres in New Farm homes?`, a: `Yes. Timber is damp mopped with a cleaner suited to the finish, VJ walls are wiped with care and louvres are cleaned blade by blade.` },
       { id: 'nf2', q: `Can you work with a New Farm body corporate or a walk-up block?`, a: `Yes. Send the building manager's details and we will work within the rules, and tell us the floor level for walk-ups so we bring the right gear.` },
-      { id: 'nf3', q: `How is a New Farm bond clean priced?`, a: `The price is fixed from your photos, with nothing added without your OK. Tell us whether it is a flat, an apartment or a Queenslander and send photos, and we reply within {replyTime}. Verandahs and other areas in your lease are listed on the quote.` },
+      { id: 'nf3', q: `How is a New Farm bond clean priced?`, a: `The price is confirmed in writing from your photos, with nothing added without your OK. Tell us whether it is a flat, an apartment or a Queenslander and send photos, and we reply within {replyTime}. Verandahs and other areas in your lease are listed on the quote.` },
     ],
     nearbyIntro: `Moving a short way from New Farm Park or the river? We also clean these neighbouring suburbs:`,
     cta: { h2: `Leaving a New Farm flat, apartment or Queenslander?`, p: `Tell us whether it is a walk-up, a modern building or a house and send a few photos.` },
@@ -216,7 +216,7 @@ export const inner: AreaContent[] = [
     slug: 'bowen-hills',
     tier: 2,
     persona: 'RBWH healthcare workers and students on fixed-term leases',
-    intro: `<p>Bond cleaning in Bowen Hills is mostly apartments around King Street and near the Showgrounds, and we clean them across Bowen Hills 4006 to the agent's exit checklist. The price is fixed from your photos, from {price:b1} for a 1-bed, and we reply within {replyTime}. Expect a dated photo report the same day and a free re-clean {reclean} if anything we cleaned is flagged. {?freeCarpet}Every full bond clean includes a free carpet steam clean.{/freeCarpet}</p>`,
+    intro: `<p>Bond cleaning in Bowen Hills is mostly apartments around King Street and near the Showgrounds, and we clean them across Bowen Hills 4006 to the agent's exit checklist. The price starts from {price:b1} for a 1-bed, confirmed in writing from your photos, and we reply within {replyTime}. Expect a dated photo report the same day and a free re-clean {reclean} if anything we cleaned is flagged. {?freeCarpet}Every full bond clean includes a free carpet steam clean.{/freeCarpet}</p>`,
     local: {
       h2: `Rentals in Bowen Hills`,
       paras: [
@@ -250,7 +250,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'bh1', q: 'Can you clean during the Ekka?', a: 'Yes, but traffic and parking are tight, so book early in August.' },
       { id: 'bh2', q: "Do you work around shift workers' schedules?", a: 'Yes, early or late starts can be arranged when we have crews free.' },
-      { id: 'bh3', q: 'How much is a 1-bed bond clean in Bowen Hills?', a: "{price:b1}, fixed, for a 1-bed with one bathroom. Add carpets if your bedroom has them: Carpet steam cleaning is included with the bond clean.." },
+      { id: 'bh3', q: 'How much is a 1-bed bond clean in Bowen Hills?', a: "From {price:b1} for a 1-bed with one bathroom. Add carpets if your bedroom has them: Carpet steam cleaning is included with the bond clean.." },
       { id: 'bh4', q: 'What notice do you need?', a: "A few days is usually enough outside Ekka week and the end of the month. Tell us your lease end date and we'll suggest a slot." },
       { id: 'bh5', q: "I'm on shift on the day. Is that OK?", a: "Yes. Leave the keys with the agent or in a lockbox and we'll email the report when we're done." },
     ],
@@ -342,7 +342,7 @@ export const inner: AreaContent[] = [
     faqs: [
       { id: 'al1', q: 'Can you remove mould from an old bathroom?', a: "Surface mould on tiles, grout and silicone, yes. Building-related mould is the owner's issue." },
       { id: 'al2', q: 'Do you clean timber floors?', a: 'Yes, with products safe for the finish.' },
-      { id: 'al3', q: 'How much is a bond clean for an Albion unit?', a: 'A 1-bed is {price:b1} and a 2-bed {price:b2}, both fixed from your photos.' },
+      { id: 'al3', q: 'How much is a bond clean for an Albion unit?', a: 'A 1-bed starts from {price:b1} and a 2-bed from {price:b2}, confirmed from your photos.' },
       { id: 'al4', q: 'Can you come at short notice?', a: 'Often within a few days. Tell us your inspection date and we will say straight away whether we can make it.' },
       { id: 'al5', q: 'Do you need me there to let you in?', a: 'No. A lockbox code or keys with the agent works, and the photo report shows you the finished rooms.' },
     ],

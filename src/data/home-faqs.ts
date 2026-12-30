@@ -5,7 +5,7 @@ export const homeFaqs: Faq[] = [
   {
     id: 'H1',
     q: 'How much does bond cleaning cost in Brisbane?',
-    a: "It depends on bedrooms, bathrooms, the property's condition, and extras like walls, blinds or a garage. Send us a few photos and we'll quote from them. Our carpet steam clean is included free with every full bond clean, and nothing is added on the day without your OK.",
+    a: 'Bond cleaning in Brisbane starts from $299 for a studio or 1-bedroom unit, $369 for a 2-bedroom unit or townhouse, $469 for a 3-bedroom house and $569 for a 4-bedroom house. Every full bond clean includes a free carpet steam clean and a free re-clean within 5 days. Send photos on WhatsApp for your exact price.',
   },
   {
     id: 'H2',

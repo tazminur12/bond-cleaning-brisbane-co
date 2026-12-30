@@ -18,10 +18,11 @@ export const placeOf = (slug: string, withPc = true) => {
   const a = areaBySlug(slug);
   return { '@type': 'Place', name: withPc ? `${a.name}, QLD ${a.pc}` : `${a.name}, QLD` };
 };
+const cityNames = new Set(['Brisbane', 'Logan']);
 export const allPlaces = () =>
   schemaAreaServed.map((name) => ({
-    '@type': name === 'Brisbane' ? 'City' : 'Place',
-    name: name === 'Brisbane' ? 'Brisbane' : `${name}, QLD`,
+    '@type': cityNames.has(name) ? 'City' : 'Place',
+    name: cityNames.has(name) ? name : `${name}, QLD`,
   }));
 
 const primaryOffers = [
@@ -35,7 +36,7 @@ const primaryOffers = [
 export function localBusiness() {
   const out: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': ['CleaningService', 'LocalBusiness'],
     '@id': businessId(),
     name: business.name.replace(/\.$/, ''),
     url: siteUrl('/'),
@@ -44,6 +45,8 @@ export function localBusiness() {
     image: siteUrl('/images/before-after/bond-cleaning-brisbane-oven-door-before-after.jpg'),
     logo: siteUrl('/logo.png'),
     description: schemaDescription,
+    priceRange: 'From $299',
+    hasMap: business.gbpReviewLink,
     address: {
       '@type': 'PostalAddress',
       addressLocality: "Brisbane's Southside",
@@ -58,10 +61,16 @@ export function localBusiness() {
       'Carpet steam cleaning',
       'Exit condition report (Form 14a)',
     ],
-    makesOffer: primaryOffers.map((o) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: o.name },
-    })),
+    makesOffer: [
+      ...primaryOffers.map((o) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: o.name },
+      })),
+      { '@type': 'Offer', name: '1 Bedroom Unit Bond Cleaning', priceSpecification: { '@type': 'PriceSpecification', price: 299, minPrice: 299, priceCurrency: 'AUD' } },
+      { '@type': 'Offer', name: '2 Bedroom Unit Bond Cleaning', priceSpecification: { '@type': 'PriceSpecification', price: 369, minPrice: 369, priceCurrency: 'AUD' } },
+      { '@type': 'Offer', name: '3 Bedroom House Bond Cleaning', priceSpecification: { '@type': 'PriceSpecification', price: 469, minPrice: 469, priceCurrency: 'AUD' } },
+      { '@type': 'Offer', name: '4 Bedroom House Bond Cleaning', priceSpecification: { '@type': 'PriceSpecification', price: 569, minPrice: 569, priceCurrency: 'AUD' } },
+    ],
   };
 
   if (isPlaceholder(business.phoneE164)) delete out.telephone;

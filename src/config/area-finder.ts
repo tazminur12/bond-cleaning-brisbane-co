@@ -71,7 +71,7 @@ export const areaFinderTabs: AreaFinderTab[] = [
   },
 ];
 
-/** Wave 1 Southside cards for the homepage areas block. */
+/** All 12 Southside suburb cards for the homepage areas block. */
 export const homeSouthsideSlugs = [
   'parkinson',
   'calamvale',
@@ -79,6 +79,12 @@ export const homeSouthsideSlugs = [
   'drewvale',
   'sunnybank-hills',
   'pallara',
+  'browns-plains',
+  'regents-park',
+  'park-ridge',
+  'acacia-ridge',
+  'durack',
+  'forest-lake',
 ] as const;
 
 /** Cards visible before "Show all [region] suburbs". */

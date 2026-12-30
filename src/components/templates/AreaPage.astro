@@ -30,7 +30,9 @@ import FaqList from '../FaqList.astro';
 import CtaBand from '../CtaBand.astro';
 import RealJob from '../RealJob.astro';
 import NorthsideMap from '../NorthsideMap.astro';
-import { business, prices } from '../../config/site';
+import GoogleProfileMap from '../GoogleProfileMap.astro';
+import PriceGuideTable from '../PriceGuideTable.astro';
+import { business, areaGroups } from '../../config/site';
 import { serviceBySlug, areaBySlug, areaUrl, groupOfArea, areas } from '../../lib/data';
 import { areaContent } from '../../content/areas/index';
 import reviews from '../../data/reviews.json';
@@ -46,12 +48,7 @@ const faqs = c.faqs.filter((f) => !f.flag || flagOn(f.flag)).slice(0, 4);
 const areaCount = areas.length;
 const otherCount = Math.max(areaCount - 1, 0);
 const showPriceGuide = hasPrices();
-const priceGuideRows = [
-  { label: 'Studio / 1-bed unit', amount: prices.b1 },
-  { label: '2-bed unit or townhouse', amount: prices.b2 },
-  { label: '3-bed house', amount: prices.b3 },
-  { label: '4-bed house', amount: prices.b4 },
-].filter((r): r is { label: string; amount: number } => typeof r.amount === 'number');
+const isSouthside = areaGroups.find((g) => g.key === 'southside')?.slugs.includes(area.slug) ?? false;
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -169,7 +166,7 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
     </div>
   </section>
 
-  {showPriceGuide && priceGuideRows.length > 0 && (
+  {showPriceGuide && (
     <section class="section section--area-prices surface-aqua" aria-labelledby="price-h2">
       <div class="container">
         <div class="section-head">
@@ -177,26 +174,7 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
           <h2 id="price-h2">Bond cleaning prices in {area.name}</h2>
           <p>Guide “from” prices for {area.name} {area.pc}. Carpet steam cleaning is included free with every full bond clean. Send photos for an exact quote — nothing is added without your OK.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Property</th>
-                <th scope="col">From</th>
-                <th scope="col">Carpet steam clean</th>
-              </tr>
-            </thead>
-            <tbody>
-              {priceGuideRows.map((r) => (
-                <tr>
-                  <td>{r.label}</td>
-                  <td>from ${r.amount.toLocaleString('en-AU')}</td>
-                  <td>Included free</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PriceGuideTable />
         <p class="price-note mb-0">
           Exact price from your photos. <a href="/pricing/#quote" data-quote-link>Get a free quote</a> or see the full <a href="/pricing/">pricing page</a>.
         </p>
@@ -260,6 +238,19 @@ const review = c.reviewId ? (reviews as { id: string; name: string; text: string
       <FaqList items={faqs} columns={2} />
     </div>
   </section>
+
+  {isSouthside && (
+    <section class="section section--gbp-map surface-ivory" aria-labelledby="map-h2">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Find us</p>
+          <h2 id="map-h2">Bond Cleaning Brisbane Co on Google Maps</h2>
+          <p>Our Google profile covers {area.name} {area.pc} and the surrounding suburbs we clean.</p>
+        </div>
+        <GoogleProfileMap />
+      </div>
+    </section>
+  )}
 
   <section class="section section--areas section--area-near surface-sand" aria-labelledby="near-h2">
     <div class="container">

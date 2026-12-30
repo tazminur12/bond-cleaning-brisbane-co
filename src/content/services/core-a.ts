@@ -117,7 +117,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'End of lease cleaning Brisbane quotes',
-      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us the suburb, the number of bedrooms and bathrooms, and send a few photos of the kitchen and bathrooms. We'll send you a fixed quote with no hidden fees.</p>
+      html: `<p>Every property is different, so we price each clean on your home and what you need. Tell us the suburb, the number of bedrooms and bathrooms, and send a few photos of the kitchen and bathrooms. We'll send you a written quote with no hidden fees.</p>
 <p>{pricing} {carpet}</p>`,
     },
     faqs: [
@@ -205,7 +205,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'property-managers',
         eyebrow: 'For property managers',
         h2: 'Exit cleaning for property managers and agents',
-        html: `<p>If you manage rentals, the exit clean is the step between tenants that decides how fast a property can be re-let. We work for agents who want it done to the checklist, with proof they can attach to the file.</p>${ticks(['We clean to your exit checklist or the exit condition report for each property', 'A dated, room-by-room photo report on every job, ready to attach to the tenancy file', 'One contact person, so you are not chasing a roster', 'Fixed quotes from photos, so the owner knows the cost before the clean is booked'])}<p>Tenants are free to choose their own cleaner in Queensland, so the most useful thing you can send them is the standard, not a supplier name. If a tenant sends us your checklist, we work from it. Recurring turnovers are covered on our page for <a href="/property-manager-cleaning-brisbane/">property manager cleaning in Brisbane</a>.</p>`,
+        html: `<p>If you manage rentals, the exit clean is the step between tenants that decides how fast a property can be re-let. We work for agents who want it done to the checklist, with proof they can attach to the file.</p>${ticks(['We clean to your exit checklist or the exit condition report for each property', 'A dated, room-by-room photo report on every job, ready to attach to the tenancy file', 'One contact person, so you are not chasing a roster', 'Written quotes from photos, so the owner knows the cost before the clean is booked'])}<p>Tenants are free to choose their own cleaner in Queensland, so the most useful thing you can send them is the standard, not a supplier name. If a tenant sends us your checklist, we work from it. Recurring turnovers are covered on our page for <a href="/property-manager-cleaning-brisbane/">property manager cleaning in Brisbane</a>.</p>`,
       },
       {
         id: 'packages',
@@ -290,7 +290,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     ],
     price: {
       h2: 'Move-out cleaning in Brisbane: prices',
-      html: '<p>Fixed by bedrooms and bathrooms from your photos: {price:b1} for a 1-bed unit, {price:b2} for a 2-bed, {price:b3} for a 3-bed house. No hourly rate, so a removalist running late never costs you more.</p>',
+      html: '<p>Quoted by bedrooms and bathrooms from your photos: from {price:b1} for a 1-bed unit, from {price:b2} for a 2-bed, from {price:b3} for a 3-bed house. No hourly rate, so a removalist running late never costs you more.</p>',
     },
     faqs: [
       { id: 'mo1', q: 'When should the move-out clean happen?', a: 'After everything is out and before the final inspection, usually the same or next day after the removalists.' },
@@ -373,7 +373,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     tier: 2,
     short: 'Houses and Queenslanders, priced by bedrooms',
     icon: 'home',
-    intro: `<p>Houses take longer than units: more windows and tracks, more fans, more skirting, often a garage and patio. We price houses by bedrooms and bathrooms from your photos, so a 4-bed lowset in Aspley and a Queenslander in New Farm each get an honest fixed quote.</p>
+    intro: `<p>Houses take longer than units: more windows and tracks, more fans, more skirting, often a garage and patio. We price houses by bedrooms and bathrooms from your photos, so a 4-bed lowset in Aspley and a Queenslander in New Farm each get an honest written quote.</p>
 <p>Our bond house cleaning in Brisbane is built for families in 3 to 5-bed rentals and anyone leaving a timber Queenslander. A 3-bed house starts at {price:b3}, quoted in writing within {replyTime}, and a team of two usually finishes it in most of a day.</p>`,
     heroPhoto: 'timberFloor',
     photos: ['timberFloor', 'stairCarpet', 'fan'],
@@ -413,7 +413,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'house-prices',
         eyebrow: 'House prices',
         h2: 'End of lease house cleaning prices (3 to 5 bed)',
-        html: '<p>Fixed by bedrooms and bathrooms, never by the hour. Five bedrooms or more, or a big Queenslander, we quote from photos.</p>',
+        html: '<p>Quoted by bedrooms and bathrooms, never by the hour. Five bedrooms or more, or a big Queenslander, we quote from photos.</p>',
         component: 'houseTable',
         bg: 'bg',
       },
@@ -489,7 +489,7 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
         id: 'apartment-prices',
         eyebrow: 'Unit prices',
         h2: 'Studio, 1-bed and 2-bed clear quotes',
-        html: '<p>Our studio bond clean in Brisbane and 1 and 2-bed unit prices are fixed. Balconies are included as a sweep and glass clean; large wraparound balconies are priced on your quote.</p>',
+        html: '<p>Our studio bond clean in Brisbane and 1 and 2-bed unit prices start from the guide rates on the quote page. Balconies are included as a sweep and glass clean; large wraparound balconies are priced on your quote.</p>',
         component: 'apartmentTable',
         bg: 'bg',
       },
@@ -500,9 +500,9 @@ ${callout('Fair wear and tear covers ageing from normal use, like faded paint or
     },
     faqs: [
       { id: 'ap1', q: 'Do you organise the lift booking?', a: "Yes. Send us the building manager's contact and we'll book the service lift and loading dock." },
-      { id: 'ap2', q: 'Is the balcony included?', a: "Large balconies may be priced separately; it's all in your fixed quote." },
+      { id: 'ap2', q: 'Is the balcony included?', a: "Large balconies may be priced separately; it's all in your written quote." },
       { id: 'ap3', q: 'Where do you park in the CBD?', a: "We use loading docks or visitor parking where available. Tell us if there's none so we can plan." },
-      { id: 'ap4', q: 'How much is a 1 bedroom apartment bond clean?', a: 'From {price:b1}, fixed. Send photos for an exact price.' },
+      { id: 'ap4', q: 'How much is a 1 bedroom apartment bond clean?', a: 'From {price:b1}. Send photos for an exact price.' },
       { id: 'ap5', q: 'Do you clean the rangehood filters?', a: 'Yes, filters soaked and degreased, canopy wiped inside and out.' },
       ...pick('E31'),
     ],

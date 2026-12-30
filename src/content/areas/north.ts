@@ -169,7 +169,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'asp1', q: `Do you clean garages and patios in Aspley houses?`, a: `Yes, as add-ons. Garages and covered patios are listed as separate lines on your quote, so you know what is included before we arrive.` },
       { id: 'asp2', q: `Can you clean large tiled floors and sliding door tracks?`, a: `Yes. Tiled floors are mopped and marked grout is scrubbed, and every sliding door track is vacuumed, scrubbed and wiped.` },
-      { id: 'asp3', q: `How long does a four-bedroom Aspley house take?`, a: `A team of two usually needs most of the day for a four-bedroom house with multiple bathrooms and a garage. The price is fixed from your photos, with nothing added without your OK.` },
+      { id: 'asp3', q: `How long does a four-bedroom Aspley house take?`, a: `A team of two usually needs most of the day for a four-bedroom house with multiple bathrooms and a garage. The price is confirmed in writing from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a few streets from Gympie Road? We also clean these nearby suburbs:`,
     cta: { h2: `Moving out of an Aspley house or townhouse?`, p: `One booking for the clean, the carpets and the garage, with a clear quote from your photos.` },
@@ -273,7 +273,7 @@ export const north: AreaContent[] = [
     faqs: [
       { id: 'br1', q: `Do you do pet owner bond cleans in Bracken Ridge?`, a: `Yes. We steam clean carpets, remove pet hair from carpets, skirting and vents, and arrange flea treatment through {pestPartner} when your lease asks for it.` },
       { id: 'br2', q: `Do you clean garages, carports and patios?`, a: `Yes, as add-ons listed as separate lines on your quote, so tell us what your lease covers when you book.` },
-      { id: 'br3', q: `How long does a large Bracken Ridge house take?`, a: `Most of a day for a team of two, with the order of rooms planned around your inspection time. The price is fixed from your photos, with nothing added without your OK.` },
+      { id: 'br3', q: `How long does a large Bracken Ridge house take?`, a: `Most of a day for a team of two, with the order of rooms planned around your inspection time. The price is confirmed in writing from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a short way along Telegraph Road? We also clean these nearby suburbs:`,
     cta: { h2: `Moving out of a Bracken Ridge house or townhouse?`, p: `Bond clean, carpets and outdoor areas in one clear quote from your photos.` },

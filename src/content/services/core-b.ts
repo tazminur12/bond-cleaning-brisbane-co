@@ -73,7 +73,7 @@ export const coreB: ServiceContent[] = [
     short: 'Turnovers for agencies and landlords',
     icon: 'handshake',
     intro: `<p>Property managers need turnovers done on time, to the checklist, with proof. We give agencies priority booking, one contact person, photo reports on every job{?monthlyInvoicing} and [monthly invoicing]{/monthlyInvoicing}.</p>
-<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across Brisbane's Southside and Greater Brisbane. Turnaround is usually {turnaround} of keys, at fixed rates from {price:b1}.</p>`,
+<p>Our real estate cleaning in Brisbane covers vacate cleans, pre-lease cleans and re-cleans for agencies and private landlords across Brisbane's Southside and Greater Brisbane. Turnaround is usually {turnaround} of keys, at starting rates from {price:b1}.</p>`,
     heroPhoto: 'aptShower',
     heroAlt: 'Real estate cleaning Brisbane result: oven door glass before and after a bond clean in Brisbane, baked-on grease removed',
     photos: ['aptShower', 'ensuite'],
@@ -178,7 +178,7 @@ export const coreB: ServiceContent[] = [
     ],
     price: {
       h2: 'Pre-sale house cleaning in Brisbane: prices',
-      html: "<p>Priced on the same fixed table as our bond cleans: {price:b2} for a 2-bed, {price:b3} for a 3-bed, {price:b4} for a 4-bed. Your agent can book it for you, and the invoice goes to whoever you choose.</p>",
+      html: "<p>Priced on the same starting-price table as our bond cleans: {price:b2} for a 2-bed, {price:b3} for a 3-bed, {price:b4} for a 4-bed. Your agent can book it for you, and the invoice goes to whoever you choose.</p>",
     },
     faqs: [
       { id: 'ps1', q: 'When should I book a pre-sale clean?', a: 'A day or two before listing photos, and again before settlement if needed.' },

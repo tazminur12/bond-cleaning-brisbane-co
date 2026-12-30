@@ -1,0 +1,33 @@
+---
+/** Shared HTML price table: suburb pages, homepage cost section, and /pricing/. */
+import { prices } from '../config/site';
+
+const rows = [
+  { label: 'Studio / 1-bed unit', amount: prices.b1 },
+  { label: '2-bed unit or townhouse', amount: prices.b2 },
+  { label: '3-bed house', amount: prices.b3 },
+  { label: '4-bed house', amount: prices.b4 },
+].filter((r): r is { label: string; amount: number } => typeof r.amount === 'number');
+---
+{rows.length > 0 && (
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Property</th>
+          <th scope="col">From</th>
+          <th scope="col">Carpet steam clean</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td>{r.label}</td>
+            <td>from ${r.amount.toLocaleString('en-AU')}</td>
+            <td>Included free</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

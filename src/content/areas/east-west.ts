@@ -87,7 +87,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'hm1', q: 'Why are Hamilton balconies so grimy?', a: 'Being near the river, glass and rails gather salt and grime, so we give them extra attention.' },
       { id: 'hm2', q: 'Do you clean Portside Wharf apartments?', a: 'Yes, with lift and dock bookings arranged.' },
-      { id: 'hm3', q: 'How much is a Northshore apartment bond clean?', a: 'A 2-bed, 2-bath apartment is {price:b2b2}, fixed. Very large balconies are priced on the quote.' },
+      { id: 'hm3', q: 'How much is a Northshore apartment bond clean?', a: 'A 2-bed, 2-bath apartment is quoted from photos. Very large balconies are priced on the quote.' },
       { id: 'hm4', q: 'Can you clean in Hamilton this week?', a: 'Usually, once the building confirms a lift slot. We will offer you the earliest one we can match.' },
       { id: 'hm5', q: 'Do you need someone home?', a: 'No. Concierge or the agent can let us in, and the photos come to you by email.' },
     ],
@@ -309,7 +309,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'ep1', q: `Do you clean family kitchens, laundries and garages in Everton Park?`, a: `Yes. Kitchens and laundries are part of every bond clean, and the garage is an add-on listed as a separate line on your quote.` },
       { id: 'ep2', q: `Can you handle pet hair and scuffed walls?`, a: `Yes. Pet hair is cleaned from carpets, skirting and vents, and scuffed walls are spot cleaned. Full wall washing and the pet owner bond clean are quoted from your photos.` },
-      { id: 'ep3', q: `How much notice do you need for an Everton Park house?`, a: `A few days to a week is usually enough outside the end of the month, when most leases finish. Tell us your handover date and we will say whether we can fit it. The price is fixed from your photos, with nothing added without your OK.` },
+      { id: 'ep3', q: `How much notice do you need for an Everton Park house?`, a: `A few days to a week is usually enough outside the end of the month, when most leases finish. Tell us your handover date and we will say whether we can fit it. The price is confirmed in writing from your photos, with nothing added without your OK.` },
     ],
     nearbyIntro: `Moving a short way from South Pine Road or Everton Plaza? We also clean these nearby suburbs:`,
     cta: { h2: `Leaving an Everton Park house or townhouse?`, p: `Get a clear quote that covers the kitchen, laundry, garage and courtyard.` },
@@ -354,7 +354,7 @@ export const eastWest: AreaContent[] = [
     faqs: [
       { id: 'mt1', q: 'Do you service Mitchelton every week?', a: "Yes, it's part of our north-west run." },
       { id: 'mt2', q: 'Do you clean blinds?', a: 'Yes, dusted as standard, with detailed washing available.' },
-      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: '{price:b3} for three bedrooms and two bathrooms, fixed from your photos, including carpet steam cleaning where needed.' },
+      { id: 'mt3', q: 'How much is a bond clean for a 3-bed in Mitchelton?', a: 'From {price:b3} for three bedrooms and two bathrooms, confirmed from your photos, including carpet steam cleaning where needed.' },
       { id: 'mt4', q: 'Can you fit us in before the end of the month?', a: "Usually, if you book a week or so ahead. Tell us your date and we'll confirm straight away." },
       { id: 'mt5', q: 'Can you work with a lockbox?', a: 'Yes. Give us the code and we will email the photos and invoice once we have locked up.' },
     ],

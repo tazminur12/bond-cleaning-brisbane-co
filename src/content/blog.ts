@@ -567,7 +567,7 @@ const legacyPosts: Post[] = [
 <h2>Questions to ask any bond cleaner</h2>
 <p>Whoever you choose, a few questions sort fair quotes from risky ones:</p>
 <ul>
-<li>Is the price fixed from my photos, or hourly?</li>
+<li>Do you charge by the hour, or quote from photos?</li>
 <li>Does it cover the whole property on my agent's checklist, including the oven and tracks?</li>
 <li>Are carpets included, and if so, how many rooms?</li>
 <li>What happens if my agent flags something, and for how long does the offer last?</li>

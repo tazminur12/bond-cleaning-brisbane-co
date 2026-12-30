@@ -19,6 +19,8 @@ import Steps from '../components/Steps.astro';
 import DayTimeline from '../components/DayTimeline.astro';
 import PhotoReport from '../components/PhotoReport.astro';
 import Packages from '../components/Packages.astro';
+import PriceGuideTable from '../components/PriceGuideTable.astro';
+import GoogleProfileMap from '../components/GoogleProfileMap.astro';
 import Guarantee from '../components/Guarantee.astro';
 import NorthsideMap from '../components/NorthsideMap.astro';
 import SuburbCard from '../components/SuburbCard.astro';
@@ -420,10 +422,14 @@ const tenSpots = [
   <!-- Block B: Cost factors -->
   <section class="section section--cost" aria-labelledby="cost-h2">
     <div class="container">
+      <div class="cost-answer">
+        <p class="section-label">Pricing</p>
+        <h2 id="cost-h2">What affects the cost of a bond clean in Brisbane</h2>
+        <p>Bond cleaning in Brisbane starts from $299 for a studio or 1-bedroom unit, $369 for a 2-bedroom unit or townhouse, $469 for a 3-bedroom house and $569 for a 4-bedroom house. Every full bond clean includes a free carpet steam clean and a free re-clean within 5 days. Send photos on WhatsApp for your exact price.</p>
+        <PriceGuideTable />
+      </div>
       <div class="cost-board">
         <div class="cost-board__intro">
-          <p class="section-label">Pricing</p>
-          <h2 id="cost-h2">What affects the cost of a bond clean in Brisbane</h2>
           <p>Every bond clean in Brisbane is priced on five things:</p>
           <p>Send us a few photos or answer four quick questions and we'll quote from them. That way the price you see is the price you pay, unless you approve something extra.</p>
           <p class="cost-board__cta"><a class="btn btn--primary" href="#quote">Get my free quote</a></p>
@@ -535,6 +541,18 @@ const tenSpots = [
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Google profile map -->
+  <section class="section section--gbp-map surface-ivory" aria-labelledby="map-h2">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">Find us</p>
+        <h2 id="map-h2">Bond Cleaning Brisbane Co on Google Maps</h2>
+        <p>Our Google profile covers Brisbane's Southside and Greater Brisbane.</p>
+      </div>
+      <GoogleProfileMap />
     </div>
   </section>
 

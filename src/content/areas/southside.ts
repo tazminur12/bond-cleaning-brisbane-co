@@ -324,7 +324,7 @@ export const southside: AreaContent[] = [
 <p>Unit balconies are included when they are part of the lease. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
     },
     photos: ['oven', 'aptBathroom'],
-    photoIntro: `An oven and an apartment bathroom, two details agents check in busy rental homes. Results from our Brisbane jobs:`,
+    photoIntro: `An oven and an apartment bathroom, two details agents check in busy Sunnybank Hills rentals. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Sunnybank Hills: services for units, townhouses and homes`,
     services: [
       { slug: 'apartment-bond-cleaning-brisbane', anchor: 'apartment bond cleaning', why: 'units near the shopping centre' },
@@ -395,8 +395,8 @@ export const southside: AreaContent[] = [
 <p>Fresh paint shows marks, so walls are spot cleaned without damaging the finish. Near-new ovens and cooktops are cleaned carefully. Garage floors are swept and spot cleaned where estate dust has collected.</p>
 <p>Bedroom carpets are steam cleaned with every full bond clean. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/carpet-steam-cleaning-brisbane/">carpet steam cleaning</a> pages.</p>`,
     },
-    photos: ['showerScreen', 'bedroomCarpet'],
-    photoIntro: `A shower screen and a bedroom carpet, two details agents check in near-new rentals. Results from our Brisbane jobs:`,
+    photos: ['bedroomCarpet', 'fan'],
+    photoIntro: `A bedroom carpet and a ceiling fan, two details agents check in near-new Pallara rentals. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Pallara: services for near-new estate homes`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'near-new estate homes and townhouses' },
@@ -467,8 +467,8 @@ export const southside: AreaContent[] = [
 <p>Older aluminium window tracks collect dust and grit. We vacuum and wipe them dry. Marks around switches and door handles are spot cleaned carefully. Bedroom carpets are steam cleaned with every full bond clean.</p>
 <p>Duplexes and townhouses are cleaned room by room to the same checklist as houses. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/apartment-bond-cleaning-brisbane/">apartment bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
     },
-    photos: ['oven', 'showerScreen'],
-    photoIntro: `An oven and a shower screen, two details agents check in Browns Plains rentals. Results from our Brisbane jobs:`,
+    photos: ['toilet', 'carpet'],
+    photoIntro: `A toilet and a carpet, two details agents check in Browns Plains rentals. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Browns Plains: services for units, duplexes and homes`,
     services: [
       { slug: 'apartment-bond-cleaning-brisbane', anchor: 'apartment bond cleaning', why: 'units and townhouses near Grand Plaza' },
@@ -539,8 +539,8 @@ export const southside: AreaContent[] = [
 <p>Family homes have more windows. We clean the glass, sills, tracks and screens. Bedroom carpets are steam cleaned with every full bond clean.</p>
 <p>The patio is swept and the garage is spot cleaned, because agents walk outside as well as through the house. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
     },
-    photos: ['kitchenSink', 'bedroomCarpet'],
-    photoIntro: `A kitchen sink and a bedroom carpet, two details agents check in Regents Park family homes. Results from our Brisbane jobs:`,
+    photos: ['laundry', 'ovenDoor'],
+    photoIntro: `A laundry and an oven door, two details agents check in Regents Park family homes. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Regents Park: services for established family homes`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'three and four bedroom brick homes' },
@@ -611,8 +611,8 @@ export const southside: AreaContent[] = [
 <p>Frameless shower screens get water spots and soap scum removed, then the glass is polished. Fresh paint shows marks, so walls are spot cleaned without damaging the finish. Garage floors are swept and spot cleaned.</p>
 <p>Bedroom carpets are steam cleaned with every full bond clean. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/carpet-steam-cleaning-brisbane/">carpet steam cleaning</a> pages.</p>`,
     },
-    photos: ['showerScreen', 'timberFloor'],
-    photoIntro: `A shower screen and a timber floor, two details agents check in Park Ridge homes. Results from our Brisbane jobs:`,
+    photos: ['cupboard', 'mattress'],
+    photoIntro: `A kitchen cupboard and a mattress, two details agents check in Park Ridge homes. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Park Ridge: services for new estates and bigger blocks`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'near-new family homes and larger blocks' },
@@ -683,8 +683,8 @@ export const southside: AreaContent[] = [
 <p>Original ovens hold grease behind the door glass, so we clean it by hand. Older bathrooms show dark grout lines, which we scrub. Dust lines on skirting boards are wiped in every room.</p>
 <p>Bedroom carpets are steam cleaned with every full bond clean. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/oven-cleaning-brisbane/">oven cleaning</a> pages.</p>`,
     },
-    photos: ['bathtub', 'oven'],
-    photoIntro: `A bathtub and an oven, two details agents check in older Acacia Ridge rentals. Results from our Brisbane jobs:`,
+    photos: ['bathtub', 'shower'],
+    photoIntro: `A bathtub and a shower, two details agents check in older Acacia Ridge rentals. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Acacia Ridge: services for older homes and units`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'older lowset homes off Beaudesert Road' },
@@ -755,8 +755,8 @@ export const southside: AreaContent[] = [
 <p>Aluminium window tracks collect dust and grit. We vacuum and wipe them dry. Marks around switches and door handles are spot cleaned carefully. Bedroom carpets are steam cleaned with every full bond clean.</p>
 <p>Townhouses, units and houses are cleaned to the same exit checklist. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
     },
-    photos: ['aptBathroom', 'kitchenSink'],
-    photoIntro: `An apartment bathroom and a kitchen sink, two details agents check in Durack rentals. Results from our Brisbane jobs:`,
+    photos: ['aptShower', 'aptLaundry'],
+    photoIntro: `An apartment shower and an apartment laundry, two details agents check in Durack rentals. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Durack: services for established homes and townhouses`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'lowset family homes near Oxley Creek' },
@@ -827,8 +827,8 @@ export const southside: AreaContent[] = [
 <p>Ceiling fans are wiped blade by blade in the rooms that have them. Sliding doors to the patio are cleaned on the glass and in the tracks, on both sides. Bedroom carpets are steam cleaned with every full bond clean.</p>
 <p>Townhouses and houses across Forest Lake are cleaned to the same checklist. If your agent flags anything after the clean, book the free re-clean from your quote. See also our <a href="/house-bond-cleaning-brisbane/">house bond cleaning</a> and <a href="/end-of-lease-cleaning-brisbane/">end of lease cleaning</a> pages.</p>`,
     },
-    photos: ['ensuite', 'showerScreen'],
-    photoIntro: `An ensuite bathroom and a shower screen, two details agents check in Forest Lake homes. Results from our Brisbane jobs:`,
+    photos: ['bathroom', 'stairCarpet'],
+    photoIntro: `A rental bathroom and carpeted stairs, two details agents check in Forest Lake homes. Results from our Brisbane jobs:`,
     servicesH2: `Bond cleaning Forest Lake: services for family homes and townhouses`,
     services: [
       { slug: 'house-bond-cleaning-brisbane', anchor: 'house bond cleaning', why: 'three and four bedroom homes around the lake' },
