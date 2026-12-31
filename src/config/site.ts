@@ -73,8 +73,8 @@ export const business = {
   email: 'sales@bondcleaningbrisbaneco.com.au',
   /** Quotes and sales enquiries (SMTP mailbox) */
   emailSales: 'sales@bondcleaningbrisbaneco.com.au',
-  hours: 'Monday to Sunday, 5:00 AM – 10:00 PM (Brisbane time)',
-  hoursSchema: { opens: '05:00', closes: '22:00' },
+  hours: 'Monday to Sunday, 24 hours (Brisbane time)',
+  hoursSchema: { opens: '00:00', closes: '23:59' },
   serviceArea: "Servicing Brisbane's Southside: Calamvale · Parkinson · Algester · Drewvale · Sunnybank Hills · Pallara + more",
   /** How fast we reply with a quote during opening hours */
   replyTime: 'business hours',

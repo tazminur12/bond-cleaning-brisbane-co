@@ -16,6 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Website: ${origin}`,
     `- Phone: ${business.phone}`,
     `- Email: ${business.email}`,
+    `- Hours: ${business.hours}`,
     `- Service area: Brisbane's Southside and Greater Brisbane, including Calamvale, Parkinson, Algester, Drewvale, Sunnybank Hills, Pallara, Browns Plains, Regents Park, Park Ridge, Acacia Ridge, Durack and Forest Lake (Queensland, Australia)`,
     `- Pricing: ${business.pricingPromise}`,
     '',
